@@ -8,11 +8,19 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "node scripts/audio.mjs check && node scripts/curriculum-docs.mjs --check && tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "node e2e/lesson.e2e.mjs",
+    "audio:placeholders": "node scripts/generate-placeholder-audio.mjs",
+    "audio": "node scripts/audio.mjs",
+    "audio:check": "node scripts/audio.mjs check",
+    "docs:curriculum": "node scripts/curriculum-docs.mjs",
+    "build:release": "node scripts/audio.mjs check --release && npm run build",
+    "demo": "npm run build && vite preview --port 4173 --strictPort --open",
+    "build:release:unit1": "node scripts/audio.mjs check --release --unit unit-1 && npm run build"
   },
   "dependencies": {
     "dexie": "4.4.7",

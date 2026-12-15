@@ -1,0 +1,2523 @@
+{
+  "description": "Audio manifest for all units. Statuses: placeholder (tone, not speech) → generated (new speech, unreviewed) → reviewed (fluent reviewer approved pronunciation) → approved (reviewed + license evidence; only status allowed in a release). Replace files with `npm run audio -- replace` so paths stay stable. See docs/audio-production.md.",
+  "assets": [
+    {
+      "id": "phoneme.s",
+      "path": "/audio/en-us/phoneme-s.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "s",
+      "ipa": "/s/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.a",
+      "path": "/audio/en-us/phoneme-a.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "a",
+      "ipa": "/æ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.t",
+      "path": "/audio/en-us/phoneme-t.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "t",
+      "ipa": "/t/",
+      "review": {
+        "status": "placeholder",
+        "notes": "Release recording must not add a schwa."
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.p",
+      "path": "/audio/en-us/phoneme-p.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "p",
+      "ipa": "/p/",
+      "review": {
+        "status": "placeholder",
+        "notes": "Release recording must not add a schwa."
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.i",
+      "path": "/audio/en-us/phoneme-i.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "i",
+      "ipa": "/ɪ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.m",
+      "path": "/audio/en-us/phoneme-m.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "m",
+      "ipa": "/m/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.s",
+      "path": "/audio/en-us/letter-name-s.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "ess",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.a",
+      "path": "/audio/en-us/letter-name-a.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "ay",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.t",
+      "path": "/audio/en-us/letter-name-t.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "tee",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.p",
+      "path": "/audio/en-us/letter-name-p.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "pee",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.i",
+      "path": "/audio/en-us/letter-name-i.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "eye",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.m",
+      "path": "/audio/en-us/letter-name-m.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "em",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.sat",
+      "path": "/audio/en-us/word-sat.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "sat",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.tap",
+      "path": "/audio/en-us/word-tap.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "tap",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.pat",
+      "path": "/audio/en-us/word-pat.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "pat",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.sit",
+      "path": "/audio/en-us/word-sit.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "sit",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.mat",
+      "path": "/audio/en-us/word-mat.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "mat",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.map",
+      "path": "/audio/en-us/word-map.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "map",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.n",
+      "path": "/audio/en-us/phoneme-n.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "n",
+      "ipa": "/n/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.o",
+      "path": "/audio/en-us/phoneme-o.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "o",
+      "ipa": "/ɑ/",
+      "review": {
+        "status": "placeholder",
+        "notes": "General American /ɑ/ as in pot, not British /ɒ/ and not /oʊ/."
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.d",
+      "path": "/audio/en-us/phoneme-d.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "d",
+      "ipa": "/d/",
+      "review": {
+        "status": "placeholder",
+        "notes": "Release recording must not add a schwa."
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.n",
+      "path": "/audio/en-us/letter-name-n.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "en",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.o",
+      "path": "/audio/en-us/letter-name-o.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "oh",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.d",
+      "path": "/audio/en-us/letter-name-d.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "dee",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.nap",
+      "path": "/audio/en-us/word-nap.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "nap",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.pin",
+      "path": "/audio/en-us/word-pin.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "pin",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.pot",
+      "path": "/audio/en-us/word-pot.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "pot",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.mop",
+      "path": "/audio/en-us/word-mop.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "mop",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.dot",
+      "path": "/audio/en-us/word-dot.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "dot",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.sad",
+      "path": "/audio/en-us/word-sad.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "sad",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.c",
+      "path": "/audio/en-us/phoneme-c.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "c",
+      "ipa": "/k/",
+      "review": {
+        "status": "placeholder",
+        "notes": "Release recording must not add a schwa. Same phoneme as phoneme.k; may use the same recording."
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.g",
+      "path": "/audio/en-us/phoneme-g.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "g",
+      "ipa": "/ɡ/",
+      "review": {
+        "status": "placeholder",
+        "notes": "Release recording must not add a schwa. Hard g as in gap, not /dʒ/."
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.k",
+      "path": "/audio/en-us/phoneme-k.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "k",
+      "ipa": "/k/",
+      "review": {
+        "status": "placeholder",
+        "notes": "Release recording must not add a schwa. Same phoneme as phoneme.c; may use the same recording."
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.c",
+      "path": "/audio/en-us/letter-name-c.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "see",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.g",
+      "path": "/audio/en-us/letter-name-g.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "gee",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.k",
+      "path": "/audio/en-us/letter-name-k.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "kay",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.cat",
+      "path": "/audio/en-us/word-cat.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "cat",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.cap",
+      "path": "/audio/en-us/word-cap.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "cap",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.gap",
+      "path": "/audio/en-us/word-gap.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "gap",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.dig",
+      "path": "/audio/en-us/word-dig.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "dig",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.kid",
+      "path": "/audio/en-us/word-kid.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "kid",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.kit",
+      "path": "/audio/en-us/word-kit.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "kit",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.e",
+      "path": "/audio/en-us/phoneme-e.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "e",
+      "ipa": "/ɛ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.e",
+      "path": "/audio/en-us/letter-name-e.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "ee",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.ten",
+      "path": "/audio/en-us/word-ten.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "ten",
+      "ipa": "/tɛn/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.pen",
+      "path": "/audio/en-us/word-pen.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "pen",
+      "ipa": "/pɛn/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.net",
+      "path": "/audio/en-us/word-net.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "net",
+      "ipa": "/nɛt/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.peg",
+      "path": "/audio/en-us/word-peg.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "peg",
+      "ipa": "/pɛɡ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.men",
+      "path": "/audio/en-us/word-men.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "men",
+      "ipa": "/mɛn/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.a",
+      "path": "/audio/en-us/word-a.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "a",
+      "ipa": "/ə/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.a-pen",
+      "path": "/audio/en-us/sentence-a-pen.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "a pen.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.ten-pens",
+      "path": "/audio/en-us/sentence-ten-pens.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "ten pens.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.ten-men-sat",
+      "path": "/audio/en-us/sentence-ten-men-sat.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "ten men sat.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.a-cat-sat",
+      "path": "/audio/en-us/sentence-a-cat-sat.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "a cat sat.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.u",
+      "path": "/audio/en-us/phoneme-u.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "u",
+      "ipa": "/ʌ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.u",
+      "path": "/audio/en-us/letter-name-u.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "you",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.cup",
+      "path": "/audio/en-us/word-cup.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "cup",
+      "ipa": "/kʌp/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.sun",
+      "path": "/audio/en-us/word-sun.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "sun",
+      "ipa": "/sʌn/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.nut",
+      "path": "/audio/en-us/word-nut.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "nut",
+      "ipa": "/nʌt/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.cut",
+      "path": "/audio/en-us/word-cut.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "cut",
+      "ipa": "/kʌt/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.up",
+      "path": "/audio/en-us/word-up.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "up",
+      "ipa": "/ʌp/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.the",
+      "path": "/audio/en-us/word-the.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "the",
+      "ipa": "/ðə/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-cat-sat-up",
+      "path": "/audio/en-us/sentence-the-cat-sat-up.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the cat sat up.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.cut-the-nut",
+      "path": "/audio/en-us/sentence-cut-the-nut.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "cut the nut.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.ten-cups",
+      "path": "/audio/en-us/sentence-ten-cups.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "ten cups.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-men-cut-nuts",
+      "path": "/audio/en-us/sentence-the-men-cut-nuts.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the men cut nuts.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.h",
+      "path": "/audio/en-us/phoneme-h.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "h",
+      "ipa": "/h/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.h",
+      "path": "/audio/en-us/letter-name-h.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "aitch",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.b",
+      "path": "/audio/en-us/phoneme-b.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "b",
+      "ipa": "/b/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.b",
+      "path": "/audio/en-us/letter-name-b.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "bee",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.hat",
+      "path": "/audio/en-us/word-hat.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "hat",
+      "ipa": "/hæt/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.bed",
+      "path": "/audio/en-us/word-bed.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "bed",
+      "ipa": "/bɛd/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.bag",
+      "path": "/audio/en-us/word-bag.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "bag",
+      "ipa": "/bæɡ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.hot",
+      "path": "/audio/en-us/word-hot.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "hot",
+      "ipa": "/hɑt/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.big",
+      "path": "/audio/en-us/word-big.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "big",
+      "ipa": "/bɪɡ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.is",
+      "path": "/audio/en-us/word-is.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "is",
+      "ipa": "/ɪz/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-hat-is-big",
+      "path": "/audio/en-us/sentence-the-hat-is-big.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the hat is big.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-sun-is-hot",
+      "path": "/audio/en-us/sentence-the-sun-is-hot.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the sun is hot.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-bag-is-big",
+      "path": "/audio/en-us/sentence-the-bag-is-big.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the bag is big.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-kid-is-sad",
+      "path": "/audio/en-us/sentence-the-kid-is-sad.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the kid is sad.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.r",
+      "path": "/audio/en-us/phoneme-r.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "r",
+      "ipa": "/ɹ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.r",
+      "path": "/audio/en-us/letter-name-r.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "ar",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.f",
+      "path": "/audio/en-us/phoneme-f.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "f",
+      "ipa": "/f/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.f",
+      "path": "/audio/en-us/letter-name-f.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "ef",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.red",
+      "path": "/audio/en-us/word-red.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "red",
+      "ipa": "/ɹɛd/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.rod",
+      "path": "/audio/en-us/word-rod.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "rod",
+      "ipa": "/ɹɑd/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.fog",
+      "path": "/audio/en-us/word-fog.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "fog",
+      "ipa": "/fɑɡ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.run",
+      "path": "/audio/en-us/word-run.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "run",
+      "ipa": "/ɹʌn/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.I",
+      "path": "/audio/en-us/word-I.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "I",
+      "ipa": "/aɪ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.i-run",
+      "path": "/audio/en-us/sentence-i-run.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I run.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.i-dig",
+      "path": "/audio/en-us/sentence-i-dig.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I dig.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-cap-is-red",
+      "path": "/audio/en-us/sentence-the-cap-is-red.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the cap is red.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-rod-is-big",
+      "path": "/audio/en-us/sentence-the-rod-is-big.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the rod is big.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.l",
+      "path": "/audio/en-us/phoneme-l.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "l",
+      "ipa": "/l/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.l",
+      "path": "/audio/en-us/letter-name-l.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "el",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.leg",
+      "path": "/audio/en-us/word-leg.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "leg",
+      "ipa": "/lɛɡ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.log",
+      "path": "/audio/en-us/word-log.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "log",
+      "ipa": "/lɑɡ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.hill",
+      "path": "/audio/en-us/word-hill.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "hill",
+      "ipa": "/hɪl/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.in",
+      "path": "/audio/en-us/word-in.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "in",
+      "ipa": "/ɪn/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.on",
+      "path": "/audio/en-us/word-on.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "on",
+      "ipa": "/ɑn/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-pen-is-in-the-cup",
+      "path": "/audio/en-us/sentence-the-pen-is-in-the-cup.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the pen is in the cup.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-hat-is-on-the-bed",
+      "path": "/audio/en-us/sentence-the-hat-is-on-the-bed.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the hat is on the bed.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-kid-is-on-the-hill",
+      "path": "/audio/en-us/sentence-the-kid-is-on-the-hill.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the kid is on the hill.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-log-is-on-the-hill",
+      "path": "/audio/en-us/sentence-the-log-is-on-the-hill.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the log is on the hill.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.sock",
+      "path": "/audio/en-us/word-sock.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "sock",
+      "ipa": "/sɑk/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.duck",
+      "path": "/audio/en-us/word-duck.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "duck",
+      "ipa": "/dʌk/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.rock",
+      "path": "/audio/en-us/word-rock.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "rock",
+      "ipa": "/ɹɑk/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.lock",
+      "path": "/audio/en-us/word-lock.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "lock",
+      "ipa": "/lɑk/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.his",
+      "path": "/audio/en-us/word-his.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "his",
+      "ipa": "/hɪz/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.his-sock-is-red",
+      "path": "/audio/en-us/sentence-his-sock-is-red.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "his sock is red.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-duck-is-on-the-rock",
+      "path": "/audio/en-us/sentence-the-duck-is-on-the-rock.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the duck is on the rock.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.his-bag-is-big",
+      "path": "/audio/en-us/sentence-his-bag-is-big.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "his bag is big.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-lock-is-on-the-bag",
+      "path": "/audio/en-us/sentence-the-lock-is-on-the-bag.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the lock is on the bag.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.sh",
+      "path": "/audio/en-us/phoneme-sh.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "sh",
+      "ipa": "/ʃ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.ship",
+      "path": "/audio/en-us/word-ship.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "ship",
+      "ipa": "/ʃɪp/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.shop",
+      "path": "/audio/en-us/word-shop.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "shop",
+      "ipa": "/ʃɑp/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.fish",
+      "path": "/audio/en-us/word-fish.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "fish",
+      "ipa": "/fɪʃ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.dish",
+      "path": "/audio/en-us/word-dish.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "dish",
+      "ipa": "/dɪʃ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.shut",
+      "path": "/audio/en-us/word-shut.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "shut",
+      "ipa": "/ʃʌt/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.and",
+      "path": "/audio/en-us/word-and.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "and",
+      "ipa": "/ænd/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-fish-is-on-the-dish",
+      "path": "/audio/en-us/sentence-the-fish-is-on-the-dish.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the fish is on the dish.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.shut-the-shop",
+      "path": "/audio/en-us/sentence-shut-the-shop.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "shut the shop.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.a-ship-and-a-duck",
+      "path": "/audio/en-us/sentence-a-ship-and-a-duck.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "a ship and a duck.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.fish-and-nuts",
+      "path": "/audio/en-us/sentence-fish-and-nuts.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "fish and nuts.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.ch",
+      "path": "/audio/en-us/phoneme-ch.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "ch",
+      "ipa": "/tʃ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.chick",
+      "path": "/audio/en-us/word-chick.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "chick",
+      "ipa": "/tʃɪk/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.lunch",
+      "path": "/audio/en-us/word-lunch.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "lunch",
+      "ipa": "/lʌntʃ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.chop",
+      "path": "/audio/en-us/word-chop.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "chop",
+      "ipa": "/tʃɑp/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.check",
+      "path": "/audio/en-us/word-check.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "check",
+      "ipa": "/tʃɛk/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.not",
+      "path": "/audio/en-us/word-not.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "not",
+      "ipa": "/nɑt/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.it",
+      "path": "/audio/en-us/word-it.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "it",
+      "ipa": "/ɪt/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.it-is-not-hot",
+      "path": "/audio/en-us/sentence-it-is-not-hot.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "it is not hot.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-chick-is-not-big",
+      "path": "/audio/en-us/sentence-the-chick-is-not-big.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the chick is not big.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.chop-the-nuts",
+      "path": "/audio/en-us/sentence-chop-the-nuts.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "chop the nuts.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.check-his-bag",
+      "path": "/audio/en-us/sentence-check-his-bag.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "check his bag.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-lunch-is-hot",
+      "path": "/audio/en-us/sentence-the-lunch-is-hot.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the lunch is hot.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.th",
+      "path": "/audio/en-us/phoneme-th.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "th",
+      "ipa": "/θ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.bath",
+      "path": "/audio/en-us/word-bath.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "bath",
+      "ipa": "/bæθ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.math",
+      "path": "/audio/en-us/word-math.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "math",
+      "ipa": "/mæθ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.this",
+      "path": "/audio/en-us/word-this.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "this",
+      "ipa": "/ðɪs/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.that",
+      "path": "/audio/en-us/word-that.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "that",
+      "ipa": "/ðæt/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.thin",
+      "path": "/audio/en-us/word-thin.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "thin",
+      "ipa": "/θɪn/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.thick",
+      "path": "/audio/en-us/word-thick.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "thick",
+      "ipa": "/θɪk/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.this-is-a-bath",
+      "path": "/audio/en-us/sentence-this-is-a-bath.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "this is a bath.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.that-is-a-big-ship",
+      "path": "/audio/en-us/sentence-that-is-a-big-ship.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "that is a big ship.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.this-pen-is-thin",
+      "path": "/audio/en-us/sentence-this-pen-is-thin.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "this pen is thin.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.that-log-is-thick",
+      "path": "/audio/en-us/sentence-that-log-is-thick.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "that log is thick.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.w",
+      "path": "/audio/en-us/phoneme-w.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "w",
+      "ipa": "/w/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.w",
+      "path": "/audio/en-us/letter-name-w.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "double-you",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "phoneme.x",
+      "path": "/audio/en-us/phoneme-x.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "phoneme",
+      "text": "x",
+      "ipa": "/ks/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "letter-name.x",
+      "path": "/audio/en-us/letter-name-x.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "letter-name",
+      "text": "ex",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.wax",
+      "path": "/audio/en-us/word-wax.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "wax",
+      "ipa": "/wæks/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.box",
+      "path": "/audio/en-us/word-box.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "box",
+      "ipa": "/bɑks/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.six",
+      "path": "/audio/en-us/word-six.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "six",
+      "ipa": "/sɪks/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.fox",
+      "path": "/audio/en-us/word-fox.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "fox",
+      "ipa": "/fɑks/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.wet",
+      "path": "/audio/en-us/word-wet.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "wet",
+      "ipa": "/wɛt/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.win",
+      "path": "/audio/en-us/word-win.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "win",
+      "ipa": "/wɪn/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-fox-is-in-the-box",
+      "path": "/audio/en-us/sentence-the-fox-is-in-the-box.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the fox is in the box.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.six-pens",
+      "path": "/audio/en-us/sentence-six-pens.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "six pens.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.is-the-wax-hot",
+      "path": "/audio/en-us/sentence-is-the-wax-hot.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "is the wax hot?",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-hat-is-wet",
+      "path": "/audio/en-us/sentence-the-hat-is-wet.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the hat is wet.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.i-win",
+      "path": "/audio/en-us/sentence-i-win.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I win.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    }
+  ]
+}

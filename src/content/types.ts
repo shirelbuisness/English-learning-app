@@ -1,0 +1,178 @@
+/** Content types for curriculum data. Plain data only — no logic, no UI. */
+
+/** 'sentences' (reading short sentences for meaning, building sentences from words) is assessed only in units that have sentences. */
+export type Skill = 'listening' | 'gpc' | 'decoding' | 'spelling' | 'sentences';
+
+export type AudioContentType = 'phoneme' | 'letter-name' | 'word' | 'sentence';
+
+/**
+ * Audio lifecycle:
+ * - placeholder: development tone, not speech.
+ * - generated: new speech (TTS output or a human recording) that nobody has reviewed yet.
+ * - reviewed: a fluent reviewer confirmed the pronunciation.
+ * - approved: reviewed AND licensing evidence recorded; the only status eligible for release.
+ * - rejected: failed review; must be replaced.
+ */
+export type AudioReviewStatus = 'placeholder' | 'generated' | 'reviewed' | 'approved' | 'rejected';
+
+export interface AudioSource {
+  kind: 'placeholder' | 'tts' | 'human-recording';
+  /** Tool and exact version used to produce the file (TTS engine, recorder, ffmpeg). */
+  tool?: string;
+  toolVersion?: string;
+  /** TTS model and voice identifiers (e.g. revision hash) for reproducible regeneration. */
+  model?: string;
+  voiceId?: string;
+  /** Person who recorded the clip (human recordings), as named in their written release. */
+  speaker?: string;
+  createdOn?: string;
+}
+
+export interface AudioLicense {
+  /** License or legal basis for redistributing THIS file (e.g. "CC0-1.0 (speaker release)"). */
+  name: string;
+  /** Where the evidence is kept: URLs to license texts, release form location, etc. */
+  evidence: string[];
+  attribution?: string;
+  notes?: string;
+}
+
+export interface AudioAsset {
+  /** Stable asset ID referenced by content. Never reuse an ID for different audio. */
+  id: string;
+  /** Root-relative URL of the bundled file. Replacements keep the same path. */
+  path: string;
+  lang: 'en-US';
+  /** Voice or speaker label shown to reviewers; "placeholder-tone" for development tones. */
+  voice: string;
+  contentType: AudioContentType;
+  /** What the clip must say (word or letter name), and the intended phoneme for phoneme clips. */
+  text: string;
+  ipa?: string;
+  source: AudioSource;
+  license?: AudioLicense;
+  review: {
+    status: AudioReviewStatus;
+    reviewer?: string;
+    reviewedOn?: string;
+    notes?: string;
+  };
+}
+
+export interface Grapheme {
+  /** Stable ID, e.g. "g.s". */
+  id: string;
+  /** Lowercase grapheme shown to the learner. */
+  letter: string;
+  /** Phoneme in IPA (for documentation and reviewers). */
+  ipa: string;
+  /**
+   * General American letter name, spelled out for reviewers (e.g. "ess"). Absent for digraphs
+   * (sh, ch, th, ck, ll), which are two letters for one sound and have no name of their own.
+   */
+  letterName?: string;
+  soundAudioId: string;
+  nameAudioId?: string;
+  /** Short Hebrew guidance on producing/recognising the sound. */
+  hebrewSoundHint: string;
+}
+
+export interface Word {
+  /** Stable ID, e.g. "w.sat". */
+  id: string;
+  text: string;
+  /** Graphemes in reading order. Every one must be taught before the word is decoded. */
+  graphemeIds: string[];
+  audioId: string;
+  /**
+   * - picture (default): concrete word with an illustration; used for listening (choose the picture)
+   *   and decoding (read, choose the picture) questions.
+   * - function: decodable word without a good picture (small words, verbs, adjectives: in, on,
+   *   big, run). Taught by sound and Hebrew meaning, blended, spelled and read in sentences.
+   * - heart: high-frequency word that cannot be sounded out with the graphemes taught so far
+   *   (a, the, is, I, his). Learned as a whole ("by heart") and read only inside sentences.
+   */
+  kind?: 'picture' | 'function' | 'heart';
+  /** Key of the illustration rendered by the UI (picture words). "emoji:…" renders that emoji. */
+  imageId?: string;
+  /** Short Hebrew meaning. */
+  hebrewMeaning: string;
+  /** One-sentence Hebrew explanation; "{w}" marks where the English word is rendered (LTR). */
+  hebrewExplanation: string;
+  /**
+   * Oral vocabulary only: taught for listening and meaning, never decoded or spelled in this unit
+   * (e.g. it needs graphemes not yet taught). graphemeIds may then be empty.
+   */
+  oralOnly?: boolean;
+}
+
+/** A short sentence built only from taught words. */
+export interface Sentence {
+  /** Stable ID, e.g. "s.the-sun-is-hot". */
+  id: string;
+  /** Exact text shown to the learner (lowercase except "I"; capitals are not yet taught). */
+  text: string;
+  /** The words in order. plural: the word plus a final "s" (pens). */
+  tokens: { wordId: string; plural?: boolean }[];
+  /** Final punctuation; default ".". */
+  end?: '.' | '?';
+  hebrewMeaning: string;
+  audioId: string;
+}
+
+/** Teacher-facing notes for the lesson document (docs/curriculum). Not shown in the app. */
+export interface LessonNotes {
+  /** One learning goal, in Hebrew. */
+  goalHe: string;
+  /** How the language works here (the explanation an excellent teacher gives), in Hebrew. */
+  explanationHe: string;
+  /** Hands-on phonics activity (demonstration, blending, reading, writing), in Hebrew. */
+  phonicsActivityHe: string;
+  /** Typical mistakes and the feedback to give. */
+  commonErrors: { errorHe: string; feedbackHe: string }[];
+  /** Adaptation per learner profile (starting point, pace, practice), in Hebrew. */
+  profiles: { age8: string; age10: string; age13: string };
+}
+
+export interface Unit {
+  id: string;
+  /** Short Hebrew title (no English letters; the UI renders the unit's letters separately, LTR). */
+  titleHe: string;
+  /** Units that must be completed first. Their graphemes and words count as already taught. */
+  prerequisiteUnitIds: string[];
+  /** Optional short retrieval practice of earlier material at the start of the unit. */
+  review?: {
+    graphemeIds: string[]; // sound → letter recognition
+    wordIds: string[]; // decoding of earlier words
+    sentenceIds?: string[]; // reading of earlier sentences for meaning
+  };
+  /** Graphemes in teaching order. */
+  graphemes: Grapheme[];
+  /** Words in the order their meaning is introduced. */
+  words: Word[];
+  /** Graphemes are introduced in these groups; practice follows each group. */
+  graphemeGroups: string[][];
+  /** Sentences in teaching order (read for meaning, then built from word tiles). */
+  sentences?: Sentence[];
+  /**
+   * Sentence IDs practised (read for meaning, then built from word tiles). Sentences not listed
+   * here are met first in the assessment, so reading them is a true independent demonstration.
+   */
+  sentenceBuildIds?: string[];
+  /**
+   * Blending demonstrations per grapheme group (default: every newly decodable word). Later words
+   * go straight to guided reading, where the "play the sounds" hint is always available.
+   */
+  blendDemosPerGroup?: number;
+  notes?: LessonNotes;
+  /** Words used for guided spelling practice. */
+  spellingPracticeWordIds: string[];
+  /** Independent assessment items, one list per skill. */
+  assessment: {
+    listening: string[]; // word IDs
+    gpc: string[]; // grapheme IDs
+    decoding: string[]; // word IDs
+    spelling: string[]; // word IDs
+    sentences?: string[]; // sentence IDs: read and choose the Hebrew meaning
+  };
+}

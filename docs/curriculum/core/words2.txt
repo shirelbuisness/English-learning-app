@@ -1,0 +1,501 @@
+# tier 2 (words 501–1000)
+sunday|יום ראשון|noun
+monday|יום שני|noun
+tuesday|יום שלישי|noun
+wednesday|יום רביעי|noun
+thursday|יום חמישי|noun
+friday|יום שישי|noun
+saturday|שבת (היום)|noun
+weekend|סוף שבוע|noun
+eleven|אחד עשר|num
+twelve|שנים עשר|num
+thirteen|שלושה עשר|num
+fourteen|ארבעה עשר|num
+fifteen|חמישה עשר|num
+twenty|עשרים|num
+thirty|שלושים|num
+fifty|חמישים|num
+hundred|מאה|num
+thousand|אלף|num
+half|חצי|noun
+second|שני / שנייה|adj
+third|שלישי|adj
+fourth|רביעי|adj
+twice|פעמיים|adv
+once|פעם אחת|adv
+few|מעט|det
+whole|שלם|adj
+own|שלי / עצמי|adj
+else|אחר / עוד|adv
+such|כזה|det
+yet|עדיין / בכל זאת|adv
+ago|לפני (זמן)|adv
+soon|בקרוב|adv
+later|אחר כך|adv
+late|מאוחר|adj
+early|מוקדם|adj
+far|רחוק|adv
+quite|די|adv
+anyway|בכל מקרה|adv
+almost|כמעט|adv
+probably|כנראה|adv
+finally|סוף סוף|adv
+suddenly|פתאום|adv
+usually|בדרך כלל|adv
+immediately|מיד|adv
+recently|לאחרונה|adv
+especially|במיוחד|adv
+simply|פשוט|adv
+exactly|בדיוק|adv
+forever|לנצח|adv
+ever|אי פעם|adv
+instead|במקום זה|adv
+however|עם זאת|adv
+therefore|לכן|adv
+otherwise|אחרת|adv
+besides|חוץ מזה|adv
+against|נגד|prep
+during|במהלך|prep
+within|בתוך|prep
+towards|לכיוון|prep
+among|בין (רבים)|prep
+across|מעבר / לרוחב|prep
+above|מעל|prep
+below|מתחת|prep
+beyond|מעבר ל־|prep
+onto|על גבי|prep
+per|לכל|prep
+though|אם כי|conj
+although|למרות ש|conj
+unless|אלא אם כן|conj
+whether|אם (או לא)|conj
+either|אחד משניים / גם|det
+neither|אף אחד משניים|det
+nor|וגם לא|conj
+whatever|מה שלא|pron
+whose|של מי|det
+none|אף אחד / כלום|pron
+nobody|אף אחד|pron
+somebody|מישהו|pron
+everybody|כולם|pron
+anyone|מישהו (בשאלה)|pron
+itself|בעצמו (דבר)|pron
+themselves|בעצמם|pron
+ourselves|בעצמנו|pron
+herself|בעצמה|pron
+himself|בעצמו|pron
+anywhere|בכל מקום|adv
+everywhere|בכל מקום|adv
+nowhere|בשום מקום|adv
+somewhere|איפשהו|adv
+somehow|איכשהו|adv
+said|אמר|verb
+told|סיפר / אמר|verb
+made|עשה / יצר|verb
+done|עשוי / גמור|verb
+gave|נתן|verb
+took|לקח|verb
+came|בא|verb
+went|הלך|verb
+saw|ראה|verb
+heard|שמע|verb
+knew|ידע|verb
+thought|חשב|verb
+found|מצא|verb
+felt|הרגיש|verb
+kept|שמר|verb
+left|עזב / שמאל|verb
+met|פגש|verb
+brought|הביא|verb
+bought|קנה|verb
+sent|שלח|verb
+paid|שילם|verb
+ran|רץ|verb
+held|החזיק|verb
+spoke|דיבר|verb
+understood|הבין|verb
+wrote|כתב|verb
+ate|אכל|verb
+fell|נפל|verb
+caught|תפס|verb
+broke|שבר|verb
+began|התחיל|verb
+grew|גדל|verb
+sat|ישב|verb
+stood|עמד|verb
+lost|אבד / הפסיד|verb
+care|לטפל / אכפת|verb
+matter|לא משנה / עניין|verb
+trust|לסמוך|verb
+become|להפוך ל־|verb
+promise|להבטיח|verb
+touch|לגעת|verb
+drive|לנהוג|verb
+seem|להיראות|verb
+hang|לתלות|verb
+return|לחזור / להחזיר|verb
+explain|להסביר|verb
+wonder|להתפלא / לתהות|verb
+imagine|לדמיין|verb
+expect|לצפות|verb
+protect|להגן|verb
+relax|להירגע|verb
+continue|להמשיך|verb
+support|לתמוך|verb
+reach|להגיע ל־|verb
+escape|לברוח|verb
+press|ללחוץ|verb
+allow|להרשות|verb
+admit|להודות|verb
+kick|לבעוט|verb
+raise|להרים / לגדל|verb
+serve|להגיש / לשרת|verb
+feed|להאכיל|verb
+prepare|להכין / להתכונן|verb
+prefer|להעדיף|verb
+lift|להרים|verb
+create|ליצור|verb
+suggest|להציע|verb
+enter|להיכנס|verb
+remind|להזכיר|verb
+paint|לצבוע|verb
+manage|לנהל / להצליח|verb
+celebrate|לחגוג|verb
+appear|להופיע|verb
+arrive|להגיע|verb
+solve|לפתור|verb
+receive|לקבל|verb
+remove|להסיר|verb
+collect|לאסוף|verb
+defend|להגן|verb
+avoid|להימנע|verb
+fail|להיכשל|verb
+smell|להריח / ריח|verb
+fly|לעוף|verb
+repeat|לחזור על|verb
+sound|להישמע / צליל|noun
+business|עסק|noun
+office|משרד|noun
+chance|הזדמנות|noun
+fun|כיף|noun
+truth|אמת|noun
+reason|סיבה|noun
+team|קבוצה / צוות|noun
+fact|עובדה|noun
+plan|תוכנית|noun
+sort|סוג|noun
+parents|הורים|noun
+uncle|דוד|noun
+cousin|בן דוד|noun
+neighbor|שכן|noun
+company|חברה / אורחים|noun
+earth|כדור הארץ / אדמה|noun
+top|ראש / פסגה|noun
+voice|קול|noun
+dream|חלום|noun
+sign|שלט / סימן|noun
+secret|סוד|noun
+future|עתיד|noun
+step|צעד / שלב|noun
+piece|חתיכה|noun
+land|ארץ / קרקע|noun
+state|מצב / מדינה|noun
+law|חוק|noun
+choice|בחירה|noun
+pain|כאב|noun
+mistake|טעות|noun
+age|גיל|noun
+ship|ספינה|noun
+history|היסטוריה|noun
+station|תחנה|noun
+message|הודעה|noun
+middle|אמצע|noun
+ring|טבעת|noun
+attention|תשומת לב|noun
+space|מקום / חלל|noun
+test|מבחן / בדיקה|noun
+group|קבוצה|noun
+fear|פחד|noun
+peace|שלום (שקט)|noun
+force|כוח|noun
+area|אזור|noun
+surprise|הפתעה|noun
+boat|סירה|noun
+mark|סימן / ציון|noun
+accident|תאונה|noun
+record|הקלטה / שיא|noun
+bank|בנק|noun
+trip|טיול|noun
+list|רשימה|noun
+brain|מוח|noun
+service|שירות|noun
+respect|כבוד|noun
+ice|קרח|noun
+card|כרטיס|noun
+wall|קיר|noun
+seat|מושב|noun
+machine|מכונה|noun
+art|אמנות|noun
+pleasure|הנאה|noun
+joke|בדיחה|noun
+village|כפר|noun
+field|שדה|noun
+decision|החלטה|noun
+south|דרום|noun
+north|צפון|noun
+east|מזרח|noun
+west|מערב|noun
+island|אי|noun
+glass|כוס זכוכית / זכוכית|noun
+beginning|התחלה|noun
+cash|מזומן|noun
+difference|הבדל|noun
+plane|מטוס|noun
+gift|מתנה|noun
+truck|משאית|noun
+board|לוח|noun
+rules|חוקים / כללים|noun
+experience|ניסיון|noun
+planet|כוכב לכת|noun
+summer|קיץ|noun
+winter|חורף|noun
+spring|אביב|noun
+address|כתובת|noun
+match|גפרור / התאמה|noun
+type|סוג|noun
+race|מרוץ|noun
+price|מחיר|noun
+action|פעולה|noun
+spot|נקודה / כתם|noun
+dollars|דולרים|noun
+chicken|עוף|noun
+gas|גז / דלק|noun
+energy|אנרגיה|noun
+taste|טעם|noun
+prince|נסיך|noun
+form|טופס / צורה|noun
+throat|גרון|noun
+hole|חור|noun
+lock|מנעול|noun
+level|רמה|noun
+memory|זיכרון|noun
+interest|עניין|noun
+bathroom|חדר אמבטיה|noun
+flight|טיסה|noun
+nature|טבע|noun
+neck|צוואר|noun
+camp|מחנה / קייטנה|noun
+shame|בושה|noun
+beauty|יופי|noun
+stone|אבן|noun
+plenty|הרבה|noun
+skin|עור|noun
+faith|אמונה|noun
+bottom|תחתית|noun
+hall|אולם / מסדרון|noun
+corner|פינה|noun
+note|פתק / הערה|noun
+language|שפה|noun
+restaurant|מסעדה|noun
+speed|מהירות|noun
+health|בריאות|noun
+advice|עצה|noun
+rule|כלל|noun
+practice|תרגול|noun
+copy|העתק|noun
+cake|עוגה|noun
+breath|נשימה|noun
+challenge|אתגר|noun
+market|שוק|noun
+meat|בשר|noun
+student|תלמיד|noun
+strength|כוח|noun
+size|גודל|noun
+color|צבע|noun
+bridge|גשר|noun
+example|דוגמה|noun
+trick|תעלול|noun
+science|מדעים|noun
+teeth|שיניים|noun
+tooth|שן|noun
+oil|שמן|noun
+view|נוף / דעה|noun
+guest|אורח|noun
+opinion|דעה|noun
+heat|חום|noun
+ticket|כרטיס|noun
+cream|שמנת / קרם|noun
+noise|רעש|noun
+nuts|אגוזים|noun
+season|עונה|noun
+joy|שמחה|noun
+distance|מרחק|noun
+happiness|אושר|noun
+desk|שולחן כתיבה|noun
+weight|משקל|noun
+member|חבר (בקבוצה)|noun
+model|דגם|noun
+medicine|תרופה|noun
+weather|מזג אוויר|noun
+fingers|אצבעות|noun
+path|שביל|noun
+style|סגנון|noun
+community|קהילה|noun
+speech|נאום|noun
+lake|אגם|noun
+roof|גג|noun
+sugar|סוכר|noun
+damage|נזק|noun
+silence|שקט|noun
+success|הצלחה|noun
+amount|כמות|noun
+safety|בטיחות|noun
+block|גוש / בלוק|noun
+chest|חזה / ארגז|noun
+journey|מסע|noun
+stomach|בטן|noun
+gate|שער|noun
+page|עמוד|noun
+castle|טירה|noun
+storm|סערה|noun
+hill|גבעה|noun
+lesson|שיעור|noun
+pocket|כיס|noun
+farm|חווה|noun
+bike|אופניים|noun
+tongue|לשון|noun
+plant|צמח|noun
+warning|אזהרה|noun
+bedroom|חדר שינה|noun
+airport|שדה תעופה|noun
+woods|יער|noun
+period|תקופה|noun
+map|מפה|noun
+direction|כיוון|noun
+families|משפחות|noun
+meal|ארוחה|noun
+plate|צלחת|noun
+soup|מרק|noun
+traffic|תנועה (בכביש)|noun
+courage|אומץ|noun
+disease|מחלה|noun
+nation|אומה|noun
+victory|ניצחון|noun
+neighborhood|שכונה|noun
+lips|שפתיים|noun
+midnight|חצות|noun
+mail|דואר|noun
+dawn|עלות השחר|noun
+wood|עץ (חומר)|noun
+vacation|חופשה|noun
+mirror|מראה|noun
+iron|ברזל|noun
+monkey|קוף|noun
+miracle|נס|noun
+result|תוצאה|noun
+desert|מדבר|noun
+zero|אפס|num
+candy|ממתק|noun
+bone|עצם|noun
+edge|קצה|noun
+holiday|חג|noun
+tip|טיפ / קצה|noun
+friendship|ידידות|noun
+surface|משטח|noun
+dust|אבק|noun
+coast|חוף|noun
+material|חומר|noun
+rice|אורז|noun
+cow|פרה|noun
+goal|מטרה / שער|noun
+expert|מומחה|noun
+score|ציון / תוצאה|noun
+row|שורה|noun
+wheel|גלגל|noun
+fruit|פרי|noun
+button|כפתור|noun
+pot|סיר|noun
+progress|התקדמות|noun
+snake|נחש|noun
+sentence|משפט|noun
+shadow|צל|noun
+wave|גל|noun
+cheese|גבינה|noun
+sweet|מתוק|adj
+quick|מהיר|adj
+careful|זהיר|adj
+calm|רגוע|adj
+wonderful|נפלא|adj
+amazing|מדהים|adj
+strange|מוזר|adj
+worse|גרוע יותר|adj
+terrible|נורא|adj
+dangerous|מסוכן|adj
+fair|הוגן|adj
+simple|פשוט|adj
+interesting|מעניין|adj
+single|יחיד / אחד|adj
+normal|רגיל|adj
+present|נוכח / מתנה|adj
+certain|בטוח / מסוים|adj
+deep|עמוק|adj
+difficult|קשה|adj
+smart|חכם|adj
+broken|שבור|adj
+honest|ישר|adj
+proud|גאה|adj
+rich|עשיר|adj
+poor|עני|adj
+glad|שמח|adj
+scared|מפחד|adj
+upset|נסער|adj
+worried|מודאג|adj
+missing|חסר|adj
+perfect|מושלם|adj
+serious|רציני|adj
+possible|אפשרי|adj
+impossible|בלתי אפשרי|adj
+huge|ענק|adj
+tiny|זעיר|adj
+large|גדול|adj
+heavy|כבד|adj
+warm|חם נעים|adj
+cool|קריר|adj
+fresh|טרי|adj
+soft|רך|adj
+bright|בהיר|adj
+flat|שטוח|adj
+wide|רחב|adj
+round|עגול|adj
+sharp|חד|adj
+smooth|חלק|adj
+dirty|מלוכלך|adj
+silent|שקט|adj
+wild|פראי|adj
+brave|אמיץ|adj
+silly|טיפשי|adj
+lonely|בודד|adj
+weak|חלש|adj
+excited|נרגש|adj
+bored|משועמם|adj
+excellent|מצוין|adj
+delicious|טעים מאוד|adj
+healthy|בריא|adj
+expensive|יקר|adj
+cheap|זול|adj
+natural|טבעי|adj
+common|נפוץ|adj
+main|עיקרי|adj
+necessary|נחוץ|adj
+correct|נכון|adj
+several|כמה|det
+familiar|מוכר|adj
+famous|מפורסם|adj
+favorite|אהוב|adj
+local|מקומי|adj
+brown|חום (צבע)|adj
+pink|ורוד|adj
+purple|סגול|adj
+orange|כתום|adj
+gray|אפור|adj
+silver|כסף (צבע)|adj

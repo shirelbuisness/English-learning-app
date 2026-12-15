@@ -1,0 +1,501 @@
+# word|hebrew|tag|note   (tag: pron det q aux verb noun adj adv prep conj num int; note ⚠ = needs owner decision)
+i|אני|pron
+you|אתה / אתם|pron
+he|הוא|pron
+she|היא|pron|⚠ רק ליחס למשפחה (אמא, אחות)
+it|זה / זאת (דבר)|pron
+we|אנחנו|pron
+they|הם|pron
+me|אותי / לי|pron
+him|אותו / לו|pron
+her|אותה / לה / שלה|pron|⚠
+us|אותנו / לנו|pron
+them|אותם / להם|pron
+my|שלי|det
+your|שלך / שלכם|det
+his|שלו|det
+our|שלנו|det
+their|שלהם|det
+this|זה (קרוב)|det
+that|ההוא / זה (רחוק)|det
+these|אלה (קרוב)|det
+those|אלה (רחוק)|det
+who|מי|q
+what|מה|q
+where|איפה|q
+when|מתי|q
+why|למה|q
+how|איך|q
+which|איזה|q
+myself|בעצמי|pron
+yourself|בעצמך|pron
+someone|מישהו|pron
+something|משהו|pron
+anything|כל דבר|pron
+nothing|שום דבר|pron
+everything|הכול|pron
+everyone|כולם|pron
+the|ה׳ הידיעה|det
+a|אחד / איזשהו|det
+an|אחד / איזשהו (לפני תנועה)|det
+and|ו־|conj
+or|או|conj
+but|אבל|conj
+so|אז / כל כך|conj
+if|אם|conj
+because|כי / בגלל|conj
+as|כמו / בזמן ש|conj
+of|של|prep
+to|אל / ל־|prep
+in|בתוך / ב־|prep
+on|על|prep
+at|ב־ (מקום / שעה)|prep
+by|ליד / על ידי|prep
+for|בשביל / ל־|prep
+with|עם|prep
+from|מ־|prep
+up|למעלה|adv
+down|למטה|adv
+out|החוצה|adv
+off|כבוי / מעל|adv
+over|מעל / על פני|prep
+into|אל תוך|prep
+about|על / בערך|prep
+after|אחרי|prep
+before|לפני|prep
+again|שוב|adv
+then|אז / אחר כך|adv
+now|עכשיו|adv
+here|כאן|adv
+there|שם|adv
+not|לא (בתוך משפט)|adv
+no|לא / אין|int
+yes|כן|int
+all|הכול / כל|det
+some|קצת / כמה|det
+any|כלשהו|det
+many|הרבה (נספרים)|det
+much|הרבה (לא נספרים)|det
+more|עוד / יותר|adv
+most|רוב / הכי|det
+other|אחר|adj
+another|עוד אחד|det
+every|כל|det
+each|כל אחד|det
+both|שניהם|det
+only|רק|adv
+just|בדיוק / רק|adv
+very|מאוד|adv
+too|גם / מדי|adv
+also|גם|adv
+still|עדיין|adv
+even|אפילו|adv
+than|מאשר|conj
+like|כמו|prep
+under|מתחת|prep
+between|בין|prep
+through|דרך|prep
+around|מסביב|prep
+away|רחוק / הלאה|adv
+back|אחורה / חזרה|adv
+until|עד ש|conj
+while|בזמן ש|conj
+since|מאז|conj
+without|בלי|prep
+inside|בפנים|adv
+outside|בחוץ|adv
+behind|מאחורי|prep
+near|קרוב|prep
+along|לאורך / יחד|prep
+together|ביחד|adv
+already|כבר|adv
+always|תמיד|adv
+never|אף פעם|adv
+often|לעיתים קרובות|adv
+sometimes|לפעמים|adv
+maybe|אולי|adv
+really|באמת|adv
+well|טוב (פתיח)|adv
+enough|מספיק|adv
+hello|שלום|int
+hi|היי|int
+bye|להתראות|int
+please|בבקשה|int
+thanks|תודה|int
+sorry|סליחה / מצטער|int
+okay|בסדר|int
+welcome|ברוך הבא|int
+sure|בטח / בטוח|adv
+am|אני נמצא / אני|aux
+is|הוא נמצא / הוא|aux
+are|אתם נמצאים / אתם|aux
+was|היה|aux
+were|היו|aux
+be|להיות|aux
+have|יש לי / לקחת|aux
+has|יש לו|aux
+had|היה לי|aux
+do|לעשות / (עוזר בשאלה)|aux
+does|עושה / (עוזר בשאלה)|aux
+did|עשה / (עוזר בשאלה)|aux
+can|יכול|aux
+could|היה יכול|aux
+will|יהיה / ירצה|aux
+would|היה (מתנה)|aux
+should|צריך (מומלץ)|aux
+must|חייב|aux
+may|מותר / אולי|aux
+might|אולי|aux
+go|ללכת|verb
+get|לקבל / להשיג|verb
+make|לעשות / ליצור|verb
+know|לדעת|verb
+think|לחשוב|verb
+see|לראות|verb
+come|לבוא|verb
+want|לרצות|verb
+look|להסתכל|verb
+use|להשתמש|verb
+find|למצוא|verb
+give|לתת|verb
+tell|לספר / להגיד|verb
+say|לומר|verb
+work|לעבוד / עבודה|verb
+call|להתקשר / לקרוא|verb
+try|לנסות|verb
+ask|לשאול / לבקש|verb
+need|לצורך|verb
+feel|להרגיש|verb
+leave|לעזוב / לצאת|verb
+put|לשים|verb
+mean|להתכוון / לסמל|verb
+keep|לשמור|verb
+let|לתת / לאפשר|verb
+start|להתחיל|verb
+help|לעזור|verb
+talk|לדבר / לשוחח|verb
+turn|להסתובב / לפנות|verb
+show|להראות|verb
+hear|לשמוע|verb
+listen|להקשיב|verb
+play|לשחק|verb
+run|לרוץ|verb
+move|לזוז / להזיז|verb
+live|לגור / לחיות|verb
+believe|להאמין|verb
+bring|להביא|verb
+happen|לקרות|verb
+write|לכתוב|verb
+read|לקרוא|verb
+sit|לשבת|verb
+stand|לעמוד|verb
+lose|לאבד / להפסיד|verb
+pay|לשלם|verb
+meet|לפגוש|verb
+learn|ללמוד|verb
+teach|ללמד|verb
+change|לשנות / לשנות|verb
+understand|להבין|verb
+watch|להתבונן / לשמור על|verb
+follow|ללכת אחרי|verb
+stop|לעצור|verb
+speak|לדבר|verb
+spend|לבלות / להוציא|verb
+grow|לגדול|verb
+open|לפתוח|verb
+close|לסגור|verb
+shut|לסגור|verb
+walk|ללכת ברגל|verb
+win|לנצח|verb
+remember|לזכור|verb
+forget|לשכוח|verb
+wait|לחכות|verb
+send|לשלוח|verb
+build|לבנות|verb
+stay|להישאר|verb
+fall|ליפול|verb
+cut|לחתוך|verb
+pass|להעביר / לעבור|verb
+sell|למכור|verb
+buy|לקנות|verb
+decide|להחליט|verb
+pick|לבחור / לקטוף|verb
+eat|לאכול|verb
+drink|לשתות|verb
+sleep|לישון|verb
+wake|להתעורר|verb
+wash|לשטוף / להתרחץ|verb
+take|לקחת|verb
+hope|לקוות|verb
+wish|לאחל / לייחל|verb
+laugh|לצחוק|verb
+fix|לתקן|verb
+fill|למלא|verb
+hold|להחזיק|verb
+throw|לזרוק|verb
+catch|לתפוס|verb
+drop|להפיל / ליפול|verb
+push|לדחוף|verb
+pull|למשוך|verb
+carry|לשאת|verb
+pray|להתפלל|verb
+cook|לבשל|verb
+answer|לענות / תשובה|verb
+count|לספור|verb
+enjoy|ליהנות|verb
+worry|לדאוג|verb
+finish|לסיים|verb
+check|לבדוק|verb
+save|להציל / לחסוך|verb
+share|לחלוק / לשתף|verb
+hide|להסתיר|verb
+wear|ללבוש|verb
+break|לשבור|verb
+join|להצטרף|verb
+study|ללמוד (לימודים)|verb
+pack|לארוז|verb
+hurt|לכאוב / לפגוע|verb
+rest|לנוח|verb
+jump|לקפוץ|verb
+climb|לטפס|verb
+swim|לשחות|verb
+draw|לצייר|verb
+clean|לנקות|verb
+visit|לבקר|verb
+invite|להזמין|verb
+sing|לשיר|verb|⚠ זמירות כן, מוזיקה פופולרית לא
+dip|לטבול|verb
+add|להוסיף|verb
+mix|לערבב|verb
+cry|לבכות|verb
+smile|לחייך|verb
+shout|לצעוק|verb
+choose|לבחור|verb
+bake|לאפות|verb
+day|יום|noun
+night|לילה|noun
+morning|בוקר|noun
+afternoon|אחר הצהריים|noun
+evening|ערב|noun
+week|שבוע|noun
+month|חודש|noun
+year|שנה|noun
+time|זמן / פעם|noun
+today|היום|noun
+tomorrow|מחר|noun
+yesterday|אתמול|noun
+minute|דקה|noun
+hour|שעה|noun
+moment|רגע|noun
+man|גבר / אדם|noun
+men|גברים / אנשים|noun
+boy|ילד / בן|noun
+boys|ילדים / בנים|noun
+kid|ילד|noun
+child|ילד / ילדה|noun
+children|ילדים|noun
+friend|חבר|noun
+people|אנשים|noun
+person|אדם|noun
+father|אבא (רשמי)|noun
+dad|אבא|noun
+brother|אח|noun
+son|בן|noun
+family|משפחה|noun
+teacher|מורה / מלמד|noun
+baby|תינוק|noun
+guy|בחור|noun
+sir|אדוני|noun
+grandfather|סבא|noun
+mother|אמא (רשמי)|noun|⚠ נשים
+mom|אמא|noun|⚠ נשים
+sister|אחות|noun|⚠ נשים
+doctor|רופא|noun
+king|מלך|noun
+name|שם|noun
+home|בית (מקום מגורים)|noun
+house|בית|noun
+room|חדר|noun
+door|דלת|noun
+window|חלון|noun
+kitchen|מטבח|noun
+garden|גינה|noun
+school|בית ספר|noun
+class|כיתה / שיעור|noun
+street|רחוב|noun
+city|עיר|noun
+town|עיירה|noun
+country|מדינה / ארץ|noun
+world|עולם|noun
+place|מקום|noun
+road|כביש / דרך|noun
+shop|חנות|noun
+building|בניין|noun
+floor|רצפה / קומה|noun
+table|שולחן|noun
+chair|כיסא|noun
+bed|מיטה|noun
+hospital|בית חולים|noun
+park|פארק / גן|noun
+book|ספר|noun
+paper|נייר|noun
+pen|עט|noun
+pencil|עיפרון|noun
+bag|תיק|noun
+car|מכונית|noun
+bus|אוטובוס|noun
+train|רכבת|noun
+phone|טלפון|noun|⚠ סוג הטלפון
+water|מים|noun
+food|אוכל|noun
+bread|לחם|noun
+milk|חלב|noun
+egg|ביצה|noun
+apple|תפוח|noun
+tea|תה|noun
+coffee|קפה|noun
+juice|מיץ|noun
+dinner|ארוחת ערב|noun
+lunch|ארוחת צהריים|noun
+breakfast|ארוחת בוקר|noun
+cup|כוס|noun
+dish|צלחת / מנה|noun
+bottle|בקבוק|noun
+money|כסף|noun
+key|מפתח|noun
+box|קופסה|noun
+ball|כדור|noun
+hat|כובע|noun
+coat|מעיל|noun
+shirt|חולצה|noun
+shoes|נעליים|noun
+picture|תמונה|noun
+word|מילה|noun
+number|מספר|noun
+letter|אות / מכתב|noun
+story|סיפור|noun
+game|משחק|noun
+idea|רעיון|noun
+problem|בעיה|noun
+question|שאלה|noun
+thing|דבר|noun
+way|דרך|noun
+life|חיים|noun
+job|עבודה / משרה|noun
+part|חלק|noun
+side|צד|noun
+end|סוף|noun
+line|שורה / קו|noun
+light|אור / מנורה|noun
+fire|אש|noun
+air|אוויר|noun
+sun|שמש|noun
+moon|ירח|noun
+star|כוכב|noun
+sky|שמיים|noun
+rain|גשם|noun
+snow|שלג|noun
+wind|רוח|noun
+sea|ים|noun
+tree|עץ|noun
+flower|פרח|noun
+mountain|הר|noun
+river|נהר|noun
+ground|אדמה / קרקע|noun
+rock|סלע / אבן|noun
+fish|דג|noun
+bird|ציפור|noun
+cat|חתול|noun
+horse|סוס|noun
+sheep|כבשה / כבשים|noun
+lion|אריה|noun
+head|ראש|noun
+hand|יד|noun
+hands|ידיים|noun
+eye|עין|noun
+eyes|עיניים|noun
+face|פנים|noun
+hair|שיער|noun
+body|גוף|noun
+mouth|פה|noun
+heart|לב|noun
+foot|כף רגל|noun
+feet|כפות רגליים|noun
+nose|אף|noun
+ear|אוזן|noun
+trouble|צרה / בעיה|noun
+good|טוב|adj
+bad|רע|adj
+big|גדול|adj
+small|קטן|adj
+little|קטן / מעט|adj
+old|זקן / ישן|adj
+new|חדש|adj
+young|צעיר|adj
+long|ארוך|adj
+short|קצר / נמוך|adj
+tall|גבוה (אדם)|adj
+high|גבוה (מקום)|adj
+hot|חם|adj
+cold|קר|adj
+wet|רטוב|adj
+dry|יבש|adj
+happy|שמח|adj
+sad|עצוב|adj
+sick|חולה|adj
+tired|עייף|adj
+afraid|מפחד|adj
+angry|כועס|adj
+mad|כועס|adj
+hungry|רעב|adj
+thirsty|צמא|adj
+ready|מוכן|adj
+right|נכון / ימין|adj
+wrong|לא נכון / שגוי|adj
+true|אמיתי / נכון|adj
+real|אמיתי|adj
+same|אותו דבר|adj
+different|שונה|adj
+first|ראשון|adj
+last|אחרון / שעבר|adj
+next|הבא|adj
+great|נהדר|adj
+nice|נחמד|adj
+best|הכי טוב|adj
+better|טוב יותר|adj
+fine|בסדר / מצוין|adj
+easy|קל|adj
+hard|קשה|adj
+free|חופשי / חינם|adj
+full|מלא|adj
+empty|ריק|adj
+dark|חשוך|adj
+quiet|שקט|adj
+loud|רועש|adj
+strong|חזק|adj
+special|מיוחד|adj
+important|חשוב|adj
+beautiful|יפה|adj
+funny|מצחיק|adj
+busy|עסוק|adj
+safe|בטוח (לא מסוכן)|adj
+slow|איטי|adj
+fast|מהיר|adj
+thin|דק / רזה|adj
+thick|עבה|adj
+red|אדום|adj
+blue|כחול|adj
+black|שחור|adj
+white|לבן|adj
+green|ירוק|adj
+yellow|צהוב|adj
+one|אחד|num
+two|שניים|num
+three|שלושה|num
+four|ארבעה|num
+five|חמישה|num
+six|שישה|num
+seven|שבעה|num
+eight|שמונה|num
+nine|תשעה|num
+ten|עשרה|num

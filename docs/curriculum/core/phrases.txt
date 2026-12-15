@@ -1,0 +1,501 @@
+# phrase|hebrew|category|note
+hello|שלום|greet
+hi|היי|greet
+good morning|בוקר טוב|greet
+good evening|ערב טוב|greet
+good night|לילה טוב|greet
+goodbye|להתראות|greet
+bye|ביי|greet
+see you|נתראה|greet
+see you tomorrow|נתראה מחר|greet
+see you later|נתראה אחר כך|greet
+welcome|ברוך הבא|greet
+how are you?|מה שלומך?|greet
+I am fine, thank you|אני בסדר, תודה|greet
+I am good|אני טוב|greet
+nice to meet you|נעים להכיר|greet
+what is your name?|מה שמך?|greet
+my name is David|שמי דוד|greet
+this is my friend|זה החבר שלי|greet
+this is my father|זה אבא שלי|greet
+this is my brother|זה אח שלי|greet
+come in|תיכנס|greet
+sit down|שב|greet
+have a good day|שיהיה לך יום טוב|greet
+take care|שמור על עצמך|greet
+good luck|בהצלחה|greet
+please|בבקשה|polite
+thank you|תודה|polite
+thank you very much|תודה רבה|polite
+thanks|תודה|polite
+you are welcome|על לא דבר|polite
+sorry|סליחה|polite
+I am sorry|אני מצטער|polite
+excuse me|סליחה (לפני שפונים)|polite
+no problem|אין בעיה|polite
+it is okay|זה בסדר|polite
+never mind|לא נורא|polite
+can I help you?|אפשר לעזור לך?|polite
+can you help me?|אתה יכול לעזור לי?|polite
+may I come in?|אפשר להיכנס?|polite
+may I have some water?|אפשר קצת מים?|polite
+yes, please|כן, בבקשה|polite
+no, thank you|לא, תודה|polite
+of course|ברור|polite
+sure|בטח|polite
+well done|כל הכבוד|polite
+good job|עבודה טובה|polite
+great|נהדר|polite
+what is this?|מה זה?|q
+what is that?|מה זה (שם)?|q
+what is it?|מה זה?|q
+what are you doing?|מה אתה עושה?|q
+what do you want?|מה אתה רוצה?|q
+what do you need?|מה אתה צריך?|q
+what do you think?|מה אתה חושב?|q
+what time is it?|מה השעה?|q
+what day is it today?|איזה יום היום?|q
+what is the matter?|מה קרה?|q
+what happened?|מה קרה?|q
+what does it mean?|מה זה אומר?|q
+where are you?|איפה אתה?|q
+where is my bag?|איפה התיק שלי?|q
+where is the book?|איפה הספר?|q
+where is dad?|איפה אבא?|q
+where do you live?|איפה אתה גר?|q
+where are you going?|לאן אתה הולך?|q
+who is that?|מי זה?|q
+who is he?|מי הוא?|q
+who is your teacher?|מי המורה שלך?|q
+who are you?|מי אתה?|q
+when is it?|מתי זה?|q
+when do we eat?|מתי אוכלים?|q
+when do we go?|מתי הולכים?|q
+why?|למה?|q
+why not?|למה לא?|q
+why are you sad?|למה אתה עצוב?|q
+why are you late?|למה אתה מאחר?|q
+how?|איך?|q
+how much is it?|כמה זה עולה?|q
+how many?|כמה?|q
+how old are you?|בן כמה אתה?|q
+how do you say it?|איך אומרים את זה?|q
+how do I get there?|איך מגיעים לשם?|q
+which one?|איזה מהם?|q
+is it good?|זה טוב?|q
+is it hot?|זה חם?|q
+is that your bag?|זה התיק שלך?|q
+are you ready?|אתה מוכן?|q
+are you okay?|אתה בסדר?|q
+are you hungry?|אתה רעב?|q
+are you tired?|אתה עייף?|q
+are you sick?|אתה חולה?|q
+do you know?|אתה יודע?|q
+do you understand?|אתה מבין?|q
+do you have a pen?|יש לך עט?|q
+do you want some?|אתה רוצה קצת?|q
+do you like it?|אתה אוהב את זה? / זה מוצא חן בעיניך?|q
+can you see it?|אתה רואה את זה?|q
+can you hear me?|אתה שומע אותי?|q
+can I have it?|אפשר לקבל את זה?|q
+can we go?|אפשר ללכת?|q
+did you eat?|אכלת?|q
+did you sleep well?|ישנת טוב?|q
+yes|כן|answer
+no|לא|answer
+yes, I can|כן, אני יכול|answer
+no, I cannot|לא, אני לא יכול|answer
+I do not know|אני לא יודע|answer
+I know|אני יודע|answer
+I think so|אני חושב שכן|answer
+I do not think so|אני לא חושב שכן|answer
+maybe|אולי|answer
+I am not sure|אני לא בטוח|answer
+I am sure|אני בטוח|answer
+of course not|ברור שלא|answer
+that is right|זה נכון|answer
+that is wrong|זה לא נכון|answer
+you are right|אתה צודק|answer
+I agree|אני מסכים|answer
+I understand|אני מבין|answer
+I do not understand|אני לא מבין|answer
+I like it|זה מוצא חן בעיניי|answer
+I do not like it|זה לא מוצא חן בעיניי|answer
+I want it|אני רוצה את זה|answer
+I do not want it|אני לא רוצה את זה|answer
+I have it|יש לי את זה|answer
+I do not have it|אין לי את זה|answer
+I can do it|אני יכול לעשות את זה|answer
+I cannot do it|אני לא יכול לעשות את זה|answer
+it is mine|זה שלי|answer
+that is good|זה טוב|answer
+that is bad|זה רע|answer
+the same|אותו דבר|answer
+not now|לא עכשיו|answer
+just a minute|רק רגע|answer
+wait a minute|חכה רגע|answer
+I am coming|אני בא|answer
+I am here|אני כאן|answer
+I am ready|אני מוכן|answer
+I am late|אני מאחר|answer
+I am done|סיימתי|answer
+I wake up|אני מתעורר|routine
+I get up|אני קם|routine
+I wash my hands|אני נוטל את הידיים|routine
+I pray|אני מתפלל|routine
+I pray every morning|אני מתפלל כל בוקר|routine
+I eat breakfast|אני אוכל ארוחת בוקר|routine
+I drink water|אני שותה מים|routine
+I put on my hat|אני שם את הכובע|routine
+I put on my coat|אני לובש את המעיל|routine
+I go to school|אני הולך לבית הספר|routine
+I go by bus|אני נוסע באוטובוס|routine
+I come home|אני חוזר הביתה|routine
+I am at home|אני בבית|routine
+I learn at school|אני לומד בבית הספר|routine
+I read a book|אני קורא ספר|routine
+I write a letter|אני כותב מכתב|routine
+I listen to the teacher|אני מקשיב למורה|routine
+I ask a question|אני שואל שאלה|routine
+I answer the question|אני עונה על השאלה|routine
+I play a game|אני משחק משחק|routine
+I play with my friend|אני משחק עם החבר שלי|routine
+I help my father|אני עוזר לאבא שלי|routine
+I do my work|אני עושה את העבודה שלי|routine
+I eat lunch|אני אוכל ארוחת צהריים|routine
+I eat dinner|אני אוכל ארוחת ערב|routine
+I take a nap|אני ישן קצת|routine
+I go to sleep|אני הולך לישון|routine
+I go to bed|אני הולך למיטה|routine
+I sleep well|אני ישן טוב|routine
+I run|אני רץ|routine
+I sit|אני יושב|routine
+I walk|אני הולך|routine
+I open the door|אני פותח את הדלת|routine
+I shut the door|אני סוגר את הדלת|routine
+I turn on the light|אני מדליק את האור|routine
+I turn off the light|אני מכבה את האור|routine
+after school|אחרי בית הספר|routine
+before dinner|לפני ארוחת הערב|routine
+every day|כל יום|routine
+every morning|כל בוקר|routine
+all day|כל היום|routine
+I am hungry|אני רעב|feel
+I am thirsty|אני צמא|feel
+I am tired|אני עייף|feel
+I am sick|אני חולה|feel
+I am happy|אני שמח|feel
+I am sad|אני עצוב|feel
+I am angry|אני כועס|feel
+I am afraid|אני מפחד|feel
+I am cold|קר לי|feel
+I am hot|חם לי|feel
+I am busy|אני עסוק|feel
+I am fine|אני בסדר|feel
+I feel good|אני מרגיש טוב|feel
+I feel bad|אני מרגיש רע|feel
+I need help|אני צריך עזרה|feel
+I need water|אני צריך מים|feel
+I need a pen|אני צריך עט|feel
+I need a rest|אני צריך לנוח|feel
+I need to go|אני צריך ללכת|feel
+I have to go|אני חייב ללכת|feel
+I want to go home|אני רוצה ללכת הביתה|feel
+I want to play|אני רוצה לשחק|feel
+I want to sleep|אני רוצה לישון|feel
+I want some water|אני רוצה קצת מים|feel
+I want to eat|אני רוצה לאכול|feel
+I hope so|אני מקווה שכן|feel
+my head hurts|הראש כואב לי|feel
+do not worry|אל תדאג|feel
+it is okay, do not cry|זה בסדר, אל תבכה|feel
+stop|עצור|command
+stop it|תפסיק עם זה|command
+wait|חכה|command
+come here|בוא הנה|command
+come with me|בוא איתי|command
+go away|לך מכאן|command
+stand up|קום|command
+look|תסתכל|command
+look at me|תסתכל עליי|command
+look at this|תסתכל על זה|command
+listen|הקשב|command
+listen to me|הקשב לי|command
+listen to the teacher|הקשב למורה|command
+read|קרא|command
+read it|קרא את זה|command
+read the book|קרא את הספר|command
+write|כתוב|command
+write your name|כתוב את שמך|command
+write it down|כתוב את זה|command
+say it|תגיד את זה|command
+say it again|תגיד את זה שוב|command
+say it slowly|תגיד את זה לאט|command
+repeat after me|חזור אחריי|command
+speak slowly|דבר לאט|command
+speak up|דבר חזק יותר|command
+be quiet|היה בשקט|command
+be careful|היה זהיר|command
+hurry up|מהר|command
+give it to me|תן לי את זה|command
+give me the book|תן לי את הספר|command
+put it here|שים את זה כאן|command
+open the door|פתח את הדלת|command
+open the book|פתח את הספר|command
+open your bag|פתח את התיק|command
+shut the door|סגור את הדלת|command
+close the window|סגור את החלון|command
+try again|נסה שוב|command
+try it|נסה את זה|command
+help me|עזור לי|command
+let me see|תן לי לראות|command
+let me help you|תן לי לעזור לך|command
+let us go|בוא נלך|command
+let us start|בוא נתחיל|command
+let us play|בוא נשחק|command
+let us eat|בוא נאכל|command
+do not run|אל תרוץ|command
+do not touch|אל תיגע|command
+do not go|אל תלך|command
+do not be late|אל תאחר|command
+do not forget|אל תשכח|command
+pay attention|שים לב|command
+my father is here|אבא שלי כאן|home
+my father is at work|אבא שלי בעבודה|home
+my father is at home|אבא שלי בבית|home
+my brother is big|אח שלי גדול|home
+my grandfather is old|סבא שלי זקן|home
+my grandfather is nice|סבא שלי נחמד|home
+my family is big|המשפחה שלי גדולה|home
+I have a brother|יש לי אח|home
+I have a big family|יש לי משפחה גדולה|home
+this is my house|זה הבית שלי|home
+this is my room|זה החדר שלי|home
+this is my bed|זו המיטה שלי|home
+this is my book|זה הספר שלי|home
+this is my bag|זה התיק שלי|home
+this is our home|זה הבית שלנו|home
+that is his hat|זה הכובע שלו|home
+that is his bag|זה התיק שלו|home
+the door is open|הדלת פתוחה|home
+the door is shut|הדלת סגורה|home
+the window is open|החלון פתוח|home
+the light is on|האור דולק|home
+the light is off|האור כבוי|home
+the room is clean|החדר נקי|home
+the room is dark|החדר חשוך|home
+the water is hot|המים חמים|home
+the water is cold|המים קרים|home
+the baby is sleeping|התינוק ישן|home
+I love my family|אני אוהב את המשפחה שלי|home|⚠ love
+my father is a teacher|אבא שלי מורה|home
+I want a drink|אני רוצה לשתות|food
+I want some bread|אני רוצה קצת לחם|food
+I want an apple|אני רוצה תפוח|food
+I want some fish|אני רוצה קצת דג|food
+I want some milk|אני רוצה קצת חלב|food
+I want some juice|אני רוצה קצת מיץ|food
+the food is good|האוכל טוב|food
+the food is hot|האוכל חם|food
+the food is cold|האוכל קר|food
+the tea is hot|התה חם|food
+it is good|זה טעים|food
+it is not good|זה לא טעים|food
+it is very good|זה טעים מאוד|food
+it is too hot|זה חם מדי|food
+I am full|אני שבע|food
+I want more|אני רוצה עוד|food
+no more, thank you|לא עוד, תודה|food
+a cup of water|כוס מים|food
+a cup of tea|כוס תה|food
+a piece of bread|פרוסת לחם|food
+some more please|עוד קצת בבקשה|food
+pass the bread|תעביר את הלחם|food
+let us eat dinner|בוא נאכל ארוחת ערב|food
+dinner is ready|ארוחת הערב מוכנה|food
+breakfast is ready|ארוחת הבוקר מוכנה|food
+it is morning|זה בוקר|time
+it is night|זה לילה|time
+it is late|מאוחר|time
+it is early|מוקדם|time
+it is time to go|הגיע הזמן ללכת|time
+it is time to eat|הגיע הזמן לאכול|time
+it is time to sleep|הגיע הזמן לישון|time
+it is time to pray|הגיע הזמן להתפלל|time
+it is one o'clock|השעה אחת|time
+it is two o'clock|השעה שתיים|time
+it is three o'clock|השעה שלוש|time
+today|היום|time
+tomorrow|מחר|time
+yesterday|אתמול|time
+this morning|הבוקר|time
+this afternoon|אחר הצהריים|time
+tonight|הלילה|time
+this week|השבוע|time
+next week|בשבוע הבא|time
+a long time|הרבה זמן|time
+one day|יום אחד|time
+two days|יומיים|time
+in the morning|בבוקר|time
+in the evening|בערב|time
+at night|בלילה|time
+now|עכשיו|time
+then|אז|time
+soon|בקרוב|time
+always|תמיד|time
+never|אף פעם|time
+sometimes|לפעמים|time
+again|שוב|time
+first|קודם|time
+next|אחר כך|time
+last|בסוף|time
+here|כאן|place
+there|שם|place
+up|למעלה|place
+down|למטה|place
+in front|מלפנים|place
+behind|מאחור|place
+on the table|על השולחן|place
+in the bag|בתיק|place
+in the box|בקופסה|place
+under the bed|מתחת למיטה|place
+near the door|ליד הדלת|place
+next to me|לידי|place
+in the house|בבית|place
+in the room|בחדר|place
+in the garden|בגינה|place
+in the street|ברחוב|place
+at the shop|בחנות|place
+at the park|בפארק|place
+go left|לך שמאלה|place
+go right|לך ימינה|place
+go straight|לך ישר|place
+it is far|זה רחוק|place
+it is near|זה קרוב|place
+it is on the right|זה מימין|place
+where is the bus?|איפה האוטובוס?|place
+I go by car|אני נוסע במכונית|place
+how much is this?|כמה זה עולה?|shop
+it is too much|זה יותר מדי|shop
+I have money|יש לי כסף|shop
+I have no money|אין לי כסף|shop
+I want to buy it|אני רוצה לקנות את זה|shop
+I want to buy a book|אני רוצה לקנות ספר|shop
+I will take it|אני אקח את זה|shop
+do you have a hat?|יש לך כובע?|shop
+do you have a bigger one?|יש לך גדול יותר?|shop
+the shop is open|החנות פתוחה|shop
+the shop is shut|החנות סגורה|shop
+here you are|בבקשה (כשנותנים)|shop
+here is the money|הנה הכסף|shop
+help|הצילו / עזרה|help
+please help me|בבקשה עזור לי|help
+I am lost|אני אבוד|help
+I cannot find my bag|אני לא מוצא את התיק שלי|help
+I lost my key|איבדתי את המפתח|help
+I am hurt|נפצעתי|help
+I need a doctor|אני צריך רופא|help
+call the doctor|תתקשר לרופא|help
+it hurts|זה כואב|help
+it does not hurt|זה לא כואב|help
+I am okay now|אני בסדר עכשיו|help
+get well soon|רפואה שלמה|help
+it is safe|זה בטוח|help
+it is not safe|זה לא בטוח|help
+be careful, it is hot|היזהר, זה חם|help
+I do not feel well|אני לא מרגיש טוב|help
+I think|אני חושב|talk
+I think it is good|אני חושב שזה טוב|talk
+I think so too|גם אני חושב כך|talk
+I believe you|אני מאמין לך|talk
+I know him|אני מכיר אותו|talk
+I know the way|אני יודע את הדרך|talk
+I mean it|אני מתכוון לזה|talk
+I mean yes|אני מתכוון כן|talk
+you know|אתה יודע|talk
+I got it|הבנתי|talk
+let me think|תן לי לחשוב|talk
+let me try|תן לי לנסות|talk
+what a day|איזה יום|talk
+what a good idea|איזה רעיון טוב|talk
+it is for you|זה בשבילך|talk
+it is for me|זה בשבילי|talk
+it is true|זה נכון|talk
+it is not true|זה לא נכון|talk
+it is a good book|זה ספר טוב|talk
+it is a long story|זה סיפור ארוך|talk
+tell me a story|ספר לי סיפור|talk
+tell me the truth|תגיד לי את האמת|talk
+that is funny|זה מצחיק|talk
+that is a great idea|זה רעיון נהדר|talk
+that is nice|זה נחמד|talk
+that is enough|זה מספיק|talk
+I do not mind|לא אכפת לי|talk
+it does not matter|זה לא משנה|talk
+good Shabbos|שבת שלום|shabbat|שבת שלום באנגלית של הקהילה
+Shabbat shalom|שבת שלום|shabbat
+happy holiday|חג שמח|shabbat
+happy new year|שנה טובה|shabbat
+Shabbat is coming|שבת מגיעה|shabbat
+tomorrow is Shabbat|מחר שבת|shabbat
+today is Friday|היום יום שישי|shabbat
+it is Friday|זה יום שישי|shabbat
+it is Shabbat today|היום שבת|shabbat
+I light the candles|אני מדליק נרות|shabbat|⚠ בנים מדליקים? לבדוק מנהג
+we light candles|אנחנו מדליקים נרות|shabbat|⚠ לבדוק מנהג
+we eat fish on Shabbat|אוכלים דג בשבת|shabbat
+we eat challah on Shabbat|אוכלים חלה בשבת|shabbat
+we wash our hands|אנחנו נוטלים ידיים|shabbat
+we say a blessing|אנחנו אומרים ברכה|shabbat
+we say kiddush|אנחנו אומרים קידוש|shabbat
+we drink grape juice|אנחנו שותים מיץ ענבים|shabbat
+we sing at the table|אנחנו שרים ליד השולחן|shabbat|⚠ זמירות
+I go to the synagogue|אני הולך לבית הכנסת|shabbat
+I pray with my father|אני מתפלל עם אבא שלי|shabbat
+I pray with my grandfather|אני מתפלל עם סבא שלי|shabbat
+I learn Torah|אני לומד תורה|shabbat
+I read the Torah|אני קורא בתורה|shabbat
+I learn with my father|אני לומד עם אבא שלי|shabbat
+the rabbi is here|הרב כאן|shabbat
+the rabbi is my teacher|הרב הוא המורה שלי|shabbat
+my teacher is the rabbi|המורה שלי הוא הרב|shabbat
+I go to cheder|אני הולך לחיידר|shabbat
+I am in cheder|אני בחיידר|shabbat
+I learn in yeshiva|אני לומד בישיבה|shabbat
+the shop is shut on Shabbat|החנות סגורה בשבת|shabbat
+we rest on Shabbat|אנחנו נחים בשבת|shabbat
+we do not work on Shabbat|אנחנו לא עובדים בשבת|shabbat
+we take a nap on Shabbat|אנחנו ישנים קצת בשבת|shabbat
+we play a game on Shabbat|אנחנו משחקים משחק בשבת|shabbat
+we have a good meal|יש לנו ארוחה טובה|shabbat
+we have guests|יש לנו אורחים|shabbat
+welcome, guests|ברוכים הבאים, אורחים|shabbat
+I have a new hat for Shabbat|יש לי כובע חדש לשבת|shabbat
+a sweet new year|שנה מתוקה|shabbat
+we dip the apple in honey|אנחנו טובלים תפוח בדבש|shabbat
+we blow the shofar|אנחנו תוקעים בשופר|shabbat
+we sit in the sukkah|אנחנו יושבים בסוכה|shabbat
+we eat in the sukkah|אנחנו אוכלים בסוכה|shabbat
+we light the menorah|אנחנו מדליקים חנוכייה|shabbat
+we eat matzah|אנחנו אוכלים מצה|shabbat
+there is a book on the table|יש ספר על השולחן|home
+there are ten boys|יש עשרה בנים|home
+there is no water|אין מים|home
+I am going to eat|אני הולך לאכול|routine
+I am going to sleep|אני הולך לישון|routine
+I was at home|הייתי בבית|talk
+I was sick|הייתי חולה|talk
+we were at school|היינו בבית הספר|talk
+I will come tomorrow|אני אבוא מחר|time
+I will call you|אני אתקשר אליך|talk
+I like to read|אני אוהב לקרוא|answer
+I like to play|אני אוהב לשחק|answer
+I like this book|אני אוהב את הספר הזה|answer
+if you want|אם אתה רוצה|talk
+because I am tired|כי אני עייף|talk
+after lunch|אחרי ארוחת הצהריים|time
+after that|אחרי זה|time
+before Shabbat|לפני שבת|time
+one, two, three|אחת, שתיים, שלוש|time
+what is this called?|איך קוראים לזה?|q
+how do you say it in English?|איך אומרים את זה באנגלית?|q

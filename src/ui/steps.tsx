@@ -133,6 +133,9 @@ function InfoStep({ title, lines, actions }: { title: string; lines: string[]; a
 function LearnWordStep({ wordId, actions }: { wordId: string; actions: LessonActions }) {
   const word = getWord(wordId);
   const [heard, setHeard] = useState(false);
+  // Hebrew support fades in later units: the explanation is shown on request (heart words always).
+  const [explained, setExplained] = useState(false);
+  const showExplanation = explained || actions.unit.hebrewHelp !== 'onRequest' || wordKind(word) === 'heart';
   useEffect(() => {
     playAudio(word.audioId).then(() => setHeard(true), () => {});
   }, [word.audioId]);
@@ -153,9 +156,15 @@ function LearnWordStep({ wordId, actions }: { wordId: string; actions: LessonAct
       <p className="text-2xl">
         <En className="font-bold">{word.text}</En> = {word.hebrewMeaning}
       </p>
-      <p className="text-xl text-slate-700">
-        <WithEnglish text={word.hebrewExplanation} word={word.text} />
-      </p>
+      {showExplanation ? (
+        <p className="text-xl text-slate-700" data-testid="word-explanation">
+          <WithEnglish text={word.hebrewExplanation} word={word.text} />
+        </p>
+      ) : (
+        <Button variant="secondary" onClick={() => setExplained(true)}>
+          {he.learnWord.explainButton}
+        </Button>
+      )}
       <ContinueButton actions={actions} disabled={!heard} waitingHint={he.waitHint.listen} />
     </StepFrame>
   );

@@ -18,7 +18,7 @@
 - **SSML:** התגיות `phoneme` ו-`say-as` נתמכות בחלק מהקולות בלבד — לוודא בתיעוד המנוע לפני ההפקה. אם אין תמיכה: לצלילים בודדים — לחתוך את הצליל מתוך מילה (למשל /ɛ/ מתוך "pen") ולסמן בהערות הבדיקה.
 - **צלילים משותפים:** `ll` משתמשת בקובץ של `l`, ו-`ck` בקובץ של `k` — לא מייצרים להם קבצים נפרדים.
 
-**סה״כ 162 קבצים:** 24 צלילים, 21 שמות אותיות, 75 מילים, 42 משפטים. ⚠ = חובה לבדוק בהאזנה.
+**סה״כ 161 קבצים:** 24 צלילים, 21 שמות אותיות, 75 מילים, 41 משפטים. ⚠ = חובה לבדוק בהאזנה.
 
 ## צלילים בודדים
 
@@ -127,11 +127,8 @@
 | `word.is` | `is` | /ɪz/ | <div dir="rtl">⚠ לבדוק שה-s נשמעת /z/.</div> |
 | `word.red` | `red` | /ɹɛd/ | <div dir="rtl"></div> |
 | `word.rod` | `rod` | /ɹɑd/ | <div dir="rtl"></div> |
-| `word.fog` | `fog` | /fɑɡ/ | <div dir="rtl">⚠ התנועה משתנה בין דוברים (/ɑ/ או /ɔ/): לבדוק שהיא תואמת ל-o שנלמדה.</div> |
 | `word.run` | `run` | /ɹʌn/ | <div dir="rtl"></div> |
 | `word.I` | `I` | /aɪ/ | <div dir="rtl">⚠ לבדוק שנאמר "אַיי" (אני) ולא שם האות i בצורה מוזרה.</div> |
-| `word.leg` | `leg` | /lɛɡ/ | <div dir="rtl"></div> |
-| `word.log` | `log` | /lɑɡ/ | <div dir="rtl">⚠ התנועה משתנה בין דוברים (/ɑ/ או /ɔ/): לבדוק שהיא תואמת ל-o שנלמדה.</div> |
 | `word.hill` | `hill` | /hɪl/ | <div dir="rtl"></div> |
 | `word.in` | `in` | /ɪn/ | <div dir="rtl"></div> |
 | `word.on` | `on` | /ɑn/ | <div dir="rtl">⚠ התנועה משתנה בין דוברים (/ɑ/ או /ɔ/): לבדוק שהיא תואמת ל-o שנלמדה.</div> |
@@ -147,7 +144,6 @@
 | `word.shut` | `shut` | /ʃʌt/ | <div dir="rtl"></div> |
 | `word.and` | `and` | /ænd/ | <div dir="rtl"></div> |
 | `word.chick` | `chick` | /tʃɪk/ | <div dir="rtl"></div> |
-| `word.lunch` | `lunch` | /lʌntʃ/ | <div dir="rtl"></div> |
 | `word.chop` | `chop` | /tʃɑp/ | <div dir="rtl"></div> |
 | `word.check` | `check` | /tʃɛk/ | <div dir="rtl"></div> |
 | `word.not` | `not` | /nɑt/ | <div dir="rtl"></div> |
@@ -164,6 +160,10 @@
 | `word.fox` | `fox` | /fɑks/ | <div dir="rtl"></div> |
 | `word.wet` | `wet` | /wɛt/ | <div dir="rtl"></div> |
 | `word.win` | `win` | /wɪn/ | <div dir="rtl"></div> |
+| `word.fig` | `fig` | /fɪɡ/ | <div dir="rtl"></div> |
+| `word.lid` | `lid` | /lɪd/ | <div dir="rtl"></div> |
+| `word.pill` | `pill` | /pɪl/ | <div dir="rtl"></div> |
+| `word.chin` | `chin` | /tʃɪn/ | <div dir="rtl"></div> |
 
 </div>
 
@@ -174,11 +174,9 @@
 | asset | input (text / SSML) | IPA | listening check |
 |---|---|---|---|
 | `sentence.a-pen` | `A pen.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.<br>⚠ לבדוק ש-a נאמרת /ə/ ולא "אֵיי".</div> |
-| `sentence.ten-pens` | `Ten pens.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.ten-men-sat` | `Ten men sat.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.a-cat-sat` | `A cat sat.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.<br>⚠ לבדוק ש-a נאמרת /ə/ ולא "אֵיי".</div> |
 | `sentence.the-cat-sat-up` | `The cat sat up.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
-| `sentence.cut-the-nut` | `Cut the nut.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.ten-cups` | `Ten cups.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.the-men-cut-nuts` | `The men cut nuts.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.the-hat-is-big` | `The hat is big.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
@@ -188,11 +186,9 @@
 | `sentence.i-run` | `I run.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.i-dig` | `I dig.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.the-cap-is-red` | `The cap is red.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
-| `sentence.the-rod-is-big` | `The rod is big.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.the-pen-is-in-the-cup` | `The pen is in the cup.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.the-hat-is-on-the-bed` | `The hat is on the bed.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.the-kid-is-on-the-hill` | `The kid is on the hill.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
-| `sentence.the-log-is-on-the-hill` | `The log is on the hill.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.his-sock-is-red` | `His sock is red.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.the-duck-is-on-the-rock` | `The duck is on the rock.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.his-bag-is-big` | `His bag is big.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
@@ -205,16 +201,19 @@
 | `sentence.the-chick-is-not-big` | `The chick is not big.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.chop-the-nuts` | `Chop the nuts.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.check-his-bag` | `Check his bag.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
-| `sentence.the-lunch-is-hot` | `The lunch is hot.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.this-is-a-bath` | `This is a bath.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.<br>⚠ לבדוק ש-a נאמרת /ə/ ולא "אֵיי".</div> |
-| `sentence.that-is-a-big-ship` | `That is a big ship.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.<br>⚠ לבדוק ש-a נאמרת /ə/ ולא "אֵיי".</div> |
 | `sentence.this-pen-is-thin` | `This pen is thin.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
-| `sentence.that-log-is-thick` | `That log is thick.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.the-fox-is-in-the-box` | `The fox is in the box.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
-| `sentence.six-pens` | `Six pens.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.is-the-wax-hot` | `Is the wax hot?` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.<br>⚠ לבדוק אינטונציה של שאלה.</div> |
 | `sentence.the-hat-is-wet` | `The hat is wet.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.i-win` | `I win.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `sentence.a-kid-sat` | `A kid sat.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.<br>⚠ לבדוק ש-a נאמרת /ə/ ולא "אֵיי".</div> |
+| `sentence.the-men-sat-up` | `The men sat up.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `sentence.the-fig-is-big` | `The fig is big.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `sentence.the-lid-is-on-the-pot` | `The lid is on the pot.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `sentence.that-ship-is-big` | `That ship is big.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `sentence.the-lid-is-thick` | `The lid is thick.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `sentence.six-cups` | `Six cups.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 
 </div>
 

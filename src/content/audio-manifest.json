@@ -793,21 +793,6 @@
       }
     },
     {
-      "id": "sentence.ten-pens",
-      "path": "/audio/en-us/sentence-ten-pens.mp3",
-      "lang": "en-US",
-      "voice": "placeholder-tone",
-      "contentType": "sentence",
-      "text": "ten pens.",
-      "review": {
-        "status": "placeholder"
-      },
-      "source": {
-        "kind": "placeholder",
-        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
-      }
-    },
-    {
       "id": "sentence.ten-men-sat",
       "path": "/audio/en-us/sentence-ten-men-sat.mp3",
       "lang": "en-US",
@@ -971,21 +956,6 @@
       "voice": "placeholder-tone",
       "contentType": "sentence",
       "text": "the cat sat up.",
-      "review": {
-        "status": "placeholder"
-      },
-      "source": {
-        "kind": "placeholder",
-        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
-      }
-    },
-    {
-      "id": "sentence.cut-the-nut",
-      "path": "/audio/en-us/sentence-cut-the-nut.mp3",
-      "lang": "en-US",
-      "voice": "placeholder-tone",
-      "contentType": "sentence",
-      "text": "cut the nut.",
       "review": {
         "status": "placeholder"
       },
@@ -1337,22 +1307,6 @@
       }
     },
     {
-      "id": "word.fog",
-      "path": "/audio/en-us/word-fog.mp3",
-      "lang": "en-US",
-      "voice": "placeholder-tone",
-      "contentType": "word",
-      "text": "fog",
-      "ipa": "/fɑɡ/",
-      "review": {
-        "status": "placeholder"
-      },
-      "source": {
-        "kind": "placeholder",
-        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
-      }
-    },
-    {
       "id": "word.run",
       "path": "/audio/en-us/word-run.mp3",
       "lang": "en-US",
@@ -1430,21 +1384,6 @@
       }
     },
     {
-      "id": "sentence.the-rod-is-big",
-      "path": "/audio/en-us/sentence-the-rod-is-big.mp3",
-      "lang": "en-US",
-      "voice": "placeholder-tone",
-      "contentType": "sentence",
-      "text": "the rod is big.",
-      "review": {
-        "status": "placeholder"
-      },
-      "source": {
-        "kind": "placeholder",
-        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
-      }
-    },
-    {
       "id": "phoneme.l",
       "path": "/audio/en-us/phoneme-l.mp3",
       "lang": "en-US",
@@ -1467,38 +1406,6 @@
       "voice": "placeholder-tone",
       "contentType": "letter-name",
       "text": "el",
-      "review": {
-        "status": "placeholder"
-      },
-      "source": {
-        "kind": "placeholder",
-        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
-      }
-    },
-    {
-      "id": "word.leg",
-      "path": "/audio/en-us/word-leg.mp3",
-      "lang": "en-US",
-      "voice": "placeholder-tone",
-      "contentType": "word",
-      "text": "leg",
-      "ipa": "/lɛɡ/",
-      "review": {
-        "status": "placeholder"
-      },
-      "source": {
-        "kind": "placeholder",
-        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
-      }
-    },
-    {
-      "id": "word.log",
-      "path": "/audio/en-us/word-log.mp3",
-      "lang": "en-US",
-      "voice": "placeholder-tone",
-      "contentType": "word",
-      "text": "log",
-      "ipa": "/lɑɡ/",
       "review": {
         "status": "placeholder"
       },
@@ -1592,21 +1499,6 @@
       "voice": "placeholder-tone",
       "contentType": "sentence",
       "text": "the kid is on the hill.",
-      "review": {
-        "status": "placeholder"
-      },
-      "source": {
-        "kind": "placeholder",
-        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
-      }
-    },
-    {
-      "id": "sentence.the-log-is-on-the-hill",
-      "path": "/audio/en-us/sentence-the-log-is-on-the-hill.mp3",
-      "lang": "en-US",
-      "voice": "placeholder-tone",
-      "contentType": "sentence",
-      "text": "the log is on the hill.",
       "review": {
         "status": "placeholder"
       },
@@ -1960,22 +1852,6 @@
       }
     },
     {
-      "id": "word.lunch",
-      "path": "/audio/en-us/word-lunch.mp3",
-      "lang": "en-US",
-      "voice": "placeholder-tone",
-      "contentType": "word",
-      "text": "lunch",
-      "ipa": "/lʌntʃ/",
-      "review": {
-        "status": "placeholder"
-      },
-      "source": {
-        "kind": "placeholder",
-        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
-      }
-    },
-    {
       "id": "word.chop",
       "path": "/audio/en-us/word-chop.mp3",
       "lang": "en-US",
@@ -2091,21 +1967,6 @@
       "voice": "placeholder-tone",
       "contentType": "sentence",
       "text": "check his bag.",
-      "review": {
-        "status": "placeholder"
-      },
-      "source": {
-        "kind": "placeholder",
-        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
-      }
-    },
-    {
-      "id": "sentence.the-lunch-is-hot",
-      "path": "/audio/en-us/sentence-the-lunch-is-hot.mp3",
-      "lang": "en-US",
-      "voice": "placeholder-tone",
-      "contentType": "sentence",
-      "text": "the lunch is hot.",
       "review": {
         "status": "placeholder"
       },
@@ -2242,42 +2103,12 @@
       }
     },
     {
-      "id": "sentence.that-is-a-big-ship",
-      "path": "/audio/en-us/sentence-that-is-a-big-ship.mp3",
-      "lang": "en-US",
-      "voice": "placeholder-tone",
-      "contentType": "sentence",
-      "text": "that is a big ship.",
-      "review": {
-        "status": "placeholder"
-      },
-      "source": {
-        "kind": "placeholder",
-        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
-      }
-    },
-    {
       "id": "sentence.this-pen-is-thin",
       "path": "/audio/en-us/sentence-this-pen-is-thin.mp3",
       "lang": "en-US",
       "voice": "placeholder-tone",
       "contentType": "sentence",
       "text": "this pen is thin.",
-      "review": {
-        "status": "placeholder"
-      },
-      "source": {
-        "kind": "placeholder",
-        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
-      }
-    },
-    {
-      "id": "sentence.that-log-is-thick",
-      "path": "/audio/en-us/sentence-that-log-is-thick.mp3",
-      "lang": "en-US",
-      "voice": "placeholder-tone",
-      "contentType": "sentence",
-      "text": "that log is thick.",
       "review": {
         "status": "placeholder"
       },
@@ -2460,21 +2291,6 @@
       }
     },
     {
-      "id": "sentence.six-pens",
-      "path": "/audio/en-us/sentence-six-pens.mp3",
-      "lang": "en-US",
-      "voice": "placeholder-tone",
-      "contentType": "sentence",
-      "text": "six pens.",
-      "review": {
-        "status": "placeholder"
-      },
-      "source": {
-        "kind": "placeholder",
-        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
-      }
-    },
-    {
       "id": "sentence.is-the-wax-hot",
       "path": "/audio/en-us/sentence-is-the-wax-hot.mp3",
       "lang": "en-US",
@@ -2511,6 +2327,175 @@
       "voice": "placeholder-tone",
       "contentType": "sentence",
       "text": "I win.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.a-kid-sat",
+      "path": "/audio/en-us/sentence-a-kid-sat.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "a kid sat.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-men-sat-up",
+      "path": "/audio/en-us/sentence-the-men-sat-up.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the men sat up.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.fig",
+      "path": "/audio/en-us/word-fig.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "fig",
+      "ipa": "/fɪɡ/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-fig-is-big",
+      "path": "/audio/en-us/sentence-the-fig-is-big.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the fig is big.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.lid",
+      "path": "/audio/en-us/word-lid.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "lid",
+      "ipa": "/lɪd/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.pill",
+      "path": "/audio/en-us/word-pill.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "pill",
+      "ipa": "/pɪl/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-lid-is-on-the-pot",
+      "path": "/audio/en-us/sentence-the-lid-is-on-the-pot.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the lid is on the pot.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "word.chin",
+      "path": "/audio/en-us/word-chin.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "word",
+      "text": "chin",
+      "ipa": "/tʃɪn/",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.that-ship-is-big",
+      "path": "/audio/en-us/sentence-that-ship-is-big.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "that ship is big.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.the-lid-is-thick",
+      "path": "/audio/en-us/sentence-the-lid-is-thick.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "the lid is thick.",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "sentence.six-cups",
+      "path": "/audio/en-us/sentence-six-cups.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "six cups.",
       "review": {
         "status": "placeholder"
       },

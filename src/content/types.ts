@@ -164,6 +164,12 @@ export interface Unit {
    * go straight to guided reading, where the "play the sounds" hint is always available.
    */
   blendDemosPerGroup?: number;
+  /**
+   * Hebrew support level (principle 6: reduced gradually). "onRequest": a word's longer Hebrew
+   * explanation is shown only when the learner asks; the short meaning is always shown, and heart
+   * words keep their explanation. Default: full support.
+   */
+  hebrewHelp?: 'full' | 'onRequest';
   notes?: LessonNotes;
   /** Words used for guided spelling practice. */
   spellingPracticeWordIds: string[];

@@ -161,7 +161,10 @@ export function buildLessonPlan(unit: Unit, ctx: LessonContext = NO_PRIOR): Step
     for (const w of unit.words) {
       if (decoded.has(w.id) || !isDecodable(w, taught)) continue;
       decoded.add(w.id);
-      if (unit.blendDemosPerGroup === undefined || blends < unit.blendDemosPerGroup) {
+      // Words without a picture always get a blending demo: it is their only word-level reading
+      // practice before sentences. Picture words also get guided reading, so their demos may be capped.
+      if (!isPictureWord(w)) steps.push({ id: `${p}.blend.${w.id}`, kind: 'blendDemo', wordId: w.id });
+      else if (unit.blendDemosPerGroup === undefined || blends < unit.blendDemosPerGroup) {
         steps.push({ id: `${p}.blend.${w.id}`, kind: 'blendDemo', wordId: w.id });
         blends++;
       }
@@ -207,7 +210,9 @@ export function buildLessonPlan(unit: Unit, ctx: LessonContext = NO_PRIOR): Step
 
   // 4. Independent assessment, one block per skill.
   steps.push({ id: `${p}.assess.intro`, kind: 'assessmentIntro' });
-  const wordIds = pictureIds(unit.words.map((w) => w.id));
+  // At least three pictures to choose from (earlier units fill in), so guessing is not 50%.
+  let wordIds = pictureIds(unit.words.map((w) => w.id));
+  if (wordIds.length < 3) wordIds = [...wordIds, ...pictureIds(ctx.priorWordIds).slice(-(3 - wordIds.length))];
   for (const wId of unit.assessment.listening) {
     steps.push({ id: `${p}.assess.listening.${wId}`, kind: 'listenChoose', skill: 'listening', wordId: wId, optionPool: wordIds, ...ASSESSMENT });
   }

@@ -78,6 +78,67 @@ const pictures: Record<string, () => ReactElement> = {
       <path d="M96 42 Q104 48 98 56 M88 36 Q98 40 96 48" stroke="#2563eb" />
     </g>
   ),
+  'img.hat': () => (
+    <g {...common}>
+      {/* a plain black brimmed hat */}
+      <path d="M38 74 Q36 40 60 36 Q84 40 82 74 Z" fill="#1e293b" />
+      <path d="M44 50 Q60 44 76 50" stroke="#475569" />
+      <path d="M14 78 Q60 64 106 78 Q60 92 14 78 Z" fill="#1e293b" />
+    </g>
+  ),
+  'img.net': () => (
+    <g {...common}>
+      {/* a fishing net on a pole */}
+      <path d="M14 22 L52 60" stroke="#a16207" />
+      <path d="M52 60 Q50 98 82 102 Q110 98 104 66 Q84 46 52 60 Z" />
+      <path d="M58 72 L98 70 M60 86 L100 84 M66 62 L72 100 M80 58 L86 102 M94 62 L98 96" strokeWidth="2" />
+    </g>
+  ),
+  'img.cup': () => (
+    <g {...common}>
+      {/* a plain cup of water */}
+      <path d="M34 32 H86 L80 98 H40 Z" />
+      <path d="M38 52 H82 L79 94 H41 Z" fill="#bfdbfe" stroke="none" />
+    </g>
+  ),
+  'img.fig': () => (
+    <g {...common}>
+      {/* a fig with a stem and a leaf */}
+      <path d="M60 30 Q34 50 36 78 Q40 104 60 104 Q80 104 84 78 Q86 50 60 30 Z" fill="#7c3aed" />
+      <path d="M60 30 V18" stroke="#65a30d" />
+      <path d="M60 22 Q80 6 96 18 Q80 30 60 22 Z" fill="#84cc16" stroke="#4d7c0f" />
+    </g>
+  ),
+  'img.lid': () => (
+    <g {...common}>
+      {/* a pot with its lid lifted */}
+      <path d="M26 62 H94 V96 Q94 102 88 102 H32 Q26 102 26 96 Z" fill="#cbd5e1" />
+      <path d="M20 62 H26 M94 62 H100" />
+      <path d="M24 44 Q60 22 96 44 Z" fill="#fde68a" />
+      <path d="M54 30 Q60 22 66 30" />
+      <path d="M30 34 L22 26 M90 34 L98 26" stroke="#2563eb" />
+    </g>
+  ),
+  'img.hill': () => (
+    <g {...common}>
+      {/* a green hill with a small tree */}
+      <path d="M6 100 Q40 44 72 56 Q96 64 114 100 Z" fill="#bbf7d0" />
+      <path d="M62 56 V42" stroke="#a16207" />
+      <circle cx="62" cy="34" r="10" fill="#4ade80" />
+      <circle cx="96" cy="24" r="8" stroke="#f59e0b" />
+    </g>
+  ),
+  'img.chin': () => (
+    <g {...common}>
+      {/* a face; an arrow points to the chin */}
+      <circle cx="54" cy="56" r="32" />
+      <circle cx="44" cy="48" r="3" fill="currentColor" />
+      <circle cx="64" cy="48" r="3" fill="currentColor" />
+      <path d="M46 68 Q54 74 62 68" />
+      <path d="M40 88 Q54 98 68 88" stroke="#dc2626" strokeWidth="6" />
+      <path d="M104 106 L76 94 M76 94 L86 90 M76 94 L82 102" stroke="#2563eb" />
+    </g>
+  ),
   'img.peg': () => (
     <g {...common}>
       {/* wall hook with a coat */}
@@ -85,15 +146,6 @@ const pictures: Record<string, () => ReactElement> = {
       <rect x="52" y="30" width="16" height="10" rx="2" fill="#a16207" />
       <path d="M60 40 V52 Q60 60 70 58" />
       <path d="M60 52 L40 66 V104 H80 V66 Z" fill="#1e293b" />
-    </g>
-  ),
-  'img.log': () => (
-    <g {...common}>
-      <path d="M22 50 H96 M22 86 H96" />
-      <path d="M22 50 Q10 68 22 86" fill="#d6a46a" />
-      <ellipse cx="96" cy="68" rx="12" ry="18" fill="#f3d9a4" />
-      <ellipse cx="96" cy="68" rx="5" ry="8" />
-      <path d="M40 60 H70 M48 76 H84" stroke="#a16207" />
     </g>
   ),
   'img.rock': () => (
@@ -206,6 +258,11 @@ const pictures: Record<string, () => ReactElement> = {
     </g>
   ),
 };
+
+/** True if the imageId can be drawn (an emoji, or a bundled drawing). */
+export function hasPicture(imageId: string): boolean {
+  return imageId.startsWith('emoji:') ? imageId.length > 'emoji:'.length : imageId in pictures;
+}
 
 export function Illustration({ imageId, className = 'h-28 w-28' }: { imageId: string; className?: string }) {
   if (imageId.startsWith('emoji:')) {

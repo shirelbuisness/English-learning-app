@@ -15,19 +15,6 @@
       "WebSearch",
       "WebFetch"
     ],
-    "ask": [
-      "Bash(git push *)",
-      "Bash(git reset --hard *)",
-      "Bash(git clean *)",
-      "Bash(git branch -D *)",
-      "Bash(rm *)",
-      "Bash(npm publish*)",
-      "Bash(vercel *)",
-      "Bash(curl *)",
-      "Bash(wget *)",
-      "Bash(gh *)",
-      "Bash(supabase db *)"
-    ],
     "deny": [
       "Bash(git push --force *)",
       "Bash(git push -f *)",

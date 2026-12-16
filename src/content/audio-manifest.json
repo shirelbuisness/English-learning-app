@@ -2758,6 +2758,726 @@
         "kind": "placeholder",
         "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
       }
+    },
+    {
+      "id": "a.phrase.i-win",
+      "path": "/audio/en-us/a-phrase-i-win.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I win!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.my-turn",
+      "path": "/audio/en-us/a-phrase-my-turn.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "my turn!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.your-turn",
+      "path": "/audio/en-us/a-phrase-your-turn.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "your turn!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.no-fair",
+      "path": "/audio/en-us/a-phrase-no-fair.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "no fair!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.again",
+      "path": "/audio/en-us/a-phrase-again.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "again! again!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.ready-set-go",
+      "path": "/audio/en-us/a-phrase-ready-set-go.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "ready, set, go!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.who-first",
+      "path": "/audio/en-us/a-phrase-who-first.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "who is first?",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-am-first",
+      "path": "/audio/en-us/a-phrase-i-am-first.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I am first!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.close-one",
+      "path": "/audio/en-us/a-phrase-close-one.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "close one!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.tie",
+      "path": "/audio/en-us/a-phrase-tie.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "tie!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-am-next",
+      "path": "/audio/en-us/a-phrase-i-am-next.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I am next!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.you-are-it",
+      "path": "/audio/en-us/a-phrase-you-are-it.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "you are it!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.guess-what",
+      "path": "/audio/en-us/a-phrase-guess-what.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "guess what?",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.what",
+      "path": "/audio/en-us/a-phrase-what.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "what?",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.just-kidding",
+      "path": "/audio/en-us/a-phrase-just-kidding.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "just kidding!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.so-funny",
+      "path": "/audio/en-us/a-phrase-so-funny.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "that is so funny!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.you-are-crazy",
+      "path": "/audio/en-us/a-phrase-you-are-crazy.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "you are crazy!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.surprise",
+      "path": "/audio/en-us/a-phrase-surprise.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "surprise!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.easy",
+      "path": "/audio/en-us/a-phrase-easy.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "easy!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-knew-it",
+      "path": "/audio/en-us/a-phrase-i-knew-it.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I knew it!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.watch-this",
+      "path": "/audio/en-us/a-phrase-watch-this.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "watch this!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-am-the-best",
+      "path": "/audio/en-us/a-phrase-i-am-the-best.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I am the best!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.not-bad",
+      "path": "/audio/en-us/a-phrase-not-bad.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "not bad!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.nice-try",
+      "path": "/audio/en-us/a-phrase-nice-try.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "nice try!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-am-starving",
+      "path": "/audio/en-us/a-phrase-i-am-starving.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I am starving!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-want-more",
+      "path": "/audio/en-us/a-phrase-i-want-more.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I want more!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.that-is-mine",
+      "path": "/audio/en-us/a-phrase-that-is-mine.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "that is mine!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.yum",
+      "path": "/audio/en-us/a-phrase-yum.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "yum!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.smells-good",
+      "path": "/audio/en-us/a-phrase-smells-good.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "smells so good!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.hot-hot-hot",
+      "path": "/audio/en-us/a-phrase-hot-hot-hot.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "hot, hot, hot!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.oh-no",
+      "path": "/audio/en-us/a-phrase-oh-no.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "oh no!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.uh-oh",
+      "path": "/audio/en-us/a-phrase-uh-oh.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "uh-oh!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.phew",
+      "path": "/audio/en-us/a-phrase-phew.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "phew!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.so-bored",
+      "path": "/audio/en-us/a-phrase-so-bored.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I am so bored!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.so-tired",
+      "path": "/audio/en-us/a-phrase-so-tired.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I am so tired!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.cant-believe",
+      "path": "/audio/en-us/a-phrase-cant-believe.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I can not believe it!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.can-i-play",
+      "path": "/audio/en-us/a-phrase-can-i-play.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "can I play too?",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.sure-come",
+      "path": "/audio/en-us/a-phrase-sure-come.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "sure, come on!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.share-with-me",
+      "path": "/audio/en-us/a-phrase-share-with-me.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "share with me!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.sit-next",
+      "path": "/audio/en-us/a-phrase-sit-next.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "sit next to me!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.wait-for-me",
+      "path": "/audio/en-us/a-phrase-wait-for-me.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "wait for me!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.follow-me",
+      "path": "/audio/en-us/a-phrase-follow-me.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "follow me!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-can-read-it",
+      "path": "/audio/en-us/a-phrase-i-can-read-it.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I can read it!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-know-word",
+      "path": "/audio/en-us/a-phrase-i-know-word.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I know that word!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.say-again",
+      "path": "/audio/en-us/a-phrase-say-again.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "say it again!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.teach-me",
+      "path": "/audio/en-us/a-phrase-teach-me.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "teach me!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.learning-english",
+      "path": "/audio/en-us/a-phrase-learning-english.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I am learning English!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.look-at-me",
+      "path": "/audio/en-us/a-phrase-look-at-me.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "look at me!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
     }
   ]
 }

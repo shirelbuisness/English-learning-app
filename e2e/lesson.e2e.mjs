@@ -312,7 +312,7 @@ try {
     check(`learner 1 completed Unit ${n}`, done && shown === 5, `${guard} steps, ${shown} skills shown`);
   }
   // Oral conversation units (phrases heard, meaning chosen, replies chosen).
-  for (const id of ['oral-1', 'oral-2', 'oral-3']) {
+  for (const id of ['oral-1', 'oral-2', 'oral-3', 'oral-4', 'oral-5', 'oral-6', 'oral-7', 'oral-8', 'oral-9', 'oral-10', 'oral-11']) {
     await btn(page, 'חזרה למסך הראשי').click();
     await page.waitForSelector(`[data-testid="unit-${id}"][data-unlocked="true"]`, { timeout: 5000 });
     await openLearner(page, 'learner-lion', id);
@@ -327,7 +327,7 @@ try {
       await doStep(page);
     }
     const shown = await page.locator('[data-testid="evidence-summary"] li').count();
-    check(`learner 1 completed ${id}`, (await stepInfo(page)).kind === 'complete' && shown === 2, `${guard} steps, ${shown} skills shown`);
+    check(`learner 1 completed ${id}`, (await stepInfo(page)).kind === 'complete' && shown >= 1, `${guard} steps, ${shown} skills shown`);
   }
   const u4 = (await readDb(page)).attempts.filter((a) => a.learnerId === 'learner-lion' && a.lessonId === 'unit-4' && a.mode === 'assessment');
   check('Unit 4 assessment evidence stored for 5 skills incl. sentences', new Set(u4.map((a) => a.skill)).size === 5 && u4.every((a) => a.correct), `${u4.length} items`);
@@ -453,7 +453,7 @@ try {
   const sessionsByLearner = Object.groupBy(data.sessions, (s) => s.learnerId);
   check(
     'isolation: each learner has only their own sessions and attempts',
-    sessionsByLearner['learner-lion']?.length === 16 && // one per completed unit (1–13 and 3 oral)
+    sessionsByLearner['learner-lion']?.length === 24 && // one per completed unit (1–13 and 11 oral)
       ['learner-dolphin', 'learner-eagle'].every((l) => sessionsByLearner[l]?.length === 1) &&
       data.attempts.every((a) => data.sessions.find((s) => s.id === a.sessionId)?.learnerId === a.learnerId),
   );

@@ -1,0 +1,100 @@
+# fun/everyday phrases the learners will love to use (owner-approved direction; taught early)
+# phrase|hebrew|category|note
+I win!|אני מנצח!|games
+You lose! Just kidding!|הפסדת! סתם צוחק!|games
+My turn!|התור שלי!|games
+Your turn!|התור שלך!|games
+No fair!|לא הוגן!|games
+Again! Again!|עוד פעם! עוד פעם!|games
+I am faster than you|אני מהיר ממך|games
+Ready, set, go!|על המקומות, היכון, צא!|games
+Catch me if you can!|תתפוס אותי אם אתה יכול!|games
+I got you!|תפסתי אותך!|games
+Close one!|כמעט!|games
+Tie!|תיקו!|games
+Best of three!|הטוב משלוש!|games
+I am next!|אני הבא!|games
+Who is first?|מי ראשון?|games
+Hands up!|ידיים למעלה!|games
+Hide and seek|מחבואים|games
+You are it!|אתה התופס!|games
+That is so funny!|זה כל כך מצחיק!|funny
+You are crazy!|אתה משוגע! (בצחוק)|funny
+Just kidding!|סתם צוחק!|funny
+I am starving!|אני גווע ברעב!|funny
+Guess what?|נחש מה?|funny
+You will never guess!|לעולם לא תנחש!|funny
+Surprise!|הפתעה!|funny
+Oops, my bad!|אופס, אשמתי!|funny
+Easy!|קל!|proud
+I am the best!|אני הכי טוב!|proud
+I knew it!|ידעתי!|proud
+Too easy for me!|קל מדי בשבילי!|proud
+Watch this!|תראה את זה!|proud
+No problem!|בלי בעיות!|proud
+I am a champion!|אני אלוף!|proud
+Beat that!|תנצח את זה!|proud
+Not bad!|לא רע!|proud
+You wish!|תחלום!|proud
+Nice try!|ניסיון יפה!|proud
+Look at me!|תסתכל עליי!|proud
+I am so strong!|אני כל כך חזק!|proud
+I want more!|אני רוצה עוד!|food
+Can I have the last one?|אפשר את האחרון?|food
+That is mine!|זה שלי!|food
+Save me a piece!|תשמור לי חתיכה!|food
+Hot, hot, hot!|חם, חם, חם!|food
+Yum!|נאם!|food
+Yucky!|איכס!|food
+Smells so good!|מריח כל כך טוב!|food
+One more bite!|עוד ביס!|food
+Can I have seconds?|אפשר עוד מנה?|food
+My favorite!|האהוב עליי!|food
+Oh no!|אוי לא!|feelings
+Uh-oh!|אופס!|feelings
+I can not believe it!|אני לא מאמין!|feelings
+Phew!|פוף!|feelings
+I am so bored!|משעמם לי!|feelings
+I am so tired!|אני כל כך עייף!|feelings
+Oh, come on!|נו, באמת!|feelings
+That is not funny!|זה לא מצחיק!|feelings
+Help! Help!|הצילו!|feelings
+I give up!|אני מוותר!|feelings
+I am done!|סיימתי!|feelings
+Freeze!|קפוא!|commands
+Look behind you!|תסתכל מאחוריך!|commands
+Quick, hide!|מהר, תתחבא!|commands
+Shh! Be quiet!|ששש! שקט!|commands
+Wait for me!|חכה לי!|commands
+Follow me!|בוא אחריי!|commands
+Sit next to me!|שב לידי!|friends
+Can I play too?|אפשר גם אני לשחק?|friends
+Share with me!|תחלוק איתי!|friends
+You are my best friend!|אתה חבר הכי טוב שלי!|friends
+I have a secret!|יש לי סוד!|friends
+Whisper!|תלחש!|friends
+Let us make a deal!|בוא נעשה עסקה!|friends
+Let us explore!|בוא נחקור!|adventure
+What is that noise?|מה הרעש הזה?|adventure
+Look, a big one!|תראה, אחד גדול!|adventure
+It is huge!|זה ענק!|adventure
+It is tiny!|זה זעיר!|adventure
+Who is it?|מי זה?|home
+Coming!|אני בא!|home
+Wait here!|חכה כאן!|home
+I am home!|אני בבית!|home
+Dinner is ready!|האוכל מוכן!|home
+I did not do it!|לא אני עשיתי!|home
+It was an accident!|זה היה במקרה!|home
+I forgot!|שכחתי!|home
+Almost!|כמעט!|home
+Wow!|וואו!|react
+Cool!|מגניב!|react
+Awesome!|אדיר!|react
+No way!|לא ייתכן!|react
+Really? Really?|באמת? באמת?|react
+I can read it!|אני יכול לקרוא את זה!|learning
+I know that word!|אני מכיר את המילה הזאת!|learning
+Say it again!|תגיד שוב!|learning
+Teach me!|תלמד אותי!|learning
+I am learning English!|אני לומד אנגלית!|learning

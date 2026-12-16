@@ -18,7 +18,7 @@
 - **SSML:** התגיות `phoneme` ו-`say-as` נתמכות בחלק מהקולות בלבד — לוודא בתיעוד המנוע לפני ההפקה. אם אין תמיכה: לצלילים בודדים — לחתוך את הצליל מתוך מילה (למשל /ɛ/ מתוך "pen") ולסמן בהערות הבדיקה.
 - **צלילים משותפים:** `ll` משתמשת בקובץ של `l`, ו-`ck` בקובץ של `k` — לא מייצרים להם קבצים נפרדים.
 
-**סה״כ 178 קבצים:** 24 צלילים, 21 שמות אותיות, 75 מילים, 58 משפטים. ⚠ = חובה לבדוק בהאזנה.
+**סה״כ 226 קבצים:** 24 צלילים, 21 שמות אותיות, 75 מילים, 106 משפטים. ⚠ = חובה לבדוק בהאזנה.
 
 ## צלילים בודדים
 
@@ -231,6 +231,54 @@
 | `a.phrase.i-am-sad` | `I am sad` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `a.phrase.i-am-tired` | `I am tired` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `a.phrase.i-am-hungry` | `I am hungry` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.i-win` | `I win!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.my-turn` | `My turn!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.your-turn` | `Your turn!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.no-fair` | `No fair!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.again` | `Again! again!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.ready-set-go` | `Ready, set, go!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.who-first` | `Who is first?` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.<br>⚠ לבדוק אינטונציה של שאלה.</div> |
+| `a.phrase.i-am-first` | `I am first!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.close-one` | `Close one!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.tie` | `Tie!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.i-am-next` | `I am next!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.you-are-it` | `You are it!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.guess-what` | `Guess what?` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.<br>⚠ לבדוק אינטונציה של שאלה.</div> |
+| `a.phrase.what` | `What?` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.<br>⚠ לבדוק אינטונציה של שאלה.</div> |
+| `a.phrase.just-kidding` | `Just kidding!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.so-funny` | `That is so funny!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.you-are-crazy` | `You are crazy!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.surprise` | `Surprise!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.easy` | `Easy!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.i-knew-it` | `I knew it!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.watch-this` | `Watch this!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.i-am-the-best` | `I am the best!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.not-bad` | `Not bad!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.nice-try` | `Nice try!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.i-am-starving` | `I am starving!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.i-want-more` | `I want more!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.that-is-mine` | `That is mine!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.yum` | `Yum!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.smells-good` | `Smells so good!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.hot-hot-hot` | `Hot, hot, hot!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.oh-no` | `Oh no!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.uh-oh` | `Uh-oh!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.phew` | `Phew!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.so-bored` | `I am so bored!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.so-tired` | `I am so tired!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.cant-believe` | `I can not believe it!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.can-i-play` | `Can I play too?` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.<br>⚠ לבדוק אינטונציה של שאלה.</div> |
+| `a.phrase.sure-come` | `Sure, come on!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.share-with-me` | `Share with me!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.sit-next` | `Sit next to me!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.wait-for-me` | `Wait for me!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.follow-me` | `Follow me!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.i-can-read-it` | `I can read it!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.i-know-word` | `I know that word!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.say-again` | `Say it again!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.teach-me` | `Teach me!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.learning-english` | `I am learning English!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.look-at-me` | `Look at me!` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 
 </div>
 

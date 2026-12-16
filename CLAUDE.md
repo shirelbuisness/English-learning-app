@@ -122,3 +122,7 @@ permissions; destructive git operations.
 
 npm 10 crashes resolving Vitest 4 without a lockfile. Install from the committed
 lockfile (`npm ci`); add packages only with owner approval, via `npx npm@11 install <pkg>`.
+
+
+## Action log
+After each git push, deploy, deletion or external request, append one plain-words line to ACTIONS.md (date, action, target, result).

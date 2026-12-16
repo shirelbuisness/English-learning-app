@@ -8,6 +8,8 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { getPhrase } from '../src/content/index.ts';
+
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
@@ -70,6 +72,7 @@ async function doStep(page, { wrongFirst = false, wrongTimes = wrongFirst ? 1 : 
       await btn(page, 'להמשיך').click();
       break;
     case 'learnWord':
+    case 'learnPhrase':
     case 'assessmentIntro':
       await btn(page, 'להמשיך').click();
       break;
@@ -84,12 +87,23 @@ async function doStep(page, { wrongFirst = false, wrongTimes = wrongFirst ? 1 : 
     case 'listenChoose':
     case 'soundChoose':
     case 'decodeChoose':
+    case 'listenPhrase':
     case 'readSentence': {
       for (let w = 0; w < wrongTimes; w++) {
         await page.locator(`button[data-option]:not([data-option="${target}"]):not([disabled])`).first().click();
         await page.getByRole('status').waitFor();
       }
       await page.locator(`button[data-option="${target}"]`).click();
+      break;
+    }
+    case 'chooseReply': {
+      // Any valid reply is correct; the question itself is never an option.
+      const valid = getPhrase(target).replyIds;
+      for (let w = 0; w < wrongTimes; w++) {
+        await page.locator('button[data-option]:not([disabled])').evaluateAll((els, ok) => els.find((e) => !ok.includes(e.getAttribute('data-option')))?.click(), valid);
+        await page.getByRole('status').waitFor();
+      }
+      await page.locator('button[data-option]:not([disabled])').evaluateAll((els, ok) => els.find((e) => ok.includes(e.getAttribute('data-option')))?.click(), valid);
       break;
     }
     case 'spell': {
@@ -117,7 +131,7 @@ async function doStep(page, { wrongFirst = false, wrongTimes = wrongFirst ? 1 : 
   }
   // After a correct answer: next round (same step, feedback clears) or continue (step changes).
   let sameStep = false;
-  if (['listenChoose', 'soundChoose', 'decodeChoose', 'spell', 'readSentence', 'buildSentence'].includes(kind)) {
+  if (['listenChoose', 'soundChoose', 'decodeChoose', 'spell', 'readSentence', 'buildSentence', 'listenPhrase', 'chooseReply'].includes(kind)) {
     const cont = btn(page, 'להמשיך');
     const next = btn(page, 'עוד אחד');
     await Promise.race([cont.waitFor(), next.waitFor()]);
@@ -297,6 +311,24 @@ try {
     const shown = await page.locator('[data-testid="evidence-summary"] li').count();
     check(`learner 1 completed Unit ${n}`, done && shown === 5, `${guard} steps, ${shown} skills shown`);
   }
+  // Oral conversation units (phrases heard, meaning chosen, replies chosen).
+  for (const id of ['oral-1', 'oral-2', 'oral-3']) {
+    await btn(page, 'חזרה למסך הראשי').click();
+    await page.waitForSelector(`[data-testid="unit-${id}"][data-unlocked="true"]`, { timeout: 5000 });
+    await openLearner(page, 'learner-lion', id);
+    guard = 0;
+    while (guard++ < 200) {
+      const { kind } = await stepInfo(page);
+      if (kind === 'complete') break;
+      if (kind === 'learnPhrase') {
+        const dir = await page.locator('main [lang="en"]').first().getAttribute('dir');
+        if (dir !== 'ltr') seen.sentenceLtr = false;
+      }
+      await doStep(page);
+    }
+    const shown = await page.locator('[data-testid="evidence-summary"] li').count();
+    check(`learner 1 completed ${id}`, (await stepInfo(page)).kind === 'complete' && shown === 2, `${guard} steps, ${shown} skills shown`);
+  }
   const u4 = (await readDb(page)).attempts.filter((a) => a.learnerId === 'learner-lion' && a.lessonId === 'unit-4' && a.mode === 'assessment');
   check('Unit 4 assessment evidence stored for 5 skills incl. sentences', new Set(u4.map((a) => a.skill)).size === 5 && u4.every((a) => a.correct), `${u4.length} items`);
   check('heart-word note, digraph note and both sentence activities were shown', seen.heart && seen.digraph && seen.readSentence && seen.buildSentence);
@@ -421,7 +453,7 @@ try {
   const sessionsByLearner = Object.groupBy(data.sessions, (s) => s.learnerId);
   check(
     'isolation: each learner has only their own sessions and attempts',
-    sessionsByLearner['learner-lion']?.length === 13 && // one per completed unit (1–13)
+    sessionsByLearner['learner-lion']?.length === 16 && // one per completed unit (1–13 and 3 oral)
       ['learner-dolphin', 'learner-eagle'].every((l) => sessionsByLearner[l]?.length === 1) &&
       data.attempts.every((a) => data.sessions.find((s) => s.id === a.sessionId)?.learnerId === a.learnerId),
   );

@@ -7,7 +7,7 @@ const publicAudio = new Set(Object.keys(import.meta.glob('/public/audio/**/*.mp3
 
 describe('course-wide content rules (every unit)', () => {
   it('has unique grapheme, word and unit IDs across the course', () => {
-    const ids = units.flatMap((u) => [u.id, ...u.graphemes.map((g) => g.id), ...u.words.map((w) => w.id)]);
+    const ids = units.flatMap((u) => [u.id, ...u.graphemes.map((g) => g.id), ...u.words.map((w) => w.id), ...(u.phrases ?? []).map((p) => p.id)]);
     expect(new Set(ids).size).toBe(ids.length);
     const letters = units.flatMap((u) => u.graphemes.map((g) => g.letter));
     expect(new Set(letters).size).toBe(letters.length);
@@ -44,7 +44,12 @@ describe('course-wide content rules (every unit)', () => {
           expect(unitWords.has(id)).toBe(true);
         }
         const assessed = new Set(plan.filter((s) => isQuestionStep(s) && s.mode === 'assessment').map((s) => (isQuestionStep(s) ? s.skill : '')));
-        const expected = ['listening', 'gpc', 'decoding', 'spelling', ...(unit.sentences?.length ? ['sentences'] : [])];
+        const expected = [
+          ...(unit.graphemes.length ? ['listening', 'gpc', 'decoding', 'spelling'] : []),
+          ...(unit.sentences?.length ? ['sentences'] : []),
+          ...(unit.assessment.phrases?.length ? ['phrases'] : []),
+          ...(unit.assessment.replies?.length ? ['replies'] : []),
+        ];
         expect(assessed).toEqual(new Set(expected));
         const learned = plan.filter((s) => s.kind === 'learnGrapheme').map((s) => (s.kind === 'learnGrapheme' ? s.graphemeId : ''));
         expect(learned.sort()).toEqual(unit.graphemes.map((g) => g.id).sort());
@@ -53,6 +58,7 @@ describe('course-wide content rules (every unit)', () => {
       it('reviews only material from earlier units', () => {
         for (const g of unit.review?.graphemeIds ?? []) expect(ctx.priorGraphemeIds).toContain(g);
         for (const w of unit.review?.wordIds ?? []) expect(ctx.priorWordIds).toContain(w);
+        for (const p of unit.review?.phraseIds ?? []) expect(ctx.priorPhraseIds).toContain(p);
       });
 
       it('has a bundled en-US file for every mandatory audio clip and never marks placeholders approved', () => {

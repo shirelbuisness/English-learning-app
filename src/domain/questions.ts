@@ -1,5 +1,5 @@
-import { getGrapheme, getSentence, getWord, tokenText } from '../content/index.ts';
-import type { QuestionStep } from './lessonPlan.ts';
+import { getGrapheme, getPhrase, getSentence, getWord, tokenText } from '../content/index.ts';
+import { replyDistractors, type QuestionStep } from './lessonPlan.ts';
 import { sample, seededRandom, shuffle } from './random.ts';
 
 export interface ChoiceQuestion {
@@ -48,6 +48,15 @@ export function buildQuestion(step: QuestionStep, seed: string): Question {
     case 'listenChoose':
     case 'decodeChoose':
       return choice(step.wordId, step.optionPool, 2, seed);
+    case 'listenPhrase':
+      return choice(step.phraseId, step.optionPool, 2, seed);
+    case 'chooseReply': {
+      const rand = seededRandom(seed);
+      const valid = getPhrase(step.phraseId).replyIds ?? [];
+      const correct = valid[Math.floor(rand() * valid.length)]!;
+      const wrong = sample(replyDistractors(step.phraseId, step.optionPool), 2, rand);
+      return { type: 'choice', options: shuffle([correct, ...wrong], rand), answer: correct };
+    }
     case 'readSentence': {
       // Prefer wrong meanings that share a word with the target, so the choice needs real reading
       // of the whole sentence rather than spotting one known word.

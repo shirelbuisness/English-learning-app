@@ -53,7 +53,11 @@ export function LearnerHome({
               className={`flex flex-col items-center gap-3 rounded-2xl p-5 shadow ${unlocked ? 'bg-white' : 'bg-slate-100 opacity-70'}`}
             >
               <span className="text-2xl font-bold">{unit.titleHe}</span>
-              <En className="text-3xl font-bold tracking-widest">{unit.graphemes.map((g) => g.letter).join(' ')}</En>
+              {unit.graphemes.length > 0 ? (
+                <En className="text-3xl font-bold tracking-widest">{unit.graphemes.map((g) => g.letter).join(' ')}</En>
+              ) : (
+                <span className="text-3xl" aria-hidden="true">💬</span>
+              )}
               {unlocked ? (
                 <>
                   <span className="text-slate-600" data-testid="unit-status">{status}</span>

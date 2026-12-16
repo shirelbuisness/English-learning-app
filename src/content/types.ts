@@ -1,7 +1,7 @@
 /** Content types for curriculum data. Plain data only — no logic, no UI. */
 
 /** 'sentences' (reading short sentences for meaning, building sentences from words) is assessed only in units that have sentences. */
-export type Skill = 'listening' | 'gpc' | 'decoding' | 'spelling' | 'sentences';
+export type Skill = 'listening' | 'gpc' | 'decoding' | 'spelling' | 'sentences' | 'phrases' | 'replies';
 
 export type AudioContentType = 'phoneme' | 'letter-name' | 'word' | 'sentence';
 
@@ -120,6 +120,22 @@ export interface Sentence {
   audioId: string;
 }
 
+/**
+ * An everyday phrase or question, learned by ear: hear it, see its meaning, recognise the meaning
+ * from sound alone. Not decoded or spelled; reading it is not assessed (it may include words the
+ * learner cannot yet sound out). Its audio clip is an AudioAsset of contentType 'sentence'.
+ */
+export interface Phrase {
+  /** Stable ID, e.g. "p.how-are-you". */
+  id: string;
+  /** Exact text (shown to the learner as print exposure, never as a reading test). */
+  text: string;
+  hebrewMeaning: string;
+  audioId: string;
+  /** For a question: phrases that answer it. Any of them is a correct reply. */
+  replyIds?: string[];
+}
+
 /** Teacher-facing notes for the lesson document (docs/curriculum). Not shown in the app. */
 export interface LessonNotes {
   /** One learning goal, in Hebrew. */
@@ -145,6 +161,7 @@ export interface Unit {
     graphemeIds: string[]; // sound → letter recognition
     wordIds: string[]; // decoding of earlier words
     sentenceIds?: string[]; // reading of earlier sentences for meaning
+    phraseIds?: string[]; // hearing earlier phrases, choosing the Hebrew meaning
   };
   /** Graphemes in teaching order. */
   graphemes: Grapheme[];
@@ -154,6 +171,8 @@ export interface Unit {
   graphemeGroups: string[][];
   /** Sentences in teaching order (read for meaning, then built from word tiles). */
   sentences?: Sentence[];
+  /** Oral phrases in teaching order (heard, then recognised by meaning; questions also get replies). */
+  phrases?: Phrase[];
   /**
    * Sentence IDs practised (read for meaning, then built from word tiles). Sentences not listed
    * here are met first in the assessment, so reading them is a true independent demonstration.
@@ -180,5 +199,7 @@ export interface Unit {
     decoding: string[]; // word IDs
     spelling: string[]; // word IDs
     sentences?: string[]; // sentence IDs: read and choose the Hebrew meaning
+    phrases?: string[]; // phrase IDs: hear and choose the Hebrew meaning
+    replies?: string[]; // question phrase IDs: hear and choose a fitting reply
   };
 }

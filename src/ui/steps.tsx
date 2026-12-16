@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useState, type ReactElement } from 'react';
-import { getGrapheme, getSentence, getWord, lessonContext, units, wordKind, type Unit } from '../content/index.ts';
+import { getGrapheme, getPhrase, getSentence, getWord, lessonContext, units, wordKind, type Unit } from '../content/index.ts';
 import { summarizeEvidence, SKILLS, type SkillEvidence } from '../domain/evidence.ts';
 import type { QuestionStep, Step } from '../domain/lessonPlan.ts';
 import { buildQuestion, questionSeed, type ChoiceQuestion, type SpellQuestion } from '../domain/questions.ts';
@@ -45,6 +45,8 @@ export function StepView({ step, progress, actions }: StepProps) {
       return <LearnWordStep wordId={step.wordId} actions={actions} />;
     case 'learnGrapheme':
       return <LearnGraphemeStep graphemeId={step.graphemeId} actions={actions} />;
+    case 'learnPhrase':
+      return <LearnPhraseStep phraseId={step.phraseId} actions={actions} />;
     case 'blendDemo':
       return <BlendStep wordId={step.wordId} actions={actions} />;
     case 'assessmentIntro':
@@ -101,17 +103,19 @@ function ContinueButton({ actions, disabled, waitingHint }: { actions: LessonAct
 function IntroStep({ actions }: { actions: LessonActions }) {
   const [tried, setTried] = useState(false);
   const { unit } = actions;
+  const oral = unit.graphemes.length === 0 && !!unit.phrases?.length;
   const newWords = unit.words.length;
+  const firstClip = oral ? unit.phrases![0]!.audioId : unit.words[0]!.audioId;
   return (
     <StepFrame title={he.intro.title(unit.titleHe)}>
-      <En className="text-4xl font-bold tracking-widest">{unit.graphemes.map((g) => g.letter).join(' ')}</En>
+      {!oral && <En className="text-4xl font-bold tracking-widest">{unit.graphemes.map((g) => g.letter).join(' ')}</En>}
       <div className="space-y-2 text-xl">
-        {he.intro.body(newWords, unit.graphemes.length, !!unit.review).map((l) => (
+        {(oral ? he.intro.oralBody(unit.phrases!.length, !!unit.review) : he.intro.body(newWords, unit.graphemes.length, !!unit.review)).map((l) => (
           <p key={l}>{l}</p>
         ))}
       </div>
       <p className="text-lg">{he.intro.tryButton}</p>
-      <PlayButton assetIds={[unit.words[0]!.audioId]} onPlayed={() => setTried(true)} />
+      <PlayButton assetIds={[firstClip]} onPlayed={() => setTried(true)} />
       <ContinueButton actions={actions} disabled={!tried} waitingHint={he.waitHint.listen} />
     </StepFrame>
   );
@@ -165,6 +169,22 @@ function LearnWordStep({ wordId, actions }: { wordId: string; actions: LessonAct
           {he.learnWord.explainButton}
         </Button>
       )}
+      <ContinueButton actions={actions} disabled={!heard} waitingHint={he.waitHint.listen} />
+    </StepFrame>
+  );
+}
+
+function LearnPhraseStep({ phraseId, actions }: { phraseId: string; actions: LessonActions }) {
+  const phrase = getPhrase(phraseId);
+  const [heard, setHeard] = useState(false);
+  useEffect(() => {
+    playAudio(phrase.audioId).then(() => setHeard(true), () => {});
+  }, [phrase.audioId]);
+  return (
+    <StepFrame title={he.learnPhrase.title} instruction={he.learnPhrase.instruction}>
+      <En className="rounded-2xl bg-amber-50 px-8 py-3 text-4xl font-bold leading-relaxed ring-4 ring-amber-200">{phrase.text}</En>
+      <PlayButton assetIds={[phrase.audioId]} onPlayed={() => setHeard(true)} />
+      <p className="text-3xl" data-testid="phrase-meaning">{phrase.hebrewMeaning}</p>
       <ContinueButton actions={actions} disabled={!heard} waitingHint={he.waitHint.listen} />
     </StepFrame>
   );
@@ -299,11 +319,14 @@ function titleFor(step: QuestionStep) {
     spell: he.spell,
     readSentence: he.readSentence,
     buildSentence: he.buildSentence,
+    listenPhrase: he.listenPhrase,
+    chooseReply: he.chooseReply,
   }[step.kind];
 }
 
 function itemIdOf(step: QuestionStep) {
   if (step.kind === 'soundChoose') return step.graphemeId;
+  if (step.kind === 'listenPhrase' || step.kind === 'chooseReply') return step.phraseId;
   if (step.kind === 'readSentence' || step.kind === 'buildSentence') return step.sentenceId;
   return step.wordId;
 }
@@ -313,6 +336,7 @@ function promptAudio(step: QuestionStep): string | undefined {
   // Reading must not play the word or sentence before the answer.
   if (step.kind === 'decodeChoose' || step.kind === 'readSentence') return undefined;
   if (step.kind === 'buildSentence') return getSentence(step.sentenceId).audioId;
+  if (step.kind === 'listenPhrase' || step.kind === 'chooseReply') return getPhrase(step.phraseId).audioId;
   return getWord(step.wordId).audioId;
 }
 
@@ -421,6 +445,25 @@ function ChoiceRound({ step, round, progress, actions, onNextRound }: RoundProps
           .map((option, i) => {
             const isAnswerShown = (revealed || solved) && option === question.answer;
             const wasWrong = wrongPicks.includes(option);
+            if (step.kind === 'chooseReply') {
+              // A reply is heard, not read: a play button and a separate "this one" button.
+              return (
+                <div key={option} className={`flex w-full max-w-md items-center gap-3 rounded-2xl bg-white p-3 ring-4 ${isAnswerShown ? 'ring-green-500' : wasWrong ? 'opacity-40 ring-slate-200' : 'ring-slate-200'}`}>
+                  <PlayButton assetIds={[getPhrase(option).audioId]} label={`${i + 1}`} size="md" testId={`reply-audio-${option}`} />
+                  <En className="flex-1 text-xl font-bold">{getPhrase(option).text}</En>
+                  <button
+                    type="button"
+                    data-option={option}
+                    aria-label={`${he.chooseReply.pick} ${i + 1}`}
+                    disabled={busy || solved || wasWrong}
+                    onClick={() => pick(option)}
+                    className="rounded-xl bg-blue-600 px-4 py-2 text-lg font-semibold text-white hover:bg-blue-700 disabled:bg-slate-300"
+                  >
+                    {he.chooseReply.pick}
+                  </button>
+                </div>
+              );
+            }
             return (
               <button
                 key={option}
@@ -429,7 +472,7 @@ function ChoiceRound({ step, round, progress, actions, onNextRound }: RoundProps
                 aria-label={step.kind === 'soundChoose' ? undefined : `${i + 1}`}
                 disabled={busy || solved || wasWrong}
                 onClick={() => pick(option)}
-                className={`flex ${step.kind === 'readSentence' ? 'min-h-20 w-full max-w-md px-4 py-3 text-2xl' : 'h-36 w-36'} items-center justify-center rounded-2xl bg-white ring-4 transition hover:ring-blue-400 disabled:cursor-default ${
+                className={`flex ${step.kind === 'readSentence' || step.kind === 'listenPhrase' ? 'min-h-20 w-full max-w-md px-4 py-3 text-2xl' : 'h-36 w-36'} items-center justify-center rounded-2xl bg-white ring-4 transition hover:ring-blue-400 disabled:cursor-default ${
                   isAnswerShown ? 'ring-green-500' : wasWrong ? 'opacity-40 ring-slate-200' : 'ring-slate-200'
                 }`}
               >
@@ -439,6 +482,8 @@ function ChoiceRound({ step, round, progress, actions, onNextRound }: RoundProps
                   </span>
                 ) : step.kind === 'readSentence' ? (
                   <span>{getSentence(option).hebrewMeaning}</span>
+                ) : step.kind === 'listenPhrase' ? (
+                  <span>{getPhrase(option).hebrewMeaning}</span>
                 ) : (
                   <Illustration imageId={getWord(option).imageId ?? ''} className="h-28 w-28 text-slate-800" />
                 )}

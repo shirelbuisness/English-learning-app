@@ -2503,6 +2503,261 @@
         "kind": "placeholder",
         "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
       }
+    },
+    {
+      "id": "a.phrase.hello",
+      "path": "/audio/en-us/a-phrase-hello.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "hello",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.good-morning",
+      "path": "/audio/en-us/a-phrase-good-morning.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "good morning",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.how-are-you",
+      "path": "/audio/en-us/a-phrase-how-are-you.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "how are you?",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-am-fine",
+      "path": "/audio/en-us/a-phrase-i-am-fine.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I am fine, thank you",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.thank-you",
+      "path": "/audio/en-us/a-phrase-thank-you.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "thank you",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.goodbye",
+      "path": "/audio/en-us/a-phrase-goodbye.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "goodbye",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.what-doing",
+      "path": "/audio/en-us/a-phrase-what-doing.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "what are you doing?",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-run",
+      "path": "/audio/en-us/a-phrase-i-run.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I run",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-sit",
+      "path": "/audio/en-us/a-phrase-i-sit.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I sit",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-read",
+      "path": "/audio/en-us/a-phrase-i-read.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I read",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-wake-up",
+      "path": "/audio/en-us/a-phrase-i-wake-up.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I wake up",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.stop",
+      "path": "/audio/en-us/a-phrase-stop.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "stop",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.how-feel",
+      "path": "/audio/en-us/a-phrase-how-feel.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "how do you feel?",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-am-happy",
+      "path": "/audio/en-us/a-phrase-i-am-happy.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I am happy",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-am-sad",
+      "path": "/audio/en-us/a-phrase-i-am-sad.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I am sad",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-am-tired",
+      "path": "/audio/en-us/a-phrase-i-am-tired.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I am tired",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.i-am-hungry",
+      "path": "/audio/en-us/a-phrase-i-am-hungry.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "I am hungry",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
     }
   ]
 }

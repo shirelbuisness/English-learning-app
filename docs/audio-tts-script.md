@@ -18,7 +18,7 @@
 - **SSML:** התגיות `phoneme` ו-`say-as` נתמכות בחלק מהקולות בלבד — לוודא בתיעוד המנוע לפני ההפקה. אם אין תמיכה: לצלילים בודדים — לחתוך את הצליל מתוך מילה (למשל /ɛ/ מתוך "pen") ולסמן בהערות הבדיקה.
 - **צלילים משותפים:** `ll` משתמשת בקובץ של `l`, ו-`ck` בקובץ של `k` — לא מייצרים להם קבצים נפרדים.
 
-**סה״כ 161 קבצים:** 24 צלילים, 21 שמות אותיות, 75 מילים, 41 משפטים. ⚠ = חובה לבדוק בהאזנה.
+**סה״כ 178 קבצים:** 24 צלילים, 21 שמות אותיות, 75 מילים, 58 משפטים. ⚠ = חובה לבדוק בהאזנה.
 
 ## צלילים בודדים
 
@@ -214,6 +214,23 @@
 | `sentence.that-ship-is-big` | `That ship is big.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.the-lid-is-thick` | `The lid is thick.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 | `sentence.six-cups` | `Six cups.` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.hello` | `Hello` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.good-morning` | `Good morning` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.how-are-you` | `How are you?` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.<br>⚠ לבדוק אינטונציה של שאלה.</div> |
+| `a.phrase.i-am-fine` | `I am fine, thank you` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.thank-you` | `Thank you` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.goodbye` | `Goodbye` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.what-doing` | `What are you doing?` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.<br>⚠ לבדוק אינטונציה של שאלה.</div> |
+| `a.phrase.i-run` | `I run` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.i-sit` | `I sit` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.i-read` | `I read` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.i-wake-up` | `I wake up` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.stop` | `Stop` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.how-feel` | `How do you feel?` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.<br>⚠ לבדוק אינטונציה של שאלה.</div> |
+| `a.phrase.i-am-happy` | `I am happy` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.i-am-sad` | `I am sad` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.i-am-tired` | `I am tired` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
+| `a.phrase.i-am-hungry` | `I am hungry` |  | <div dir="rtl">⚠ לבדוק קצב איטי וברור, ושכל מילה נשמעת.</div> |
 
 </div>
 

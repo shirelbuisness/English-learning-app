@@ -20,7 +20,7 @@ export interface SkillEvidence {
   practiceCorrect: number;
 }
 
-export const SKILLS: Skill[] = ['listening', 'gpc', 'decoding', 'spelling', 'sentences'];
+export const SKILLS: Skill[] = ['listening', 'gpc', 'decoding', 'spelling', 'sentences', 'phrases', 'replies'];
 
 /** Evidence per skill, kept separate on purpose: there is no combined score. */
 export function summarizeEvidence(attempts: AttemptLike[]): Record<Skill, SkillEvidence> {

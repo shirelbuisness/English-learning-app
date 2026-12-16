@@ -1,4 +1,4 @@
-import { getSentence, getWord, wordKind } from '../content/index.ts';
+import { getPhrase, getSentence, getWord, wordKind } from '../content/index.ts';
 import type { Skill, Unit, Word } from '../content/types.ts';
 
 export type Mode = 'practice' | 'assessment';
@@ -21,12 +21,17 @@ export type QuestionStep =
   /** Read an English sentence (no audio) and choose its Hebrew meaning. */
   | (QuestionStepBase & { kind: 'readSentence'; skill: 'sentences'; sentenceId: string; optionPool: string[] })
   /** Hear a sentence (with its Hebrew meaning) and build it from word tiles. */
-  | (QuestionStepBase & { kind: 'buildSentence'; skill: 'sentences'; sentenceId: string; wordPool: string[] });
+  | (QuestionStepBase & { kind: 'buildSentence'; skill: 'sentences'; sentenceId: string; wordPool: string[] })
+  /** Hear a phrase and choose its Hebrew meaning. */
+  | (QuestionStepBase & { kind: 'listenPhrase'; skill: 'phrases'; phraseId: string; optionPool: string[] })
+  /** Hear a question and choose a fitting reply (the options are played, not read). */
+  | (QuestionStepBase & { kind: 'chooseReply'; skill: 'replies'; phraseId: string; optionPool: string[] });
 
 export type Step =
   | { id: string; kind: 'intro' }
   | { id: string; kind: 'learnWord'; wordId: string }
   | { id: string; kind: 'learnGrapheme'; graphemeId: string }
+  | { id: string; kind: 'learnPhrase'; phraseId: string }
   | { id: string; kind: 'blendDemo'; wordId: string }
   | { id: string; kind: 'assessmentIntro' }
   | { id: string; kind: 'complete' }
@@ -39,7 +44,9 @@ export function isQuestionStep(step: Step): step is QuestionStep {
     step.kind === 'decodeChoose' ||
     step.kind === 'spell' ||
     step.kind === 'readSentence' ||
-    step.kind === 'buildSentence'
+    step.kind === 'buildSentence' ||
+    step.kind === 'listenPhrase' ||
+    step.kind === 'chooseReply'
   );
 }
 
@@ -78,9 +85,10 @@ export interface LessonContext {
   priorGraphemeIds: string[];
   priorWordIds: string[];
   priorSentenceIds?: string[];
+  priorPhraseIds?: string[];
 }
 
-const NO_PRIOR: LessonContext = { priorGraphemeIds: [], priorWordIds: [], priorSentenceIds: [] };
+const NO_PRIOR: LessonContext = { priorGraphemeIds: [], priorWordIds: [], priorSentenceIds: [], priorPhraseIds: [] };
 
 const PRACTICE = { mode: 'practice' as const, requiredCorrect: 1, maxRounds: 3 };
 const SOUND_PRACTICE = { mode: 'practice' as const, requiredCorrect: 2, maxRounds: 4 };
@@ -111,6 +119,34 @@ export function buildLessonPlan(unit: Unit, ctx: LessonContext = NO_PRIOR): Step
     }
     for (const sId of unit.review.sentenceIds ?? []) {
       steps.push({ id: `${p}.review.read.${sId}`, kind: 'readSentence', skill: 'sentences', sentenceId: sId, optionPool: [...(ctx.priorSentenceIds ?? [])], ...REVIEW });
+    }
+  }
+
+  const priorPhraseIds = ctx.priorPhraseIds ?? [];
+  const phraseIds = [...priorPhraseIds, ...(unit.phrases ?? []).map((x) => x.id)];
+  for (const id of unit.review?.phraseIds ?? []) {
+    steps.push({ id: `${p}.review.phrase.${id}`, kind: 'listenPhrase', skill: 'phrases', phraseId: id, optionPool: [...priorPhraseIds], ...REVIEW });
+  }
+
+  // 0b. Oral phrases: hear, see the meaning, recognise it by ear; then replies to questions.
+  const heard: string[] = [];
+  const phrases = unit.phrases ?? [];
+  for (let i = 0; i < phrases.length; i += 3) {
+    const chunk = phrases.slice(i, i + 3);
+    for (const ph of chunk) {
+      steps.push({ id: `${p}.learn-phrase.${ph.id}`, kind: 'learnPhrase', phraseId: ph.id });
+      heard.push(ph.id);
+    }
+    // At least three options: earlier phrases fill in when the unit has few so far.
+    let pool = [...heard];
+    if (pool.length < 3) pool = [...pool, ...priorPhraseIds.slice(-(3 - pool.length))];
+    for (const ph of chunk) {
+      steps.push({ id: `${p}.phrase.practice.${ph.id}`, kind: 'listenPhrase', skill: 'phrases', phraseId: ph.id, optionPool: pool, ...PRACTICE });
+    }
+  }
+  for (const ph of phrases) {
+    if (ph.replyIds?.length) {
+      steps.push({ id: `${p}.reply.practice.${ph.id}`, kind: 'chooseReply', skill: 'replies', phraseId: ph.id, optionPool: phraseIds, ...PRACTICE });
     }
   }
 
@@ -229,8 +265,21 @@ export function buildLessonPlan(unit: Unit, ctx: LessonContext = NO_PRIOR): Step
     steps.push({ id: `${p}.assess.sentences.${sId}`, kind: 'readSentence', skill: 'sentences', sentenceId: sId, optionPool: sentenceIds, ...ASSESSMENT });
   }
 
+  for (const id of unit.assessment.phrases ?? []) {
+    steps.push({ id: `${p}.assess.phrases.${id}`, kind: 'listenPhrase', skill: 'phrases', phraseId: id, optionPool: phraseIds, ...ASSESSMENT });
+  }
+  for (const id of unit.assessment.replies ?? []) {
+    steps.push({ id: `${p}.assess.replies.${id}`, kind: 'chooseReply', skill: 'replies', phraseId: id, optionPool: phraseIds, ...ASSESSMENT });
+  }
+
   steps.push({ id: `${p}.complete`, kind: 'complete' });
   return steps;
+}
+
+/** Wrong replies for a question: everything except the question and its valid replies. */
+export function replyDistractors(phraseId: string, pool: string[]): string[] {
+  const valid = new Set([phraseId, ...(getPhrase(phraseId).replyIds ?? [])]);
+  return [...new Set(pool)].filter((id) => !valid.has(id));
 }
 
 /**
@@ -255,6 +304,14 @@ export function findGateViolations(unit: Unit, steps: Step[], ctx: LessonContext
     }
     if ((step.kind === 'listenChoose' || step.kind === 'decodeChoose') && step.optionPool.some((id) => !isPictureWord(getWord(id)))) {
       problems.push(`${step.id}: picture question offers a word without a picture`);
+    }
+    if (step.kind === 'listenPhrase' || step.kind === 'chooseReply') {
+      const heardIds = new Set(steps.filter((s) => s.kind === 'learnPhrase').map((s) => (s.kind === 'learnPhrase' ? s.phraseId : '')));
+      const known2 = new Set([...(ctx.priorPhraseIds ?? []), ...heardIds]);
+      if (!known2.has(step.phraseId)) problems.push(`${step.id}: phrase not yet heard`);
+      for (const id of step.optionPool) if (!known2.has(id)) problems.push(`${step.id}: option ${id} not yet heard`);
+      if (step.kind === 'chooseReply' && replyDistractors(step.phraseId, step.optionPool).length < 2) problems.push(`${step.id}: fewer than 2 wrong replies`);
+      if (step.kind === 'listenPhrase' && new Set(step.optionPool).size < 3) problems.push(`${step.id}: fewer than 3 options`);
     }
     if (step.kind === 'readSentence' || step.kind === 'buildSentence') {
       for (const p of sentenceProblems(step.sentenceId, taught, known)) problems.push(`${step.id}: ${p}`);

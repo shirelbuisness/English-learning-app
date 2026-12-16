@@ -1,15 +1,16 @@
-import type { AudioAsset, Grapheme, Sentence, Unit, Word } from './types.ts';
+import type { AudioAsset, Grapheme, Phrase, Sentence, Unit, Word } from './types.ts';
 import manifestJson from './audio-manifest.json' with { type: 'json' };
 import { unit1 } from './unit1.ts';
 import { unit2 } from './unit2.ts';
 import { unit3 } from './unit3.ts';
+import { oralUnits } from './oralUnits.ts';
 import { unit4, unit5, unit6, unit7, unit8, unit9, unit10, unit11, unit12, unit13 } from './units4to13.ts';
 
-export type { AudioAsset, Grapheme, Sentence, Unit, Word, Skill } from './types.ts';
+export type { AudioAsset, Grapheme, Phrase, Sentence, Unit, Word, Skill } from './types.ts';
 export { unit1, unit2, unit3 };
 
 /** All units in course order. Content IDs are unique across the whole course. */
-export const units: Unit[] = [unit1, unit2, unit3, unit4, unit5, unit6, unit7, unit8, unit9, unit10, unit11, unit12, unit13];
+export const units: Unit[] = [unit1, unit2, unit3, unit4, unit5, unit6, unit7, unit8, unit9, unit10, unit11, unit12, unit13, ...oralUnits];
 
 export const audioAssets: AudioAsset[] = manifestJson.assets as AudioAsset[];
 
@@ -17,6 +18,14 @@ const audioById = new Map(audioAssets.map((a) => [a.id, a]));
 const graphemeById = new Map(units.flatMap((u) => u.graphemes.map((g) => [g.id, g] as const)));
 const wordById = new Map(units.flatMap((u) => u.words.map((w) => [w.id, w] as const)));
 const sentenceById = new Map(units.flatMap((u) => (u.sentences ?? []).map((s) => [s.id, s] as const)));
+
+const phraseById = new Map(units.flatMap((u) => (u.phrases ?? []).map((p) => [p.id, p] as const)));
+
+export function getPhrase(id: string): Phrase {
+  const p = phraseById.get(id);
+  if (!p) throw new Error(`Unknown phrase: ${id}`);
+  return p;
+}
 
 export function getSentence(id: string): Sentence {
   const s = sentenceById.get(id);
@@ -79,12 +88,13 @@ export function priorUnits(unit: Unit): Unit[] {
 }
 
 /** What the learner already knows when starting `unit`. */
-export function lessonContext(unit: Unit): { priorGraphemeIds: string[]; priorWordIds: string[]; priorSentenceIds: string[] } {
+export function lessonContext(unit: Unit): { priorGraphemeIds: string[]; priorWordIds: string[]; priorSentenceIds: string[]; priorPhraseIds: string[] } {
   const prior = priorUnits(unit);
   return {
     priorGraphemeIds: prior.flatMap((u) => u.graphemes.map((g) => g.id)),
     priorWordIds: prior.flatMap((u) => u.words.map((w) => w.id)),
     priorSentenceIds: prior.flatMap((u) => (u.sentences ?? []).map((s) => s.id)),
+    priorPhraseIds: prior.flatMap((u) => (u.phrases ?? []).map((p) => p.id)),
   };
 }
 
@@ -94,5 +104,6 @@ export function mandatoryAudioIds(unit: Unit): string[] {
     ...unit.graphemes.flatMap((g) => [g.soundAudioId, ...(g.nameAudioId ? [g.nameAudioId] : [])]),
     ...unit.words.map((w) => w.audioId),
     ...(unit.sentences ?? []).map((s) => s.audioId),
+    ...(unit.phrases ?? []).map((p) => p.audioId),
   ];
 }

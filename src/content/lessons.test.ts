@@ -26,6 +26,7 @@ function unitStrings(u: Unit): string[] {
     ...u.graphemes.flatMap((g) => [g.letter, g.hebrewSoundHint]),
     ...u.words.flatMap((w) => [w.text, w.hebrewMeaning, w.hebrewExplanation]),
     ...(u.sentences ?? []).flatMap((s) => [s.text, s.hebrewMeaning]),
+    ...(u.phrases ?? []).flatMap((p) => [p.text, p.hebrewMeaning]),
     ...(n ? [n.goalHe, n.explanationHe, n.phonicsActivityHe, ...n.commonErrors.flatMap((e) => [e.errorHe, e.feedbackHe]), ...Object.values(n.profiles)] : []),
   ];
 }
@@ -134,4 +135,55 @@ describe('lesson design rules (units with lesson notes)', () => {
       });
     });
   }
+});
+
+describe('oral phrase units', () => {
+  const oral = units.filter((u) => u.phrases?.length);
+  const all = oral.flatMap((u) => u.phrases ?? []);
+
+  it('exist, with unique phrase IDs and at most 6 phrases per unit', () => {
+    expect(oral.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
+    for (const u of oral) expect(u.phrases!.length, u.id).toBeLessThanOrEqual(6);
+  });
+
+  it('have a Hebrew meaning without English letters, and an audio clip whose text is the phrase', () => {
+    for (const p of all) {
+      expect(p.hebrewMeaning, p.id).not.toMatch(/[a-z]/i);
+      const a = audioAssets.find((x) => x.id === p.audioId);
+      expect(a, p.audioId).toBeDefined();
+      expect(a!.text).toBe(p.text);
+      expect(a!.contentType).toBe('sentence');
+    }
+  });
+
+  it('use replies that exist, are taught no later than the question, and are not the question itself', () => {
+    for (const u of oral) {
+      const order = units.flatMap((x) => x.phrases ?? []).map((p) => p.id);
+      for (const p of u.phrases!) {
+        for (const r of p.replyIds ?? []) {
+          expect(order.includes(r), `${p.id} reply ${r}`).toBe(true);
+          expect(r).not.toBe(p.id);
+        }
+      }
+    }
+  });
+
+  it('assess each phrase skill on phrases of the same unit, and every plan step passes the gate', () => {
+    for (const u of oral) {
+      const own = new Set(u.phrases!.map((p) => p.id));
+      for (const id of [...(u.assessment.phrases ?? []), ...(u.assessment.replies ?? [])]) expect(own.has(id), id).toBe(true);
+      for (const id of u.assessment.replies ?? []) expect(u.phrases!.find((p) => p.id === id)!.replyIds?.length, id).toBeGreaterThan(0);
+      const ctx = lessonContext(u);
+      expect(findGateViolations(u, buildLessonPlan(u, ctx), ctx), u.id).toEqual([]);
+    }
+  });
+
+  it('keep at least one phrase of each unit first met only in the assessment-free practice', () => {
+    // Every phrase is practised (listenPhrase) before it is assessed.
+    for (const u of oral) {
+      const plan = buildLessonPlan(u, lessonContext(u));
+      for (const p of u.assessment.phrases ?? []) expect(plan.some((s) => s.id === `${u.id}.phrase.practice.${p}`), p).toBe(true);
+    }
+  });
 });

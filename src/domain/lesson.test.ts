@@ -167,7 +167,7 @@ describe('evidence summary', () => {
     expect(e.listening).toEqual({ assessedItems: 2, independentCorrect: 1, practiceAttempts: 0, practiceCorrect: 0 });
     expect(e.spelling.practiceCorrect).toBe(1);
     expect(e.gpc.assessedItems).toBe(0);
-    expect(Object.keys(e)).toEqual(['listening', 'gpc', 'decoding', 'spelling', 'sentences']);
+    expect(Object.keys(e)).toEqual(['listening', 'gpc', 'decoding', 'spelling', 'sentences', 'phrases', 'replies']);
   });
 });
 

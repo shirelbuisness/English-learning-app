@@ -3478,6 +3478,96 @@
         "kind": "placeholder",
         "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
       }
+    },
+    {
+      "id": "a.phrase.you-lose",
+      "path": "/audio/en-us/a-phrase-you-lose.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "you lose!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.you-wish",
+      "path": "/audio/en-us/a-phrase-you-wish.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "you wish!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.no-way",
+      "path": "/audio/en-us/a-phrase-no-way.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "no way!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.wow",
+      "path": "/audio/en-us/a-phrase-wow.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "wow!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.cool",
+      "path": "/audio/en-us/a-phrase-cool.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "cool!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
+    },
+    {
+      "id": "a.phrase.awesome",
+      "path": "/audio/en-us/a-phrase-awesome.mp3",
+      "lang": "en-US",
+      "voice": "placeholder-tone",
+      "contentType": "sentence",
+      "text": "awesome!",
+      "review": {
+        "status": "placeholder"
+      },
+      "source": {
+        "kind": "placeholder",
+        "tool": "ffmpeg sine (scripts/generate-placeholder-audio.mjs)"
+      }
     }
   ]
 }

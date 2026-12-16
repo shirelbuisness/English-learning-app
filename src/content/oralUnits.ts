@@ -197,4 +197,20 @@ export const oral11 = oralUnit({
   assessment: { listening: [], gpc: [], decoding: [], spelling: [], phrases: ['p.i-know-word', 'p.teach-me', 'p.look-at-me'], replies: [] },
 });
 
-export const oralUnits: Unit[] = [oral1, oral2, oral3, oral4, oral5, oral6, oral7, oral8, oral9, oral10, oral11];
+export const oral12 = oralUnit({
+  id: 'oral-12',
+  titleHe: 'שיחה: תחרות וקנטורים',
+  prerequisiteUnitIds: ['oral-1'],
+  review: { graphemeIds: [], wordIds: [], phraseIds: ['p.hello', 'p.thank-you'] },
+  phrases: [
+    phrase('you-lose', 'you lose!', 'הפסדת!'),
+    phrase('you-wish', 'you wish!', 'תחלום!'),
+    phrase('no-way', 'no way!', 'לא ייתכן!'),
+    phrase('wow', 'wow!', 'וואו!'),
+    phrase('cool', 'cool!', 'מגניב!'),
+    phrase('awesome', 'awesome!', 'אדיר!'),
+  ],
+  assessment: { listening: [], gpc: [], decoding: [], spelling: [], phrases: ['p.you-wish', 'p.no-way', 'p.cool'], replies: [] },
+});
+
+export const oralUnits: Unit[] = [oral1, oral2, oral3, oral4, oral5, oral6, oral7, oral8, oral9, oral10, oral11, oral12];

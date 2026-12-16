@@ -109,6 +109,11 @@ export function RecordPage({ wb, record: r, go }: { wb: Workbench; record: Estim
 
       <div className="grid gap-4 lg:grid-cols-5">
         <div className="min-w-0 space-y-4 lg:col-span-3">
+          {/* The next step comes first; eligibility and reference details follow. */}
+          <OutreachCard wb={wb} record={r} form={form} setForm={setForm} today={today} />
+          <ReplyCard wb={wb} record={r} form={form} setForm={setForm} today={today} />
+          <HandoffCard key={r.qualification?.at ?? "unqualified"} wb={wb} record={r} today={today} />
+
           {/* Eligibility */}
           <Card
             title="Eligibility and authorization"
@@ -176,9 +181,6 @@ export function RecordPage({ wb, record: r, go }: { wb: Workbench; record: Estim
             </div>
           </Card>
 
-          <OutreachCard wb={wb} record={r} form={form} setForm={setForm} today={today} />
-          <ReplyCard wb={wb} record={r} form={form} setForm={setForm} today={today} />
-          <HandoffCard key={r.qualification?.at ?? "unqualified"} wb={wb} record={r} today={today} />
         </div>
 
         <div className="min-w-0 space-y-4 lg:col-span-2">
@@ -198,7 +200,7 @@ export function RecordPage({ wb, record: r, go }: { wb: Workbench; record: Estim
             </dl>
           </Card>
 
-          <Card title="Why this priority">
+          <Fold title="Why this priority">
             <p className="text-sm text-slate-700"><PriorityBadge p={pr.category} /> {pr.summary}</p>
             {pr.factors.length > 0 && (
               <table className="mt-2 w-full text-sm">
@@ -211,7 +213,7 @@ export function RecordPage({ wb, record: r, go }: { wb: Workbench; record: Estim
               </table>
             )}
             <p className="mt-2 text-xs text-slate-500">Ranks work order only. Not a prediction that the homeowner will buy. The 14–60 day window is a hypothesis under test.</p>
-          </Card>
+          </Fold>
 
           <Card title={pilot.contactMode === 'contractor_system' ? 'Contact & permission' : 'Contact and authorization evidence'}>
             <dl className="space-y-1.5 text-sm">
@@ -258,7 +260,7 @@ export function RecordPage({ wb, record: r, go }: { wb: Workbench; record: Estim
             </details>
           </Card>
 
-          <Card title="History" subtitle="Append-only activity log for this record">
+          <Fold title="History (activity log)">
             <ol className="max-h-[28rem] space-y-2.5 overflow-y-auto text-sm">
               {events.map((e) => (
                 <li key={e.id} className="border-s-2 border-slate-200 ps-3">
@@ -267,8 +269,8 @@ export function RecordPage({ wb, record: r, go }: { wb: Workbench; record: Estim
                 </li>
               ))}
             </ol>
-          </Card>
-          <Button variant="ghost" onClick={() => go({ page: 'queue' })}>← Back to queue</Button>
+          </Fold>
+          <Button variant="ghost" onClick={() => go({ page: 'today' })}>← Back to Today</Button>
         </div>
       </div>
     </div>
@@ -765,5 +767,17 @@ function WarmLeadCopy({ wb, record }: { wb: Workbench; record: EstimateRecord })
         </div>
       )}
     </>
+  );
+}
+
+/** A reference card that starts folded, so the page leads with the next step. */
+function Fold({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details className="group rounded-lg border border-slate-200 bg-white">
+      <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold text-navy-900 select-none">
+        <span className="me-1 inline-block text-slate-400 transition-transform group-open:rotate-90">›</span> {title}
+      </summary>
+      <div className="border-t border-slate-100 p-4">{children}</div>
+    </details>
   );
 }

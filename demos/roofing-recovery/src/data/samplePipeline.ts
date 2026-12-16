@@ -87,9 +87,9 @@ export function withSamplePipeline(base: WorkbenchState, today: IsoDate): Workbe
   // Day -3: import, activate, review.
   act(commitImport(s, pilotId, sampleCsv(-3), 'lone-star-stale-quotes.csv', {}, day(-3)));
   act(setPilotStatus(s, pilotId, 'active', day(-3)));
-  for (const ref of ['Q-2231', 'Q-2236', 'Q-2240', 'Q-2244', 'Q-2247', 'Q-2251', 'Q-2258', 'Q-2262']) act(setEligibility(s, id(ref), 'eligible', '', day(-3)));
+  // Clean quotes arrive Ready (covered by Wade's permission). Karen goes back for a check.
+  act(setEligibility(s, id('Q-2255'), 'pending_review', 'Wade thinks she may have signed with someone else. Check with him before any follow-up.', day(-3)));
   act(excludeRecord(s, id('Q-2266'), "Owner's neighbor — Wade will handle personally", day(-3)));
-  // Q-2255 (Karen) stays in review: shows the review step in the demo.
 
   // Day -3: first emails for Sarah and Robert, approved by Wade; sent day -2.
   for (const ref of ['Q-2231', 'Q-2258']) act(prepareDraft(s, id(ref), day(-3)));

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { withDemoData } from '../data/demoSeed.ts';
 import { withSamplePipeline } from '../data/samplePipeline.ts';
 import { formatDate, formatTimestamp } from '../domain/dates.ts';
-import { clearPilot, clearPilotPreview, logExport, pilotExport } from '../domain/lifecycle.ts';
+import { clearPilot, clearPilotPreview, logExport, pilotExport, stripDemo } from '../domain/lifecycle.ts';
 import { formatPhone } from '../domain/normalize.ts';
 import { reverseLedgerEntry } from '../domain/records.ts';
 import type { Pilot } from '../domain/types.ts';
@@ -125,6 +125,21 @@ export function DataPage({ wb, pilot, onSelectPilot }: { wb: Workbench; pilot: P
                 </Button>
               ))}
             </div>
+            {state.contractors.some((c) => c.isDemo) && (
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  if (!window.confirm('Remove all sample/demo data and start a real pilot? Real pilots you already created are kept.')) return;
+                  const r = wb.run((s) => ({ ok: true as const, state: stripDemo(s), message: 'Demo data removed. Create the client and pilot to begin.' }));
+                  if (r.ok) {
+                    onSelectPilot(r.state.pilots[0]?.id ?? '');
+                    window.location.hash = '#/setup';
+                  }
+                }}
+              >
+                Clear demo data / start a real pilot
+              </Button>
+            )}
           </div>
         </Card>
       </div>

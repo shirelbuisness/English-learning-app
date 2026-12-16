@@ -80,17 +80,17 @@ export function RecordsPage({ wb, pilot, go }: { wb: Workbench; pilot: Pilot | n
         <Empty>No records in this pilot yet. Import a CSV to start.</Empty>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-          <table className="w-full min-w-[980px] text-sm">
+          <table className="w-full text-sm md:min-w-[980px]">
             <thead className="border-b border-slate-200 bg-slate-50">
               <tr>
                 <th className={th}>Homeowner</th>
                 <th className={cx(th, 'text-end')}>Estimate</th>
-                <th className={th}>Age</th>
-                <th className={th}>Estimate status</th>
+                <th className={cx(th, 'hidden md:table-cell')}>Age</th>
+                <th className={cx(th, 'hidden md:table-cell')}>Estimate status</th>
                 <th className={th}>Eligibility</th>
                 <th className={th}>Priority</th>
-                <th className={th}>Workflow</th>
-                <th className={th}>Data issues</th>
+                <th className={cx(th, 'hidden sm:table-cell')}>Workflow</th>
+                <th className={cx(th, 'hidden md:table-cell')}>Data issues</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -107,12 +107,12 @@ export function RecordsPage({ wb, pilot, go }: { wb: Workbench; pilot: Pilot | n
                       {formatUsd(r.estimateAmount)}
                       <div className="text-xs text-slate-500">{formatShortDate(r.estimateDate)}</div>
                     </td>
-                    <td className={cx(td, 'tabular-nums whitespace-nowrap')}>{p.ageDays} d</td>
-                    <td className={cx(td, 'whitespace-nowrap')}>{ESTIMATE_STATUS_LABELS[r.estimateStatus]}</td>
+                    <td className={cx(td, 'hidden tabular-nums whitespace-nowrap md:table-cell')}>{p.ageDays} d</td>
+                    <td className={cx(td, 'hidden whitespace-nowrap md:table-cell')}>{ESTIMATE_STATUS_LABELS[r.estimateStatus]}</td>
                     <td className={td}><EligibilityBadge s={r.eligibility.status} /></td>
                     <td className={td} title={p.summary}><PriorityBadge p={p.category} /></td>
-                    <td className={td}><WorkflowBadge s={w} /></td>
-                    <td className={cx(td, 'text-xs')}>
+                    <td className={cx(td, 'hidden sm:table-cell')}><WorkflowBadge s={w} /></td>
+                    <td className={cx(td, 'hidden text-xs md:table-cell')}>
                       {errors.length ? <span className="text-red-800">{errors.map((e) => e.message).join('; ')}</span> : issues.length ? <span className="text-slate-500">{issues.length} warning(s)</span> : <span className="text-slate-400">—</span>}
                     </td>
                   </tr>

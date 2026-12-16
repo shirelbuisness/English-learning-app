@@ -70,7 +70,7 @@ export function ContractorReportPage({ wb, pilot }: { wb: Workbench; pilot: Pilo
           />
           {ro.laterOptedOutOrRestricted > 0 && (
             <p className="mt-2 text-sm text-slate-500">
-              {ro.laterOptedOutOrRestricted} of the estimates cleared for follow-up were later stopped: the homeowner opted out or you asked us to exclude them.
+              {ro.laterOptedOutOrRestricted} of the homeowners we contacted were later stopped: they opted out or you asked us to stop.
             </p>
           )}
         </Section>

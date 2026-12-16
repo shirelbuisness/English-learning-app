@@ -3,7 +3,7 @@ import { SAMPLE_ESTIMATES, withSamplePipeline } from '../data/samplePipeline.ts'
 import { withDemoData } from '../data/demoSeed.ts';
 import { createLocalStore, STORAGE_KEY } from '../storage/localStore.ts';
 import { addDays, daysBetween } from './dates.ts';
-import { analyzeImport, commitImport, mapHeader, parseFlexibleDate, sampleEstimatesCsv } from './importer.ts';
+import { analyzeImport, commitImport, mapHeader, parseFlexibleDate, READY_REASON, sampleEstimatesCsv } from './importer.ts';
 import { buildQueue } from './queue.ts';
 import { approveDrafts, confirmContact, openTouch, prepareDraft, setEligibility, submitForApproval, suppressRecord } from './records.ts';
 import { createContractor, createPilot, defaultPilotInput, setPilotStatus } from './setup.ts';
@@ -102,11 +102,12 @@ describe('privacy-safe eligibility', () => {
     const { s, pilotId } = privacyPilot();
     let n = must(commitImport(s, pilotId, MESSY + '\nQ-104,Tom,Repair,9500,2026-11-01,No texts please', 'a.csv', {}, clock));
     n = must(commitImport(n, pilotId, 'Quote #,First Name,Total,Days,SMS consent\nQ-104,Tom,9500,24,no', 'b.csv', {}, clock)); // duplicate: consent not auto-applied
-    n = eligible(n, 'Sarah');
+    expect(rec(n, 'Sarah').eligibility).toMatchObject({ status: 'eligible', reason: READY_REASON }); // clean row: Ready on import
     n = must(prepareDraft(n, rec(n, 'Sarah').id, clock, 'sms'));
     expect(openTouch(rec(n, 'Sarah'))!.channel).toBe('sms');
     const noSms = must(commitImport(privacyPilot().s, privacyPilot().pilotId, 'Quote #,First Name,Total,Days,SMS consent\nQ-7,Jo,9500,24,no', 'c.csv', {}, clock));
-    const jo = must(setEligibility(noSms, rec(noSms, 'Jo').id, 'eligible', '', clock));
+    const jo = noSms;
+    expect(rec(jo, 'Jo').eligibility.status).toBe('eligible'); // texts refused, email still OK
     expect(prepareDraft(jo, rec(jo, 'Jo').id, clock, 'sms').ok).toBe(false);
     expect(prepareDraft(jo, rec(jo, 'Jo').id, clock, 'email').ok).toBe(true);
   });
@@ -126,7 +127,7 @@ describe('privacy-safe eligibility', () => {
     const p2 = n.pilots.at(-1)!.id;
     n = must(commitImport(n, p2, MESSY, 'again.csv', {}, clock));
     expect(rec(n, 'Sarah', p2).eligibility.status).toBe('suppressed');
-    expect(rec(n, 'Mike', p2).eligibility.status).toBe('pending_review');
+    expect(rec(n, 'Mike', p2).eligibility.status).toBe('eligible'); // clean row in an attested privacy-safe pilot
   });
 });
 

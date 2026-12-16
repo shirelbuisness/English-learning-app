@@ -10,10 +10,12 @@
 
 ## The 3-minute screen share
 
-1. **The pile** (30 seconds). Queue page. "These are 10 sample quotes like yours: waiting on adjuster, getting a second bid, husband and wife deciding. Most roofers never get back to these."
-2. **Approval by text** (45 seconds). Click **Copy approval batch** and show the numbered list. "This is what lands on your phone. You reply 'Approved', 10 seconds, and nothing goes out without it." Click **Contractor replied "Approved"**.
-3. **Personal, not spammy** (30 seconds). Open Mike (Q-2236, getting a second bid) and show the draft: it offers a line-by-line comparison, no discount, no pressure.
-4. **The warm lead** (45 seconds). Back on the queue, Sarah (Q-2231) replied: "Adjuster finally approved the claim, can someone call me?" Click **Copy handoff**. "This is the text you get. You call her back; I've done the chasing."
+Everything is on the **Today** screen.
+
+1. **The pile** (30 seconds). "These are 10 sample quotes like yours: waiting on adjuster, getting a second bid, husband and wife deciding. Most roofers never get back to these. This is my list for the day."
+2. **Approval by text** (45 seconds). Tap **Copy for Wade's OK** and show the numbered list. "This is what lands on your phone. You reply 'Approved', 10 seconds, and nothing goes out without it." Tap **Wade replied "Approved"**.
+3. **Personal, not spammy** (30 seconds). Under **Send today**, read Mike's message (getting a second bid): it offers a line-by-line comparison, no discount, no pressure.
+4. **The warm lead** (45 seconds). At the top, Sarah replied: "Adjuster finally approved the claim, can someone call me?" Tick the box, tap **Pass to Wade**, and show the text: "Call Sarah back today". "That's the text you get. You call her back; I've done the chasing."
 5. **Safe** (15 seconds). "Anyone who says stop is never contacted again, and your customer phone numbers and emails never leave your system. I track quote numbers and first names only."
 6. **Close** (15 seconds). "Want to try it on 25 of your stale quotes for 14 days? $300 flat, or nothing upfront and $500 only when one closes."
 

@@ -554,7 +554,9 @@ function applyOutcome(tx: Tx, r: EstimateRecord, outcome: Outcome, channel: Chan
     case 'no_response':
       return 'Contact recorded: no response.';
     default:
-      return `Recorded: ${OUTCOME_LABELS[outcome]}. Review the reply to decide whether it is a qualified re-engagement.`;
+      return POSITIVE_OUTCOMES.has(outcome)
+        ? `Reply saved (${OUTCOME_LABELS[outcome].toLowerCase()}). If they said the job is still open, pass it to the contractor.`
+        : `Reply saved (${OUTCOME_LABELS[outcome].toLowerCase()}). Open it to decide what happens next.`;
   }
 }
 

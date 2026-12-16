@@ -19,7 +19,7 @@ npm test        # unit tests
 npm run build   # typecheck + production build → dist/
 ```
 
-The app opens on a **sample roofing pipeline**: 10 fictional estimates covering every stage. Header buttons:
+The app opens on **Today** with a **sample roofing pipeline**: 10 fictional estimates covering every stage. Header buttons (on a phone, these are under Settings):
 - **Load sample pipeline** replaces all demo data with a fresh sample.
 - **Clear / start real pilot** removes all demo data and opens setup.
 
@@ -56,23 +56,33 @@ If you'd rather start the new repository without history, copy the folder (exclu
 
 ## The 3-minute demo
 
-1. **Queue:** "This is my day: one list, top to bottom."
-2. **Copy approval batch:** paste it into a text to yourself and show the contractor what they'd get: numbered messages, reply "Approved". Click "Contractor replied Approved". Four drafts are approved, and the queue shows them due for sending.
-3. **Sarah (Q-2231):** a real-sounding reply. Click **Copy handoff** and show the warm-lead text the contractor gets on their phone.
-4. **Report → Contractor report:** what they get at the end.
-5. **Linda or Tom:** opt-outs and exclusions are respected, permanently and across pilots.
+Everything happens on **Today**, the home screen: one card per homeowner, one main button each.
+
+1. **Today:** "This is my day. Who wants to talk, what to send, what needs Wade's OK."
+2. **Copy for Wade's OK:** paste it into a text to yourself, so the contractor sees what they'd get: numbered messages, reply "Approved". Tap **Wade replied "Approved"**. The four messages move to **Send today**.
+3. **Send today:** **Copy message** → (send it from Wade's inbox or phone) → **I sent it** → **Yes, record it**.
+4. **Sarah (Q-2231), Wants to talk:** tick "the job is still open", tap **Pass to Wade**, and show the lead text he gets on his phone ("Call Sarah back today").
+5. **Ask Wade how it went:** **Yes, Wade called** → **Inspection booked**.
+6. **Results → Contractor report:** what Wade gets at the end.
 
 [`docs/demo-script.md`](docs/demo-script.md) has the talk track and objection answers. [`docs/pilot-one-pager.md`](docs/pilot-one-pager.md) and [`docs/pilot-agreement-summary.md`](docs/pilot-agreement-summary.md) are the offer documents.
 
 ## Daily workflow (real pilot)
 
-1. **Contractors & pilots:** create the contractor and a pilot. Choose **privacy-safe** (recommended), and record what the contractor confirmed about contact permission (the *attestation*). The pilot can't be activated without it.
-2. **Import:** load the contractor's quote export (CSV), or a sheet you typed from their CRM. The minimum is `Estimate ID, First Name, Roof Scope, Quote Amount, Days Since Sent, Notes`; download `sample-estimates.csv` from the Import page. In a privacy-safe pilot, contact and unrecognised columns are dropped and listed, never stored.
-3. **Review** each record (eligible, excluded or suppressed), then **prepare drafts**. Use the built-in templates, or the AI prompts in `CLAUDE.md`.
-4. **Copy approval batch** → text or email it to the contractor → record their "Approved". Each message is re-checked when you do.
-5. **Send** each approved message from the contractor's inbox or phone, then **record the contact** in the workbench (you must confirm it actually happened).
-6. **Replies:** record them. For interested homeowners, **Copy handoff** and text it to the contractor. Qualify the re-engagement and track the handoff to acknowledgement and outcome.
-7. **Log time** as you go; at the end send the **Contractor report** (print / PDF).
+1. **Clients:** create the client (contractor) and a pilot. Keep it **privacy-safe** (the default) and paste what the contractor confirmed about contact permission (the *attestation*). The pilot can't be activated without it.
+2. **Add quotes:** load the contractor's quote export (CSV), or a sheet you typed from their CRM. The minimum is `Estimate ID, First Name, Roof Scope, Quote Amount, Days Since Sent, Notes`; download `sample-estimates.csv` from that page. Contact and unrecognised columns are dropped and listed, never stored.
+   - In an attested privacy-safe pilot, **clean quotes start Ready**. A quote is clean when it has an estimate ID, an open status, no opt-out or exclusion, isn't on the opt-out list, and has an approved channel the homeowner hasn't refused. This is logged on each record.
+   - Anything unclear starts under **Check these quotes**.
+3. **Today**, top to bottom:
+   - **Wants to talk:** confirm the job is still open → **Pass to [contractor]** → text them the lead card.
+   - **Send today:** copy the approved message, send it from their inbox or phone, then **I sent it** (confirmation required).
+   - **Get [contractor]'s OK:** **Write message** for new quotes, then **Copy for [contractor]'s OK** and record their "Approved". Every message is re-checked at that moment.
+   - **Check these quotes:** **OK to follow up**, or open it.
+   - **Ask [contractor] how it went:** **Yes, they called** → **Inspection booked / Signed / Not going ahead**. "Signed" needs the contractor's confirmation.
+   - **Waiting to hear back:** **Log a reply** in the homeowner's own words. "Stop / don't contact" suppresses at once.
+4. **Log time** as you go (Results); at the end send the **Contractor report** (print / PDF).
+
+The **Full work list** (link at the bottom of Today) has filters and lets you approve only some messages.
 
 ## Key rules
 
@@ -182,7 +192,8 @@ Records under 14 days old, or contacted by the contractor in the last 7 days, ar
 | `src/storage/localStore.ts` | Persistence boundary (`load`/`save`). Today: browser `localStorage`, one JSON write per command. Stored data is shape-checked on load; unreadable data is backed up, not discarded, and not overwritten at start-up. The id counter is repaired if it lags behind existing ids. A revision number stops a stale browser tab from overwriting newer changes made in another tab. |
 | `src/data/samplePipeline.ts` | The 10-estimate sample roofing pipeline used for demos (privacy-safe, fictional) |
 | `src/data/demoSeed.ts` | Extended synthetic demo (2 contractors, 35 estimates), loadable from the Data page |
-| `src/ui/` | React screens; display and input only |
+| `src/domain/shortcuts.ts` | One-tap Today actions ("I sent it", "Pass to contractor", "they called", outcome, log a reply). Each chains existing commands all-or-nothing and keeps the same confirmations. |
+| `src/ui/` | React screens; display and input only. `TodayPage.tsx` is the home screen. |
 
 The activity log is append-only within the application: no command edits or removes earlier events, except clearing a pilot, which deletes that pilot's events and keeps a summary event, and resetting the demo. It is **not** tamper-proof: anyone with access to the browser profile can edit browser storage. Each event has the record, pilot and contractor ids, the event type, a timestamp, the from/to state and a detail. The current state is kept as ordinary records; this is not event sourcing.
 

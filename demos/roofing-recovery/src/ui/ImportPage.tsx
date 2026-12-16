@@ -112,7 +112,7 @@ export function ImportPage({ wb, pilot, go }: { wb: Workbench; pilot: Pilot | nu
           </details>
           <p className="mt-2 text-xs text-slate-500">
             {pilot.contactMode === 'contractor_system'
-              ? 'Permission comes from the contractor’s confirmation on the pilot. New records start in review so you can check each one.'
+              ? 'Permission comes from the contractor’s confirmation on the pilot. Clean quotes start Ready; anything unclear (no estimate ID, blank status, a “no” for a channel) starts as “Needs a check”.'
               : 'Missing or unclear consent is imported as "unknown", which never counts as permission. New records start in review.'}
           </p>
         </Card>
@@ -169,7 +169,9 @@ export function ImportPage({ wb, pilot, go }: { wb: Workbench; pilot: Pilot | nu
                       {r.match.kind === 'in_file_duplicate' && <div className="mt-1 text-xs">of row {r.match.ofRow}</div>}
                       {r.match.kind === 'conflict' && <div className="mt-1 max-w-56 text-xs text-red-800">{r.match.explanation}</div>}
                     </td>
-                    <td className={td}>{r.initialEligibility && action(r) === 'import' ? <Badge tone={r.initialEligibility === 'pending_review' ? 'navy' : 'red'}>{ELIGIBILITY_SHORT[r.initialEligibility]}</Badge> : '—'}</td>
+                    <td className={td}>{r.initialEligibility && action(r) === 'import' ? <Badge tone={r.initialEligibility === 'eligible' ? 'green' : r.initialEligibility === 'pending_review' ? 'navy' : 'red'}>
+                          {r.initialEligibility === 'eligible' ? 'Ready' : r.initialEligibility === 'pending_review' ? 'Needs a check' : ELIGIBILITY_SHORT[r.initialEligibility]}
+                        </Badge> : '—'}</td>
                     <td className={cx(td, 'max-w-80 text-xs')}>
                       {r.errors.map((e) => <div key={e} className="text-red-800">■ {e}</div>)}
                       {r.warnings.map((w) => <div key={w} className="text-amber-900">▲ {w}</div>)}

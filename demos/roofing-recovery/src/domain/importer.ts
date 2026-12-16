@@ -1,6 +1,6 @@
 import { parseCsv, toCsv } from './csv.ts';
 import { addDays, daysBetween, isIsoDate } from './dates.ts';
-import { findPilot, ledgerMatches, normalizeRef } from './eligibility.ts';
+import { eligibilityBlockers, findPilot, ledgerMatches, normalizeRef } from './eligibility.ts';
 import { normalizeConsent, normalizeEmail, normalizePhone, normalizeYesNo } from './normalize.ts';
 import { applySuppression, setEligibilityStatus } from './records.ts';
 import { fail, transact, type Tx } from './state.ts';
@@ -414,6 +414,21 @@ function diffRecord(existing: EstimateRecord, row: ParsedRow, original: Record<s
   return diffs;
 }
 
+export const READY_REASON = "Covered by the contractor's permission for this pilot (set at import)";
+
+/**
+ * Privacy-safe pilots with a recorded contractor attestation: a clean row needs no
+ * separate review. It must be open, carry an estimate ID, have no opt-out, exclusion
+ * or ledger match, and at least one approved channel not refused by the homeowner.
+ * Anything else still starts in review.
+ */
+export function readyOnImport(pilot: Pilot, row: ParsedRow): boolean {
+  if (pilot.contactMode !== 'contractor_system' || !pilot.contractorAttestation) return false;
+  if (!row.estimateRef || row.estimateStatus !== 'open' || row.authorization.priorOptOut || row.contractorExclude) return false;
+  const consent = { email: row.authorization.emailConsent, phone: row.authorization.phoneConsent, sms: row.authorization.smsConsent };
+  return pilot.approvedChannels.some((c) => consent[c] !== 'no');
+}
+
 function initialEligibility(row: ParsedRow, ledger: boolean): { status: EligibilityStatus; reason: string; source: EstimateRecord['eligibility']['source'] } {
   if (ledger) return { status: 'suppressed', reason: 'Contact matches the contractor suppression ledger', source: 'ledger' };
   if (row.authorization.priorOptOut) return { status: 'suppressed', reason: 'Previous opt-out recorded in import', source: 'import' };
@@ -555,6 +570,7 @@ export function analyzeImport(state: WorkbenchState, pilotId: string, text: stri
     // 3. New record.
     result.ledgerSuppressed = ledgerMatches(state, pilot.contractorId, p).length > 0;
     result.initialEligibility = initialEligibility(p, result.ledgerSuppressed).status;
+    if (result.initialEligibility === 'pending_review' && readyOnImport(pilot, p)) result.initialEligibility = 'eligible';
     if (result.ledgerSuppressed) result.warnings.unshift('On the suppression ledger — will be imported as suppressed');
     const age = daysBetween(p.estimateDate, today);
     if (age < 14 || age > 60) result.warnings.push(`Estimate is ${age} days old — outside the 14–60 day test window`);
@@ -684,6 +700,11 @@ export function commitImport(
           const rec = newRecord(tx, pilot, importId, r, r.parsed);
           tx.s.records.push(rec);
           batch.imported++;
+          if (rec.eligibility.status === 'pending_review' && readyOnImport(pilot, r.parsed) && eligibilityBlockers(tx.s, rec).length === 0) {
+            tx.log({ type: 'record_imported', ...ctx, recordId: rec.id, to: rec.eligibility.status, detail: `Imported from ${batch.fileName} row ${r.rowNumber}` });
+            setEligibilityStatus(tx, rec, 'eligible', READY_REASON, 'import');
+            break;
+          }
           tx.log({ type: 'record_imported', ...ctx, recordId: rec.id, to: rec.eligibility.status, detail: `Imported from ${batch.fileName} row ${r.rowNumber}` });
           if (rec.eligibility.status === 'suppressed') {
             batch.suppressedOnImport++;

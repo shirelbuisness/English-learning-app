@@ -113,15 +113,22 @@ export function pilotReport(state: WorkbenchState, pilotId: string, today: IsoDa
      * A partition of the imported records that always sums to `imported`:
      * every record is counted once, by whether it was ever cleared for follow-up.
      */
+    /**
+     * A partition of the imported records that always sums to `imported`, by where
+     * each record stands now: ready or already contacted counts as cleared;
+     * everything else by its current restriction or review state.
+     */
     reviewOutcome: (() => {
-      const never = records.filter((r) => r.eligibility.status !== 'eligible' && !everEligibleIds.has(r.id));
+      const contactedIds = new Set(records.filter((r) => contactedTouches(r).length > 0).map((r) => r.id));
+      const cleared = records.filter((r) => r.eligibility.status === 'eligible' || contactedIds.has(r.id));
+      const rest = records.filter((r) => !cleared.includes(r));
       return {
-        clearedForFollowUp: eligibleEver,
-        excludedByContractor: never.filter((r) => r.eligibility.status === 'excluded').length,
-        doNotContact: never.filter((r) => r.eligibility.status === 'suppressed').length,
-        notContactable: never.filter((r) => r.eligibility.status === 'pending_review' || r.eligibility.status === 'ineligible').length,
-        // Of the cleared records, how many were later restricted or closed.
-        laterOptedOutOrRestricted: records.filter((r) => everEligibleIds.has(r.id) && (r.eligibility.status === 'suppressed' || r.eligibility.status === 'excluded')).length,
+        clearedForFollowUp: cleared.length,
+        excludedByContractor: rest.filter((r) => r.eligibility.status === 'excluded').length,
+        doNotContact: rest.filter((r) => r.eligibility.status === 'suppressed').length,
+        notContactable: rest.filter((r) => r.eligibility.status === 'pending_review' || r.eligibility.status === 'ineligible').length,
+        // Contacted, then stopped: the homeowner opted out or the contractor excluded them.
+        laterOptedOutOrRestricted: cleared.filter((r) => r.eligibility.status === 'suppressed' || r.eligibility.status === 'excluded').length,
       };
     })(),
     economics: {

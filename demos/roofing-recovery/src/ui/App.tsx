@@ -11,24 +11,26 @@ import { RecordPage } from './RecordPage.tsx';
 import { RecordsPage } from './RecordsPage.tsx';
 import { ReportPage } from './ReportPage.tsx';
 import { SetupPage } from './SetupPage.tsx';
+import { TodayPage } from './TodayPage.tsx';
 import { cx } from './shared.tsx';
 import { now, useWorkbench } from './useWorkbench.ts';
 
-export type Route = { page: 'queue' | 'records' | 'record' | 'import' | 'report' | 'print' | 'setup' | 'data'; id?: string };
+export type Route = { page: 'today' | 'queue' | 'records' | 'record' | 'import' | 'report' | 'print' | 'setup' | 'data'; id?: string };
 const PAGES: { page: Route['page']; label: string }[] = [
-  { page: 'queue', label: 'Queue' },
-  { page: 'records', label: 'Records' },
-  { page: 'import', label: 'Import' },
-  { page: 'report', label: 'Report' },
-  { page: 'setup', label: 'Contractors & pilots' },
-  { page: 'data', label: 'Data' },
+  { page: 'today', label: 'Today' },
+  { page: 'records', label: 'Homeowners' },
+  { page: 'import', label: 'Add quotes' },
+  { page: 'report', label: 'Results' },
+  { page: 'setup', label: 'Clients' },
+  { page: 'data', label: 'Settings' },
 ];
 
 function parse(hash: string): Route {
   const [page, id] = hash.replace(/^#\/?/, '').split('/');
   if (page === 'record' && id) return { page: 'record', id: decodeURIComponent(id) };
   if (page === 'print') return { page: 'print' };
-  return PAGES.some((p) => p.page === page) ? { page: page as Route['page'] } : { page: 'queue' };
+  if (page === 'queue') return { page: 'queue' }; // full work list, linked from Today
+  return PAGES.some((p) => p.page === page) ? { page: page as Route['page'] } : { page: 'today' };
 }
 export const href = (r: Route) => `#/${r.page}${r.id ? `/${encodeURIComponent(r.id)}` : ''}`;
 
@@ -100,7 +102,7 @@ export function App() {
     }
   };
 
-  const queueCount = useMemo(() => buildQueue(state, today).length, [state, today]);
+  const queueCount = useMemo(() => (pilot ? buildQueue(state, today, { pilotId: pilot.id }).length : 0), [state, today, pilot]);
   const record = route.page === 'record' ? state.records.find((r) => r.id === route.id) : undefined;
   const contractorName = (id: string) => state.contractors.find((c) => c.id === id)?.businessName ?? '?';
 
@@ -117,22 +119,22 @@ export function App() {
               </svg>
             </div>
             <div className="leading-tight">
-              <div className="text-sm font-semibold text-navy-900">Lead Recovery Workbench</div>
-              <div className="text-[11px] text-slate-500">Internal operator tool · prototype</div>
+              <div className="text-sm font-semibold text-navy-900">Estimate Recovery</div>
+              <div className="text-[11px] text-slate-500">Follow-up desk</div>
             </div>
           </div>
           <nav aria-label="Main" className="order-3 -mx-1 flex w-full gap-0.5 overflow-x-auto md:order-none md:w-auto">
             {PAGES.map((p) => {
-              const active = route.page === p.page || (route.page === 'record' && p.page === 'records') || (route.page === 'print' && p.page === 'report');
+              const active = route.page === p.page || (route.page === 'record' && p.page === 'records') || (route.page === 'print' && p.page === 'report') || (route.page === 'queue' && p.page === 'today');
               return (
                 <a key={p.page} href={href({ page: p.page })} aria-current={active ? 'page' : undefined} className={cx('rounded px-2.5 py-1.5 text-sm font-medium whitespace-nowrap', active ? 'bg-navy-50 text-navy-900' : 'text-slate-600 hover:bg-slate-50 hover:text-navy-900')}>
                   {p.label}
-                  {p.page === 'queue' && queueCount > 0 && <span className="ms-1.5 rounded-full bg-navy-800 px-1.5 py-0.5 text-[11px] text-white tabular-nums">{queueCount}</span>}
+                  {p.page === 'today' && queueCount > 0 && <span className="ms-1.5 rounded-full bg-navy-800 px-1.5 py-0.5 text-[11px] text-white tabular-nums">{queueCount}</span>}
                 </a>
               );
             })}
           </nav>
-          <div className="ms-auto flex items-center gap-1.5">
+          <div className="ms-auto hidden items-center gap-1.5 sm:flex">
             <button type="button" onClick={loadSample} className="rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-sage-700 ring-1 ring-sage-600/40 ring-inset hover:bg-sage-50">
               Load sample pipeline
             </button>
@@ -186,6 +188,7 @@ export function App() {
       </header>
 
       <main className="mx-auto max-w-[1400px] px-4 py-5 print:p-0">
+        {route.page === 'today' && <TodayPage wb={wb} pilot={pilot} go={go} />}
         {route.page === 'queue' && <QueuePage wb={wb} go={go} pilot={pilot} />}
         {route.page === 'records' && <RecordsPage wb={wb} pilot={pilot} go={go} />}
         {route.page === 'record' &&
@@ -193,7 +196,7 @@ export function App() {
             <RecordPage key={record.id} wb={wb} record={record} go={go} />
           ) : (
             <p className="text-sm text-slate-600">
-              Record not found (it may have been cleared). <a className="text-navy-700 underline" href={href({ page: 'records' })}>Back to records</a>
+              Record not found (it may have been cleared). <a className="text-navy-700 underline" href={href({ page: 'records' })}>Back to homeowners</a>
             </p>
           ))}
         {route.page === 'import' && <ImportPage wb={wb} pilot={pilot} go={go} />}

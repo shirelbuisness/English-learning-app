@@ -17,11 +17,11 @@ function requestPersistentStorage(): void {
   void navigator.storage?.persisted?.().then((already) => (already ? true : navigator.storage.persist())).catch(() => {});
 }
 
-/** The unit a learner is working on: the last unlocked unit. */
+/** The unit a learner is working on: the first unlocked unit not yet completed (letters course first), else the last one. */
 async function currentUnit(learnerId: string): Promise<{ unit: Unit; session?: SessionRecord }> {
   const completed = await repo.completedLessonIds(learnerId);
   const open = units.filter((u) => isUnitUnlocked(u, completed));
-  const unit = open[open.length - 1] ?? units[0]!;
+  const unit = open.find((u) => !completed.has(u.id)) ?? open[open.length - 1] ?? units[0]!;
   return { unit, session: await repo.latestSession(learnerId, unit.id) };
 }
 

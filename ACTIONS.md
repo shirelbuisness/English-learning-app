@@ -1,3 +1,7 @@
 # Action log
 
 Claude adds one line here after each push, deploy, deletion or external request: date, action, target, result.
+- 2026-12-16: pushed core 1000-word/1000-phrase lists to branch claude/english-learning-platform-setup-vvwf38 — ok.
+- 2026-12-16: pushed oral phrase lessons (hear, choose meaning, choose reply) and 3 starter units to the same branch — ok.
+- 2026-12-16: pushed 8 fun conversation units and the fun phrase list to the same branch — ok.
+- 2026-12-16: pushed unit "competition and reactions" (you lose, you wish, no way, wow, cool, awesome) to the same branch — ok.

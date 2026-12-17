@@ -1,4 +1,4 @@
-import { getPhrase, getSentence, getWord, wordKind } from '../content/index.ts';
+import { getDialogue, getDialogueQuestion, getPhrase, getSentence, getWord, wordKind } from '../content/index.ts';
 import type { Skill, Unit, Word } from '../content/types.ts';
 
 export type Mode = 'practice' | 'assessment';
@@ -25,13 +25,16 @@ export type QuestionStep =
   /** Hear a phrase and choose its Hebrew meaning. */
   | (QuestionStepBase & { kind: 'listenPhrase'; skill: 'phrases'; phraseId: string; optionPool: string[] })
   /** Hear a question and choose a fitting reply (the options are played, not read). */
-  | (QuestionStepBase & { kind: 'chooseReply'; skill: 'replies'; phraseId: string; optionPool: string[] });
+  | (QuestionStepBase & { kind: 'chooseReply'; skill: 'replies'; phraseId: string; optionPool: string[] })
+  /** Hebrew comprehension question about a heard dialogue; answer by listening to phrase options. */
+  | (QuestionStepBase & { kind: 'dialogueQuestion'; skill: 'comprehension'; questionId: string; optionPool: string[] });
 
 export type Step =
   | { id: string; kind: 'intro' }
   | { id: string; kind: 'learnWord'; wordId: string }
   | { id: string; kind: 'learnGrapheme'; graphemeId: string }
   | { id: string; kind: 'learnPhrase'; phraseId: string }
+  | { id: string; kind: 'playDialogue'; dialogueId: string }
   | { id: string; kind: 'blendDemo'; wordId: string }
   | { id: string; kind: 'assessmentIntro' }
   | { id: string; kind: 'complete' }
@@ -46,7 +49,8 @@ export function isQuestionStep(step: Step): step is QuestionStep {
     step.kind === 'readSentence' ||
     step.kind === 'buildSentence' ||
     step.kind === 'listenPhrase' ||
-    step.kind === 'chooseReply'
+    step.kind === 'chooseReply' ||
+    step.kind === 'dialogueQuestion'
   );
 }
 
@@ -147,6 +151,14 @@ export function buildLessonPlan(unit: Unit, ctx: LessonContext = NO_PRIOR): Step
   for (const ph of phrases) {
     if (ph.replyIds?.length) {
       steps.push({ id: `${p}.reply.practice.${ph.id}`, kind: 'chooseReply', skill: 'replies', phraseId: ph.id, optionPool: phraseIds, ...PRACTICE });
+    }
+  }
+
+  // 0c. Dialogues: hear two voices in sequence, then answer Hebrew comprehension questions.
+  for (const d of unit.dialogues ?? []) {
+    steps.push({ id: `${p}.dialogue.${d.id}`, kind: 'playDialogue', dialogueId: d.id });
+    for (const q of d.questions) {
+      steps.push({ id: `${p}.dialogue.q.${q.id}`, kind: 'dialogueQuestion', skill: 'comprehension', questionId: q.id, optionPool: q.optionIds, ...PRACTICE });
     }
   }
 
@@ -271,6 +283,9 @@ export function buildLessonPlan(unit: Unit, ctx: LessonContext = NO_PRIOR): Step
   for (const id of unit.assessment.replies ?? []) {
     steps.push({ id: `${p}.assess.replies.${id}`, kind: 'chooseReply', skill: 'replies', phraseId: id, optionPool: phraseIds, ...ASSESSMENT });
   }
+  for (const id of unit.assessment.comprehension ?? []) {
+    steps.push({ id: `${p}.assess.comprehension.${id}`, kind: 'dialogueQuestion', skill: 'comprehension', questionId: id, optionPool: getDialogueQuestion(id).optionIds, ...ASSESSMENT });
+  }
 
   steps.push({ id: `${p}.complete`, kind: 'complete' });
   return steps;
@@ -312,6 +327,19 @@ export function findGateViolations(unit: Unit, steps: Step[], ctx: LessonContext
       for (const id of step.optionPool) if (!known2.has(id)) problems.push(`${step.id}: option ${id} not yet heard`);
       if (step.kind === 'chooseReply' && replyDistractors(step.phraseId, step.optionPool).length < 2) problems.push(`${step.id}: fewer than 2 wrong replies`);
       if (step.kind === 'listenPhrase' && new Set(step.optionPool).size < 3) problems.push(`${step.id}: fewer than 3 options`);
+    }
+    if (step.kind === 'playDialogue' || step.kind === 'dialogueQuestion') {
+      const heardIds = new Set(steps.filter((s) => s.kind === 'learnPhrase').map((s) => (s.kind === 'learnPhrase' ? s.phraseId : '')));
+      const known2 = new Set([...(ctx.priorPhraseIds ?? []), ...heardIds]);
+      if (step.kind === 'playDialogue') {
+        for (const line of getDialogue(step.dialogueId).lines) if (!known2.has(line.phraseId)) problems.push(`${step.id}: line ${line.phraseId} not yet heard`);
+      } else {
+        const q = getDialogueQuestion(step.questionId);
+        if (!known2.has(q.correctOptionId)) problems.push(`${step.id}: correct option not yet heard`);
+        for (const id of step.optionPool) if (!known2.has(id)) problems.push(`${step.id}: option ${id} not yet heard`);
+        if (!step.optionPool.includes(q.correctOptionId)) problems.push(`${step.id}: correct option missing from pool`);
+        if (new Set(step.optionPool).size < 3) problems.push(`${step.id}: fewer than 3 options`);
+      }
     }
     if (step.kind === 'readSentence' || step.kind === 'buildSentence') {
       for (const p of sentenceProblems(step.sentenceId, taught, known)) problems.push(`${step.id}: ${p}`);

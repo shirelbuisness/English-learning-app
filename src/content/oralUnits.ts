@@ -14,7 +14,7 @@ const phrase = (id: string, text: string, hebrewMeaning: string, replyIds?: stri
   ...(replyIds ? { replyIds: replyIds.map((r) => `p.${r}`) } : {}),
 });
 
-const oralUnit = (u: Pick<Unit, 'id' | 'titleHe' | 'prerequisiteUnitIds' | 'phrases' | 'review' | 'assessment'>): Unit => ({
+const oralUnit = (u: Pick<Unit, 'id' | 'titleHe' | 'prerequisiteUnitIds' | 'phrases' | 'dialogues' | 'review' | 'assessment'>): Unit => ({
   ...u,
   graphemes: [],
   words: [],
@@ -629,4 +629,73 @@ export const oral38 = oralUnit({
   assessment: { listening: [], gpc: [], decoding: [], spelling: [], phrases: ['p.that-is-a-great-idea', 'p.that-is-enough', 'p.tell-me-story'], replies: [] },
 });
 
-export const oralUnits: Unit[] = [oral1, oral2, oral3, oral4, oral5, oral6, oral7, oral8, oral9, oral10, oral11, oral12, oral13, oral14, oral15, oral16, oral17, oral18, oral19, oral20, oral21, oral22, oral23, oral24, oral25, oral26, oral27, oral28, oral29, oral30, oral31, oral32, oral33, oral34, oral35, oral36, oral37, oral38];
+export const oral39 = oralUnit({
+  id: 'oral-39',
+  titleHe: 'שיחה בשיחה: מה אתה רוצה לאכול?',
+  prerequisiteUnitIds: ['oral-17'],
+  dialogues: [
+    {
+      id: 'dlg.food',
+      titleHe: 'שני חברים מדברים על אוכל',
+      lines: [
+        { speaker: 'a', phraseId: 'p.what-do-you-want' },
+        { speaker: 'b', phraseId: 'p.i-want-bread' },
+        { speaker: 'b', phraseId: 'p.what-do-you-want' },
+        { speaker: 'a', phraseId: 'p.i-want-apple' },
+      ],
+      questions: [
+        { id: 'dq.food-a', textHe: 'מה חבר א׳ רוצה לאכול?', correctOptionId: 'p.i-want-apple', optionIds: ['p.i-want-apple', 'p.i-want-bread', 'p.i-want-milk', 'p.i-want-drink'] },
+        { id: 'dq.food-b', textHe: 'מה חבר ב׳ רוצה לאכול?', correctOptionId: 'p.i-want-bread', optionIds: ['p.i-want-bread', 'p.i-want-apple', 'p.i-want-milk', 'p.i-want-drink'] },
+      ],
+    },
+  ],
+  assessment: { listening: [], gpc: [], decoding: [], spelling: [], comprehension: ['dq.food-a', 'dq.food-b'] },
+});
+
+export const oral40 = oralUnit({
+  id: 'oral-40',
+  titleHe: 'שיחה בשיחה: איך אתה מרגיש?',
+  prerequisiteUnitIds: ['oral-3'],
+  dialogues: [
+    {
+      id: 'dlg.feel',
+      titleHe: 'שני חברים מדברים על הרגשות שלהם',
+      lines: [
+        { speaker: 'a', phraseId: 'p.how-feel' },
+        { speaker: 'b', phraseId: 'p.i-am-tired' },
+        { speaker: 'b', phraseId: 'p.how-feel' },
+        { speaker: 'a', phraseId: 'p.i-am-happy' },
+      ],
+      questions: [
+        { id: 'dq.feel-b', textHe: 'איך חבר ב׳ מרגיש?', correctOptionId: 'p.i-am-tired', optionIds: ['p.i-am-tired', 'p.i-am-happy', 'p.i-am-sad', 'p.i-am-hungry'] },
+        { id: 'dq.feel-a', textHe: 'איך חבר א׳ מרגיש?', correctOptionId: 'p.i-am-happy', optionIds: ['p.i-am-happy', 'p.i-am-tired', 'p.i-am-sad', 'p.i-am-hungry'] },
+      ],
+    },
+  ],
+  assessment: { listening: [], gpc: [], decoding: [], spelling: [], comprehension: ['dq.feel-a', 'dq.feel-b'] },
+});
+
+export const oral41 = oralUnit({
+  id: 'oral-41',
+  titleHe: 'תיק בלש: איפה כולם?',
+  prerequisiteUnitIds: ['oral-19'],
+  dialogues: [
+    {
+      id: 'dlg.detective',
+      titleHe: 'תיק סודי: שני סוכנים מדברים',
+      lines: [
+        { speaker: 'a', phraseId: 'p.where-are-you' },
+        { speaker: 'b', phraseId: 'p.i-am-at-home' },
+        { speaker: 'a', phraseId: 'p.where-is-dad' },
+        { speaker: 'b', phraseId: 'p.dad-at-work' },
+      ],
+      questions: [
+        { id: 'dq.detective-dad', textHe: 'איפה אבא? (פתרו את התיק!)', correctOptionId: 'p.dad-at-work', optionIds: ['p.dad-at-work', 'p.dad-at-home', 'p.i-am-at-home', 'p.i-am-here'] },
+        { id: 'dq.detective-friend', textHe: 'איפה חבר ב׳?', correctOptionId: 'p.i-am-at-home', optionIds: ['p.i-am-at-home', 'p.dad-at-work', 'p.dad-at-home', 'p.i-am-here'] },
+      ],
+    },
+  ],
+  assessment: { listening: [], gpc: [], decoding: [], spelling: [], comprehension: ['dq.detective-dad', 'dq.detective-friend'] },
+});
+
+export const oralUnits: Unit[] = [oral1, oral2, oral3, oral4, oral5, oral6, oral7, oral8, oral9, oral10, oral11, oral12, oral13, oral14, oral15, oral16, oral17, oral18, oral19, oral20, oral21, oral22, oral23, oral24, oral25, oral26, oral27, oral28, oral29, oral30, oral31, oral32, oral33, oral34, oral35, oral36, oral37, oral38, oral39, oral40, oral41];

@@ -49,6 +49,7 @@ describe('course-wide content rules (every unit)', () => {
           ...(unit.sentences?.length ? ['sentences'] : []),
           ...(unit.assessment.phrases?.length ? ['phrases'] : []),
           ...(unit.assessment.replies?.length ? ['replies'] : []),
+          ...(unit.assessment.comprehension?.length ? ['comprehension'] : []),
         ];
         expect(assessed).toEqual(new Set(expected));
         const learned = plan.filter((s) => s.kind === 'learnGrapheme').map((s) => (s.kind === 'learnGrapheme' ? s.graphemeId : ''));

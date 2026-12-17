@@ -1,4 +1,4 @@
-import { getGrapheme, getPhrase, getSentence, getWord, tokenText } from '../content/index.ts';
+import { getDialogueQuestion, getGrapheme, getPhrase, getSentence, getWord, tokenText } from '../content/index.ts';
 import { replyDistractors, type QuestionStep } from './lessonPlan.ts';
 import { sample, seededRandom, shuffle } from './random.ts';
 
@@ -50,6 +50,11 @@ export function buildQuestion(step: QuestionStep, seed: string): Question {
       return choice(step.wordId, step.optionPool, 2, seed);
     case 'listenPhrase':
       return choice(step.phraseId, step.optionPool, 2, seed);
+    case 'dialogueQuestion': {
+      const rand = seededRandom(seed);
+      const q = getDialogueQuestion(step.questionId);
+      return { type: 'choice', options: shuffle([...new Set(step.optionPool)], rand), answer: q.correctOptionId };
+    }
     case 'chooseReply': {
       const rand = seededRandom(seed);
       const valid = getPhrase(step.phraseId).replyIds ?? [];

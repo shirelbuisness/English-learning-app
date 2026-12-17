@@ -27,6 +27,7 @@ function unitStrings(u: Unit): string[] {
     ...u.words.flatMap((w) => [w.text, w.hebrewMeaning, w.hebrewExplanation]),
     ...(u.sentences ?? []).flatMap((s) => [s.text, s.hebrewMeaning]),
     ...(u.phrases ?? []).flatMap((p) => [p.text, p.hebrewMeaning]),
+    ...(u.dialogues ?? []).flatMap((d) => [d.titleHe, ...d.questions.map((q) => q.textHe)]),
     ...(n ? [n.goalHe, n.explanationHe, n.phonicsActivityHe, ...n.commonErrors.flatMap((e) => [e.errorHe, e.feedbackHe]), ...Object.values(n.profiles)] : []),
   ];
 }
@@ -184,6 +185,42 @@ describe('oral phrase units', () => {
     for (const u of oral) {
       const plan = buildLessonPlan(u, lessonContext(u));
       for (const p of u.assessment.phrases ?? []) expect(plan.some((s) => s.id === `${u.id}.phrase.practice.${p}`), p).toBe(true);
+    }
+  });
+});
+
+describe('dialogue comprehension units', () => {
+  const withDialogues = units.filter((u) => u.dialogues?.length);
+  const allDialogues = withDialogues.flatMap((u) => u.dialogues ?? []);
+  const allQuestions = allDialogues.flatMap((d) => d.questions);
+
+  it('exist, with unique dialogue and question IDs', () => {
+    expect(withDialogues.length).toBeGreaterThanOrEqual(1);
+    expect(new Set(allDialogues.map((d) => d.id)).size).toBe(allDialogues.length);
+    expect(new Set(allQuestions.map((q) => q.id)).size).toBe(allQuestions.length);
+  });
+
+  it('have at least 3 answer options per question, including the correct one, and a Hebrew-only question', () => {
+    for (const q of allQuestions) {
+      expect(new Set(q.optionIds).size, q.id).toBeGreaterThanOrEqual(3);
+      expect(q.optionIds, q.id).toContain(q.correctOptionId);
+      expect(q.textHe, q.id).not.toMatch(/[a-z]/i);
+    }
+  });
+
+  it('use only phrases known by the time they are heard (gate check passes)', () => {
+    for (const u of withDialogues) {
+      const ctx = lessonContext(u);
+      expect(findGateViolations(u, buildLessonPlan(u, ctx), ctx), u.id).toEqual([]);
+    }
+  });
+
+  it('assess each comprehension question only after it was practised', () => {
+    for (const u of withDialogues) {
+      const plan = buildLessonPlan(u, lessonContext(u));
+      for (const id of u.assessment.comprehension ?? []) {
+        expect(plan.some((s) => s.id === `${u.id}.dialogue.q.${id}`), id).toBe(true);
+      }
     }
   });
 });

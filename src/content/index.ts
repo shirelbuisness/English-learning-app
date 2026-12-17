@@ -1,4 +1,4 @@
-import type { AudioAsset, Grapheme, Phrase, Sentence, Unit, Word } from './types.ts';
+import type { AudioAsset, Dialogue, DialogueQuestion, Grapheme, Phrase, Sentence, Unit, Word } from './types.ts';
 import manifestJson from './audio-manifest.json' with { type: 'json' };
 import { unit1 } from './unit1.ts';
 import { unit2 } from './unit2.ts';
@@ -6,7 +6,7 @@ import { unit3 } from './unit3.ts';
 import { oralUnits } from './oralUnits.ts';
 import { unit4, unit5, unit6, unit7, unit8, unit9, unit10, unit11, unit12, unit13 } from './units4to13.ts';
 
-export type { AudioAsset, Grapheme, Phrase, Sentence, Unit, Word, Skill } from './types.ts';
+export type { AudioAsset, Dialogue, Grapheme, Phrase, Sentence, Unit, Word, Skill } from './types.ts';
 export { unit1, unit2, unit3 };
 
 /** All units in course order. Content IDs are unique across the whole course. */
@@ -25,6 +25,21 @@ export function getPhrase(id: string): Phrase {
   const p = phraseById.get(id);
   if (!p) throw new Error(`Unknown phrase: ${id}`);
   return p;
+}
+
+const dialogueById = new Map(units.flatMap((u) => (u.dialogues ?? []).map((d) => [d.id, d] as const)));
+const dialogueQuestionById = new Map(units.flatMap((u) => (u.dialogues ?? []).flatMap((d) => d.questions.map((q) => [q.id, q] as const))));
+
+export function getDialogue(id: string): Dialogue {
+  const d = dialogueById.get(id);
+  if (!d) throw new Error(`Unknown dialogue: ${id}`);
+  return d;
+}
+
+export function getDialogueQuestion(id: string): DialogueQuestion {
+  const q = dialogueQuestionById.get(id);
+  if (!q) throw new Error(`Unknown dialogue question: ${id}`);
+  return q;
 }
 
 export function getSentence(id: string): Sentence {

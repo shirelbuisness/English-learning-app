@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useState, type ReactElement } from 'react';
-import { getGrapheme, getPhrase, getSentence, getWord, lessonContext, units, wordKind, type Unit } from '../content/index.ts';
+import { getDialogue, getDialogueQuestion, getGrapheme, getPhrase, getSentence, getWord, lessonContext, units, wordKind, type Unit } from '../content/index.ts';
 import { summarizeEvidence, SKILLS, type SkillEvidence } from '../domain/evidence.ts';
 import type { QuestionStep, Step } from '../domain/lessonPlan.ts';
 import { buildQuestion, questionSeed, type ChoiceQuestion, type SpellQuestion } from '../domain/questions.ts';
@@ -47,6 +47,8 @@ export function StepView({ step, progress, actions }: StepProps) {
       return <LearnGraphemeStep graphemeId={step.graphemeId} actions={actions} />;
     case 'learnPhrase':
       return <LearnPhraseStep phraseId={step.phraseId} actions={actions} />;
+    case 'playDialogue':
+      return <PlayDialogueStep dialogueId={step.dialogueId} actions={actions} />;
     case 'blendDemo':
       return <BlendStep wordId={step.wordId} actions={actions} />;
     case 'assessmentIntro':
@@ -103,14 +105,24 @@ function ContinueButton({ actions, disabled, waitingHint }: { actions: LessonAct
 function IntroStep({ actions }: { actions: LessonActions }) {
   const [tried, setTried] = useState(false);
   const { unit } = actions;
-  const oral = unit.graphemes.length === 0 && !!unit.phrases?.length;
+  // Oral units (conversation phrases and/or dialogues) have no letters course of their own.
+  const oral = unit.graphemes.length === 0;
+  const phraseCount = unit.phrases?.length ?? 0;
+  const dialogueCount = unit.dialogues?.length ?? 0;
   const newWords = unit.words.length;
-  const firstClip = oral ? unit.phrases![0]!.audioId : unit.words[0]!.audioId;
+  const firstClip = unit.phrases?.length
+    ? unit.phrases[0]!.audioId
+    : unit.dialogues?.length
+      ? getPhrase(unit.dialogues[0]!.lines[0]!.phraseId).audioId
+      : unit.words[0]!.audioId;
   return (
     <StepFrame title={he.intro.title(unit.titleHe)}>
       {!oral && <En className="text-4xl font-bold tracking-widest">{unit.graphemes.map((g) => g.letter).join(' ')}</En>}
       <div className="space-y-2 text-xl">
-        {(oral ? he.intro.oralBody(unit.phrases!.length, !!unit.review) : he.intro.body(newWords, unit.graphemes.length, !!unit.review)).map((l) => (
+        {(oral
+          ? he.intro.oralBody(phraseCount, dialogueCount, !!unit.review)
+          : he.intro.body(newWords, unit.graphemes.length, !!unit.review)
+        ).map((l) => (
           <p key={l}>{l}</p>
         ))}
       </div>
@@ -185,6 +197,46 @@ function LearnPhraseStep({ phraseId, actions }: { phraseId: string; actions: Les
       <En className="rounded-2xl bg-amber-50 px-8 py-3 text-4xl font-bold leading-relaxed ring-4 ring-amber-200">{phrase.text}</En>
       <PlayButton assetIds={[phrase.audioId]} onPlayed={() => setHeard(true)} />
       <p className="text-3xl" data-testid="phrase-meaning">{phrase.hebrewMeaning}</p>
+      <ContinueButton actions={actions} disabled={!heard} waitingHint={he.waitHint.listen} />
+    </StepFrame>
+  );
+}
+
+function PlayDialogueStep({ dialogueId, actions }: { dialogueId: string; actions: LessonActions }) {
+  const dialogue = getDialogue(dialogueId);
+  const [heard, setHeard] = useState(false);
+  const [playingIndex, setPlayingIndex] = useState(-1);
+  const playAll = async () => {
+    await playSequence(dialogue.lines.map((l) => getPhrase(l.phraseId).audioId), 400, setPlayingIndex).catch(() => {});
+    setPlayingIndex(-1);
+    setHeard(true);
+  };
+  // Plays the whole dialogue once automatically, like other "hear this first" steps.
+  useEffect(() => {
+    playAll();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dialogueId]);
+  return (
+    <StepFrame title={he.playDialogue.title} instruction={he.playDialogue.instruction}>
+      <div className="flex w-full max-w-md flex-col gap-3" data-testid="dialogue-lines">
+        {dialogue.lines.map((line, i) => {
+          const phrase = getPhrase(line.phraseId);
+          return (
+            <div
+              key={i}
+              data-testid={`dialogue-line-${i}`}
+              className={`flex items-center gap-3 rounded-2xl p-3 ring-4 ${line.speaker === 'a' ? 'bg-sky-50 ring-sky-200' : 'bg-amber-50 ring-amber-200'} ${playingIndex === i ? '!ring-blue-500' : ''}`}
+            >
+              <span aria-hidden="true" className="text-2xl">
+                {line.speaker === 'a' ? '🧑' : '🧒'}
+              </span>
+              <En className="flex-1 text-xl font-bold">{phrase.text}</En>
+              <PlayButton assetIds={[phrase.audioId]} size="md" onPlayed={() => setHeard(true)} />
+            </div>
+          );
+        })}
+      </div>
+      <Button onClick={playAll}>{he.playDialogue.playAll}</Button>
       <ContinueButton actions={actions} disabled={!heard} waitingHint={he.waitHint.listen} />
     </StepFrame>
   );
@@ -321,12 +373,14 @@ function titleFor(step: QuestionStep) {
     buildSentence: he.buildSentence,
     listenPhrase: he.listenPhrase,
     chooseReply: he.chooseReply,
+    dialogueQuestion: he.dialogueQuestion,
   }[step.kind];
 }
 
 function itemIdOf(step: QuestionStep) {
   if (step.kind === 'soundChoose') return step.graphemeId;
   if (step.kind === 'listenPhrase' || step.kind === 'chooseReply') return step.phraseId;
+  if (step.kind === 'dialogueQuestion') return step.questionId;
   if (step.kind === 'readSentence' || step.kind === 'buildSentence') return step.sentenceId;
   return step.wordId;
 }
@@ -337,6 +391,7 @@ function promptAudio(step: QuestionStep): string | undefined {
   if (step.kind === 'decodeChoose' || step.kind === 'readSentence') return undefined;
   if (step.kind === 'buildSentence') return getSentence(step.sentenceId).audioId;
   if (step.kind === 'listenPhrase' || step.kind === 'chooseReply') return getPhrase(step.phraseId).audioId;
+  if (step.kind === 'dialogueQuestion') return undefined;
   return getWord(step.wordId).audioId;
 }
 
@@ -439,14 +494,19 @@ function ChoiceRound({ step, round, progress, actions, onNextRound }: RoundProps
           </En>
         </span>
       )}
+      {step.kind === 'dialogueQuestion' && (
+        <span data-testid="dialogue-question" className="block py-3 text-3xl font-bold">
+          {getDialogueQuestion(step.questionId).textHe}
+        </span>
+      )}
       <div className="flex flex-wrap justify-center gap-4" dir={step.kind === 'soundChoose' ? 'ltr' : undefined}>
         {question.options
           .filter((o) => o !== hintHidden)
           .map((option, i) => {
             const isAnswerShown = (revealed || solved) && option === question.answer;
             const wasWrong = wrongPicks.includes(option);
-            if (step.kind === 'chooseReply') {
-              // A reply is heard, not read: a play button and a separate "this one" button.
+            if (step.kind === 'chooseReply' || step.kind === 'dialogueQuestion') {
+              // A reply (or comprehension answer) is heard, not read: a play button and a separate "this one" button.
               return (
                 <div key={option} className={`flex w-full max-w-md items-center gap-3 rounded-2xl bg-white p-3 ring-4 ${isAnswerShown ? 'ring-green-500' : wasWrong ? 'opacity-40 ring-slate-200' : 'ring-slate-200'}`}>
                   <PlayButton assetIds={[getPhrase(option).audioId]} label={`${i + 1}`} size="md" testId={`reply-audio-${option}`} />

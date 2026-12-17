@@ -157,7 +157,7 @@ export class LearningRepository {
     const str = (v: unknown) => typeof v === 'string' && v.length > 0;
     const num = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
     const bool = (v: unknown) => typeof v === 'boolean';
-    const SKILLS = ['listening', 'gpc', 'decoding', 'spelling', 'sentences', 'phrases', 'replies'];
+    const SKILLS = ['listening', 'gpc', 'decoding', 'spelling', 'sentences', 'phrases', 'replies', 'comprehension'];
     const ok =
       sessions.every(
         (x) =>

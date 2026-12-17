@@ -1,7 +1,7 @@
 /** Content types for curriculum data. Plain data only — no logic, no UI. */
 
 /** 'sentences' (reading short sentences for meaning, building sentences from words) is assessed only in units that have sentences. */
-export type Skill = 'listening' | 'gpc' | 'decoding' | 'spelling' | 'sentences' | 'phrases' | 'replies';
+export type Skill = 'listening' | 'gpc' | 'decoding' | 'spelling' | 'sentences' | 'phrases' | 'replies' | 'comprehension';
 
 export type AudioContentType = 'phoneme' | 'letter-name' | 'word' | 'sentence';
 
@@ -136,6 +136,33 @@ export interface Phrase {
   replyIds?: string[];
 }
 
+/**
+ * A short exchange between two speakers, built only from already-taught phrases (no new audio:
+ * each line reuses an existing phrase's clip). Followed by comprehension questions in Hebrew,
+ * answered by listening to candidate phrases and choosing the one that fits.
+ */
+export interface DialogueLine {
+  speaker: 'a' | 'b';
+  phraseId: string;
+}
+
+export interface DialogueQuestion {
+  /** Stable ID, e.g. "dq.food-a" (two dot-separated parts, like other content IDs). */
+  id: string;
+  /** The question itself, in Hebrew (no audio: Hebrew text is read by an adult or the learner). */
+  textHe: string;
+  correctOptionId: string;
+  /** Candidate phrase IDs, including correctOptionId. At least 3, heard not read. */
+  optionIds: string[];
+}
+
+export interface Dialogue {
+  id: string;
+  titleHe: string;
+  lines: DialogueLine[];
+  questions: DialogueQuestion[];
+}
+
 /** Teacher-facing notes for the lesson document (docs/curriculum). Not shown in the app. */
 export interface LessonNotes {
   /** One learning goal, in Hebrew. */
@@ -173,6 +200,8 @@ export interface Unit {
   sentences?: Sentence[];
   /** Oral phrases in teaching order (heard, then recognised by meaning; questions also get replies). */
   phrases?: Phrase[];
+  /** Two-speaker dialogues built from already-taught phrases, with Hebrew comprehension questions. */
+  dialogues?: Dialogue[];
   /**
    * Sentence IDs practised (read for meaning, then built from word tiles). Sentences not listed
    * here are met first in the assessment, so reading them is a true independent demonstration.
@@ -201,5 +230,6 @@ export interface Unit {
     sentences?: string[]; // sentence IDs: read and choose the Hebrew meaning
     phrases?: string[]; // phrase IDs: hear and choose the Hebrew meaning
     replies?: string[]; // question phrase IDs: hear and choose a fitting reply
+    comprehension?: string[]; // dialogue question IDs: hear the dialogue, answer in Hebrew by choosing a heard phrase
   };
 }

@@ -312,7 +312,7 @@ try {
     check(`learner 1 completed Unit ${n}`, done && shown === 5, `${guard} steps, ${shown} skills shown`);
   }
   // Oral conversation units (phrases heard, meaning chosen, replies chosen).
-  for (const id of ['oral-1', 'oral-2', 'oral-3', 'oral-4', 'oral-5', 'oral-6', 'oral-7', 'oral-8', 'oral-9', 'oral-10', 'oral-11', 'oral-12']) {
+  for (const id of ['oral-1', 'oral-2', 'oral-3', 'oral-4', 'oral-5', 'oral-6', 'oral-7', 'oral-8', 'oral-9', 'oral-10', 'oral-11', 'oral-12', 'oral-13', 'oral-14', 'oral-15', 'oral-16', 'oral-17', 'oral-18', 'oral-19', 'oral-20', 'oral-21', 'oral-22', 'oral-23', 'oral-24', 'oral-25', 'oral-26', 'oral-27', 'oral-28', 'oral-29', 'oral-30', 'oral-31', 'oral-32', 'oral-33', 'oral-34', 'oral-35', 'oral-36', 'oral-37', 'oral-38']) {
     await btn(page, 'חזרה למסך הראשי').click();
     await page.waitForSelector(`[data-testid="unit-${id}"][data-unlocked="true"]`, { timeout: 5000 });
     await openLearner(page, 'learner-lion', id);
@@ -453,7 +453,7 @@ try {
   const sessionsByLearner = Object.groupBy(data.sessions, (s) => s.learnerId);
   check(
     'isolation: each learner has only their own sessions and attempts',
-    sessionsByLearner['learner-lion']?.length === 25 && // one per completed unit (1–13 and 12 oral)
+    sessionsByLearner['learner-lion']?.length === 51 && // one per completed unit (1–13 and 38 oral)
       ['learner-dolphin', 'learner-eagle'].every((l) => sessionsByLearner[l]?.length === 1) &&
       data.attempts.every((a) => data.sessions.find((s) => s.id === a.sessionId)?.learnerId === a.learnerId),
   );

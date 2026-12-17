@@ -5,3 +5,4 @@ Claude adds one line here after each push, deploy, deletion or external request:
 - 2026-12-16: pushed oral phrase lessons (hear, choose meaning, choose reply) and 3 starter units to the same branch — ok.
 - 2026-12-16: pushed 8 fun conversation units and the fun phrase list to the same branch — ok.
 - 2026-12-16: pushed unit "competition and reactions" (you lose, you wish, no way, wow, cool, awesome) to the same branch — ok.
+- 2026-12-17: pushed 26 more conversation units (oral-13 to oral-38, from the top-500 phrases) to branch claude/english-learning-platform-setup-vvwf38 — ok.

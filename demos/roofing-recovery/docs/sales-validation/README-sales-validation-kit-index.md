@@ -9,6 +9,10 @@ Next step outside the app: show the phone screens to 3–5 independent residenti
 | `dfw-independent-residential-roofers-prospect-list-25-public-sources-2026-12.csv` | 25 independent DFW residential roofers from public sources (opens in Excel / Google Sheets) |
 | `contractor-interview-log-and-go-no-go-scorecard.csv` | One row per interview: answers plus 7 scored signals |
 | `go-no-go-decision-rules-for-contractor-interviews.md` | How to score each interview and make the final decision |
+| `pricing-proposal-pilot-and-monthly-plan-with-competitor-prices.md` | Pilot price, monthly price after the pilot, the reasoning, and what comparable tools and services charge (public sources) |
+| `pilot-agreement-outline-plain-english-for-legal-review.md` | One-page plain-English pilot agreement outline: **review with a lawyer or advisor before using** |
+| `roofer-outreach-sequence-first-email-follow-up-and-phone-script.md` | First email, phone script and follow-up email to send yourself. Nothing has been sent |
+| `week-by-week-plan-to-first-paying-roofing-customer.md` | Weeks 0–8 to the first paying customer; 👤 marks the steps only you can do |
 
 ## About the prospect list
 

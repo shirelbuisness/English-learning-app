@@ -22,7 +22,7 @@ You send a quote. The homeowner says they're waiting on the adjuster, getting an
 | **Flat** | **$300** for the 14-day pilot |
 | **Pay on results** | **$0 upfront, $500 per closed job** from the 25 quotes |
 
-"Closed job" means a homeowner I handed to you as a warm lead who signs with you within 60 days.
+"Closed job" means a homeowner I handed to you as a warm lead who signs with you within 60 days. Pay on results is capped at 5 jobs ($2,500) for the pilot.
 
 ## What you can count on
 
